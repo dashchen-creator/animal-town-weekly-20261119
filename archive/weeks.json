@@ -1,0 +1,47 @@
+{
+  "title": "动物小镇周报仓库",
+  "weeks": [
+    {
+      "start": "2026-11-30",
+      "versions": [
+        {
+          "file": "week-2026-11-30.html",
+          "sha256": "70b3195db13677b247b5a7bef22b369a99c56b7bda48346070cd70e96f6d9542"
+        }
+      ],
+      "end": "2026-12-04",
+      "title": "动物小镇 · 三店试玩与 AI 工作流",
+      "summary": "前三店从策划推进到试玩。可直接看场景换装、棋盘实录、角色动图和买量样片。",
+      "cover": "weekly/20261204/files/shop-1-d06354f8c1a1.png",
+      "cover_alt": "动物小镇 · 三店试玩与 AI 工作流"
+    },
+    {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "title": "六条 AI 工作流",
+      "summary": "公司功能测试、集群协作、短片和最新场景实录。",
+      "cover": "weekly/20261126/files/milo-breakfast-r486-patrol.jpg",
+      "cover_alt": "米洛早餐亭的 3D 巡游角色",
+      "versions": [
+        {
+          "file": "week-2026-11-23.html",
+          "sha256": "73cdee5b4c75087c54ac3e467fc21c21f347b029957177eac3e507a7cf7c134f"
+        }
+      ]
+    },
+    {
+      "start": "2026-11-16",
+      "end": "2026-11-20",
+      "title": "内部试玩和早期工作流",
+      "summary": "前三处场景、宣传样片和团队的第一轮实跑。",
+      "cover": "files/5bfd141401a99d58578d101f.png",
+      "cover_alt": "晚灯客栈的游戏内全景",
+      "versions": [
+        {
+          "file": "week-2026-11-16.html",
+          "sha256": "5fa161a40ca71734a8e6e8fc66ddfd6c82c485567a3fe1095e72bba85b601b07"
+        }
+      ]
+    }
+  ]
+}

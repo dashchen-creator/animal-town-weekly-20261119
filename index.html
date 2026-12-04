@@ -1,534 +1,328 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="report-edition" content="20261126">
-<meta name="report-revision" content="ai-six-workflows-r486-milo-breakfast-archive">
-<title>动物小镇 · AI 工作周报</title>
-<style>
-:root{color:#20342c;background:#f6f6ee;font:15px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0}
-button,a,summary{touch-action:manipulation}
-button{font:inherit;cursor:pointer}
-a{color:#255b40;text-underline-offset:3px}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #437550;outline-offset:3px}
-.wrap{max-width:1280px;margin:auto;padding:0 24px 18px}
-.header{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:23px 0 15px;border-bottom:1px solid #d6ded1;margin-bottom:14px}
-h1{font-size:clamp(24px,3vw,38px);line-height:1.12;letter-spacing:-.055em;margin:0;color:#18382a}
-.period{white-space:nowrap;font-size:13px;color:#506154;margin:0 0 1px}.report-date-nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.report-date-nav>a{font-size:13px;font-weight:600;color:#2d5e40}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
-.card{background:#fffef8;border:1px solid #d6ded1;border-radius:14px;padding:13px 15px 9px;min-width:0}
-.card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
-.topic{color:#4b6851;font-size:12px;font-weight:700;white-space:nowrap}
-h2{letter-spacing:-.035em;font-size:21px;line-height:1.22;margin:0;color:#223b2e}
-.feature{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;align-items:stretch}
-.game{margin:0;display:grid;grid-template-rows:1fr auto;text-align:center;border-radius:9px;background:#e6ebde;overflow:hidden}
-.game button{display:block;width:100%;height:151px;padding:0;border:0;background:transparent}
-.game img{width:100%;height:100%;display:block;object-fit:contain;object-position:top center}
-.game figcaption{padding:4px;font-size:11px;color:#435749}
-.routes{display:grid;gap:7px}
-.route{display:grid;grid-template-columns:minmax(88px,.7fr) minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#edf2e6}
-.route.risk{background:#f9ecda}
-.route strong{display:block;font-size:14px}
-.route span{font-size:12px;color:#46594d}
-.route b{font-size:22px;color:#2d5b41;line-height:1.3;white-space:nowrap}
-.route.risk b{color:#83552b}
-.capt{font-size:12px;color:#4d6054;margin:6px 0 0}
-.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.clip{margin:0;min-width:0;border-radius:8px;overflow:hidden;background:#edf1e6}
-.clip video{width:100%;height:131px;display:block;object-fit:contain;background:#1b3128}
-.clip figcaption{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 6px 4px 8px}
-.clip strong{font-size:13px;overflow-wrap:anywhere}
-.clip button,.close{background:#285940;color:white;border:0;border-radius:5px;padding:3px 9px;font-size:12px}
-.clip button:disabled{opacity:.65;cursor:wait}
-.scopes{font-size:12px;color:#536256;margin:5px 0 0}
-.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:4px 0 7px}
-.count{padding:7px 10px;border-radius:8px;background:#f3e8d8}
-.count.after{background:#e8efe0}
-.count b{font-size:32px;line-height:1.02;font-weight:750;letter-spacing:-.045em}
-.count span{font-size:12px;margin-left:7px;color:#4a5a50}
-.limit{font-size:12px;color:#754a2b;margin:3px 0 0}
-.status-rows{margin:0}
-.status-row{padding:5px 0;border-bottom:1px solid #e3e8dc;display:grid;grid-template-columns:minmax(63px,.54fr) 58px minmax(0,1.8fr);gap:7px;align-items:center}
-.status-row:last-child{border:0}
-.status-row dt{font-weight:700;font-size:13px}
-.status-row dd{margin:0;font-size:12px;color:#495b50}
-.status-row .ratio{color:#295c44;font-size:20px;font-weight:750;white-space:nowrap;line-height:1.12}
-.status-link{font-size:12px;margin:5px 0 0}
-details{margin-top:8px;padding:7px 0 0;border-top:1px solid #dce3d7}
-summary{width:fit-content;color:#295b42;font-weight:650;font-size:13px;cursor:pointer}
-.links{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:7px 0;font-size:12px}
-.module-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,36%);gap:9px;align-items:start}
-.inline-shots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.inline-shots figure{margin:0;min-width:0;flex:1 1 64px;max-width:200px;border:1px solid #dce5d8;border-radius:7px;overflow:hidden;background:#eff3e8}
-.inline-shots button{display:block;width:100%;height:90px;border:0;background:transparent;padding:0}
-.inline-shots img{display:block;width:100%;height:100%;object-fit:contain}
-.inline-shots figcaption{text-align:center;padding:3px 4px;font-size:11px;color:#435749}
-.module-split .inline-shots{margin:0}
-.qa-shots button,.cluster-shot button{height:84px}
-.cluster-shot figure{max-width:none}
-.candidate-shots button,.delta-table .inline-shots button{height:104px}
-.dialog-foot[hidden]{display:none}
-@media(max-width:400px){.module-split{grid-template-columns:1fr}.module-split .inline-shots{margin:4px 0}.cluster-shot button{height:136px}}
-.schedule{margin-top:13px;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:start;border-top:1px solid #d6ded1;padding-top:11px}
-.schedule h2{font-size:15px;padding-top:1px;margin-right:4px}
-.milestone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;padding-left:9px;border-left:2px solid #d6ded1;line-height:1.45}
-.milestone b{white-space:nowrap;font-size:12px}
-.milestone span{font-size:12px;color:#526456}
-.footer{margin-top:10px;font-size:12px;color:#59695b;display:flex;gap:12px;align-items:center}
-dialog{width:min(740px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1px solid #cedbd0;border-radius:12px;padding:15px;background:#fffef8;color:inherit}
-dialog::backdrop{background:#152b22bb}
-.dialog-head,.dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.dialog-head h2{font-size:17px}
-.dialog-body{margin:10px 0}
-.dialog-body img{width:100%;max-height:66vh;object-fit:contain;display:block}
-.dialog-body pre{font:inherit;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#f1f4ea}
-@media(max-width:760px){.wrap{padding:0 14px 18px}.header{align-items:start;flex-direction:column;gap:5px;padding-top:18px}.grid{grid-template-columns:1fr}.schedule{grid-template-columns:1fr}.milestone{grid-template-columns:65px minmax(0,1fr)}}
-@media(max-width:380px){.feature{grid-template-columns:88px minmax(0,1fr);gap:8px}.route{grid-template-columns:1fr}.clip strong{font-size:11px}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>动物小镇 · AI 工作流周报</title>
+  <meta name="report-edition" content="20261204">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231d4b40'/%3E%3Cpath d='M8 27V15l12-7 12 7v12H8' fill='%23f3b45a'/%3E%3C/svg%3E">
+  <style>:root{--ink:#182e2a;--muted:#60746e;--green:#245747;--green-soft:#e8f1ec;--line:#dce5df;--paper:#f4f7f4;--orange:#bc572c;--orange-soft:#fff0e5;--blue:#325d8a;--radius:14px;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-size:16px;background:var(--paper)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.4}a{color:var(--green);text-underline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d78d42;outline-offset:4px}button{border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:600;color:var(--ink);background:#fff}button:hover{border-color:#829e8e}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#193f34}.quiet{background:transparent}.skip{position:fixed;top:-100px;left:250px;background:white;padding:12px;z-index:20}.skip:focus{top:10px}.sidebar{position:fixed;inset:0 auto 0 0;width:220px;background:#fff;border-right:1px solid var(--line);padding:30px 20px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:11px;align-items:center}.brand-mark{display:grid;place-items:center;width:44px;height:44px;background:var(--green);color:#fff1ce;font-family:serif;font-size:24px;border-radius:11px}.brand b{font-size:20px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;margin-top:5px}.nav-label{font-size:13px;color:var(--muted);margin:45px 10px 12px}nav{display:grid;gap:7px}nav button{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;color:var(--muted);font-size:15px;padding:12px 14px;font-weight:500}nav button.active{background:var(--green-soft);color:var(--green);font-weight:700}nav .nav-icon{width:18px;font-size:18px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:22px;font-size:13px;line-height:1.8;color:var(--muted)}.sidebar-foot small{display:block;font-size:12px}.sidebar-foot a{display:inline-block;margin-top:12px}.workspace{margin-left:220px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid var(--line);background:rgba(244,247,244,.97);position:sticky;top:0;z-index:4}.topbar>div:first-child{display:flex;align-items:center;gap:20px}.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700}.topbar #period{font-size:14px;color:var(--muted)}.top-actions{display:flex;gap:12px}main{max-width:1510px;margin:auto;padding:28px 40px 40px}.stage{margin-bottom:52px;scroll-margin-top:100px}.overview-heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:21px}.overview-heading h1{font-size:34px;letter-spacing:-1px;margin:5px 0 0;line-height:1.25}.edition{font-size:13px;color:var(--muted)}.hero{display:grid;grid-template-columns:1.08fr 1fr;min-height:295px;background:#173e33;border-radius:16px;overflow:hidden;color:#fff}.hero-copy{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}.hero-copy .eyebrow{color:#b6d1be}.hero-copy h2{font-size:30px;line-height:1.35;margin:14px 0;letter-spacing:-.5px}.hero-copy p{font-size:15px;color:#d5e2da;line-height:1.8;margin:0}.hero-status{font-size:12px;border:1px solid #6c9580;border-radius:4px;padding:5px 9px;display:inline-block;margin-top:22px;align-self:flex-start;color:#e4efdf}.hero-picture{padding:0;border:0;border-radius:0;overflow:hidden;position:relative;background:#638d5d;min-width:0}.hero-picture img{width:100%;height:100%;object-fit:cover;display:block}.hero-picture span{position:absolute;bottom:12px;right:12px;background:#12382bcf;border:1px solid #ffffff45;color:white;padding:6px 10px;border-radius:4px;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px 20px}.kpi strong{font-size:35px;font-weight:650;line-height:1.2;display:block;letter-spacing:-1px}.kpi b{display:block;font-size:14px;margin-top:5px}.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:5px}.overview-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.overview-bottom>div{padding:17px 20px;border-radius:9px;border:1px solid var(--line);background:#fff}.overview-bottom h3{font-size:14px;margin:0 0 9px}.overview-bottom p{font-size:14px;line-height:1.8;margin:0;color:var(--muted)}.overview-bottom .boundaries{background:var(--orange-soft);border-color:#efd9c8}.boundary-line{font-size:13px;color:#865130;line-height:1.8}.section-top{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin:0 0 22px}.section-top h2{font-size:28px;margin:6px 0 9px}.section-top p{font-size:15px;line-height:1.8;color:var(--muted);margin:0;max-width:790px}.section-tag{font-size:13px;color:var(--muted);white-space:nowrap}.filter-bar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;margin:32px 0}.filter-chips{display:flex;gap:6px;flex-wrap:wrap}.filter-chips button{border:0;font-size:14px;padding:9px 12px;font-weight:500}.filter-chips button.active{color:#fff;background:var(--green)}.filter-chips button span{margin-left:6px;opacity:.7}.search-box{display:flex;align-items:center;gap:8px;min-width:220px}.search-box input{width:220px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:9px 12px;font-size:14px;color:var(--ink)}#clear-search{border:0;padding:8px;font-size:13px;color:var(--muted)}.filter-result{font-size:13px;color:var(--muted);width:100%;margin:0}.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.work-card{padding:22px;background:#fff;border:1px solid var(--line);border-radius:10px;min-width:0}.work-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.work-title h3{font-size:18px;line-height:1.5;margin:0 0 11px}.badge{padding:4px 8px;border-radius:4px;font-size:12px;white-space:nowrap;display:inline-block;font-weight:600}.badge.verified{background:var(--green-soft);color:var(--green)}.badge.candidate{background:var(--orange-soft);color:#995124}.badge.recorded{background:#eaf0f9;color:var(--blue)}.badge.proposal{background:#edf0f1;color:#5d6872}.work-summary{font-size:15px;line-height:1.85;margin:0 0 15px;color:#435c53}.link-group{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:9px 0}.link-group b{font-size:12px;color:var(--muted);min-width:48px;font-weight:500}.artifact-link{font-size:13px;text-decoration:none;border-bottom:1px solid #b4cbbc;padding-bottom:2px;margin-right:6px;line-height:1.7}.work-note{font-size:13px;line-height:1.75;color:var(--muted);margin:15px 0 0;padding-top:12px;border-top:1px dashed var(--line)}.media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}.media-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.media-card .image-button{width:100%;display:block;border:0;padding:0;border-radius:0;overflow:hidden;background:#e7eee8;height:205px}.media-card img{width:100%;height:100%;object-fit:contain;display:block}.media-card.portrait .image-button{height:235px;background:linear-gradient(140deg,#f0f4f0,#e2eae2)}.media-card.video video{display:block;width:100%;height:300px;background:#15251f;object-fit:contain}.media-copy{padding:14px 16px}.media-copy b{font-size:15px;line-height:1.5;display:block}.media-copy small{font-size:12px;line-height:1.7;display:block;color:var(--muted);margin-top:5px}.media-copy .media-status{font-size:12px;margin-bottom:6px;color:var(--orange)}.media-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:11px}.media-actions button,.media-actions a{font-size:13px;padding:6px 10px}.media-actions a{padding:0}.show-more{margin:8px 0 18px}.media-error{font-size:13px;color:#a33d2f;padding:10px;display:block}.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.next-card{padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff}.next-card b{font-size:17px;line-height:1.6}.next-card p{font-size:14px;line-height:1.9;color:var(--muted);margin:10px 0 0}.gap-panel{margin:24px 0;background:var(--orange-soft);border:1px solid #ecd6c4;border-radius:10px;padding:20px}.gap-panel summary{font-size:15px;font-weight:600;cursor:pointer}.gap-panel li{font-size:13px;line-height:1.8;margin:8px 0;overflow-wrap:anywhere;color:#775440}.gap-panel p{font-size:14px;line-height:1.8}.page-footer{max-width:1510px;margin:auto;padding:0 40px 34px;color:var(--muted);font-size:12px;line-height:1.8}.page-footer a{display:block;margin-top:6px}.empty{padding:30px;border:1px dashed #c4d3c8;border-radius:10px;text-align:center;color:var(--muted)}[hidden]{display:none!important}dialog{width:min(1100px,94vw);max-height:93vh;padding:0;border:1px solid #aec3b4;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 30px 110px #0005}dialog::backdrop{background:#0c211cbb;backdrop-filter:blur(4px)}.dialog-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;background:white;z-index:2}.dialog-head h2{font-size:20px;margin:6px 0 0}.dialog-head .eyebrow{font-size:11px}.dialog-foot{padding:16px 22px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;display:flex;gap:20px;justify-content:space-between;align-items:flex-start}.dialog-foot span{color:var(--muted);overflow-wrap:anywhere}.dialog-foot a{white-space:nowrap}#dialog-body{min-height:150px;max-height:70vh;overflow:auto;background:#f4f7f4}#dialog-body img{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain;margin:auto}#dialog-body video{display:block;width:100%;max-height:68vh;background:#14281f}#dialog-body pre{font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:24px;margin:0}#dialog-body .loading{padding:24px}.presentation-controls{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);z-index:8;border:1px solid #b6c8b9;border-radius:12px;box-shadow:0 5px 24px #173e3320;background:#fff;padding:8px 12px;display:flex;align-items:center;gap:18px;white-space:nowrap}.presentation-controls #stage-counter{font-size:14px;min-width:115px;text-align:center}.key-hint{font-size:12px;color:var(--muted)}body.presenting .sidebar,body.presenting .filter-bar,body.presenting .page-footer{display:none}body.presenting .workspace{margin-left:0}body.presenting main{padding-bottom:100px;max-width:1320px}body.presenting .stage:not(.active){display:none}body.presenting .stage{margin-bottom:0}body.presenting .topbar{height:64px}body.presenting .overview-heading{margin-top:6px}body.presenting .hero{min-height:305px}body.presenting .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.presenting .section-top{margin-top:10px}body.presenting #print-report{display:none}@media(min-width:1650px){.hero{min-height:340px}.hero-copy h2{font-size:36px}.hero-copy p{font-size:16px}.hero-copy{padding:38px}.kpi{padding:22px}.media-card.video video{height:350px}}@media(max-width:1150px){.sidebar{width:185px;padding:24px 14px}.workspace{margin-left:185px}.topbar{padding:0 25px}.topbar .eyebrow{display:none}main{padding:25px}.hero-copy{padding:25px}.hero-copy h2{font-size:26px}.kpi{padding:15px}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.next-grid{grid-template-columns:1fr 1fr}.overview-heading h1{font-size:29px}}@media(max-width:760px){html{scroll-padding-top:80px}.sidebar{position:static;width:auto;padding:16px 18px;border-right:0;border-bottom:1px solid var(--line)}.brand small,.nav-label,.sidebar-foot{display:none}.brand-mark{height:34px;width:34px;font-size:20px}.brand b{font-size:18px}.sidebar nav{display:flex;overflow:auto;margin-top:14px;gap:6px}.sidebar nav button{white-space:nowrap;padding:9px 11px;font-size:13px}.nav-icon{display:none}.workspace{margin-left:0}.topbar{padding:0 18px;height:64px}.topbar #period{font-size:12px}.top-actions{gap:8px}.top-actions button{font-size:13px;padding:8px 10px}main{padding:23px 18px}.overview-heading{display:block}.overview-heading h1{font-size:27px}.edition{display:block;margin-top:10px;font-size:12px}.hero{grid-template-columns:1fr}.hero-copy{padding:25px}.hero-copy h2{font-size:28px}.hero-picture{height:220px}.hero-status{margin-top:17px}.kpis{grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.kpi strong{font-size:29px}.overview-bottom{grid-template-columns:1fr;gap:10px}.work-grid,.next-grid{grid-template-columns:1fr}.media-grid{grid-template-columns:1fr 1fr;gap:10px}.media-card .image-button{height:145px}.media-card.portrait .image-button{height:190px}.media-card.video{grid-column:1/-1}.media-card.video video{height:340px}.media-copy{padding:12px}.media-copy b{font-size:14px}.section-top{display:block}.section-top h2{font-size:25px}.section-tag{display:block;margin-top:10px}.filter-bar{padding:12px}.search-box{width:100%}.search-box input{flex:1;min-width:0;width:100%}.work-card{padding:19px}.work-title{gap:8px}.work-title h3{font-size:17px}.badge{font-size:11px}.page-footer{padding:0 18px 30px}.key-hint{display:none}.presentation-controls{gap:10px;padding:7px 9px;bottom:10px;max-width:96vw}.presentation-controls button{font-size:13px;padding:8px 11px}body.presenting .work-grid{grid-template-columns:1fr}body.presenting .hero{min-height:0}.dialog-head{padding:14px}.dialog-head h2{font-size:17px}.dialog-foot{padding:14px;display:block}.dialog-foot a{display:block;margin-top:8px}#dialog-body pre{font-size:12px;padding:14px}.filter-chips button{padding:9px 8px;font-size:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}@media print{.sidebar,.topbar,.filter-bar,.page-footer,dialog,.presentation-controls,.module,.next-stage{display:none!important}.workspace{margin:0}main{padding:0;max-width:none}.overview{display:block!important;margin:0}.hero{min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero-copy{padding:20px}.hero-copy h2{font-size:24px}.hero-copy p{font-size:13px}.hero-picture{max-height:240px}.kpi{padding:12px}.kpi strong{font-size:28px}.overview-bottom>div{padding:12px}.overview-heading h1{font-size:27px}.overview-bottom p,.boundary-line{font-size:12px}@page{size:A4 landscape;margin:12mm}}
 
-.delta{margin-top:11px;padding:0;border:1px solid #d6ded1;border-radius:10px;background:#fffef8}
-.delta>summary{width:100%;padding:6px 12px;min-height:33px;font-size:14px}
-.delta>summary span{margin-left:10px;color:#536b59;font-size:12px;font-weight:400}
-.delta-content{padding:0 13px 12px}
-.delta-meta{margin:5px 0 9px;color:#4d6054;font-size:12px}
-.delta-nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 13px}
-.delta-nav a{border:1px solid #c9d6c8;border-radius:16px;padding:4px 10px;font-size:12px;text-decoration:none}
-.delta-group{margin:15px 0 20px;scroll-margin-top:10px}
-.delta-group h3{font-size:17px;margin:0 0 7px;color:#294d38}
-.delta-table{width:100%;border-collapse:collapse;table-layout:fixed}
-.delta-table col:first-child{width:20%}
-.delta-table col:nth-child(2){width:32%}
-.delta-table thead{background:#e7eee2;color:#294d38}
-.delta-table th,.delta-table td{text-align:left;vertical-align:top;padding:8px 9px;border-bottom:1px solid #dce5d8;font-size:13px;overflow-wrap:anywhere}
-.delta-table tbody th{color:#2a4635}
-.delta-table tbody tr:nth-child(even){background:#f6f8f1}
-.delta-table td p{margin:0}
-.delta-status{display:block;font-size:11px;color:#5c695f;font-weight:400;margin-top:3px}
-.delta-links{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-size:12px}
-.delta-side{display:none}
-.delta-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:490px;margin:8px 0 0}
-.delta-pair figure{margin:0;border:1px solid #dce5d8;border-radius:7px;overflow:hidden;background:#eff3e8}
-.delta-pair button{width:100%;height:128px;border:0;background:transparent;padding:0;display:block}
-.delta-pair img{width:100%;height:100%;display:block;object-fit:contain}
-.delta-pair figcaption{padding:4px 8px;color:#54665a;font-size:12px}
-@media(max-width:600px){.delta>summary{padding:6px 9px}.delta>summary span{margin-left:4px}.delta-content{padding:0 8px 9px}.delta-table colgroup{display:none}.delta-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.delta-table,.delta-table tbody{display:block}.delta-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid #dce5d8}.delta-table tbody th{grid-column:1/-1;padding-bottom:2px}.delta-table th,.delta-table td{border:0;padding:5px 6px}.delta-side{display:block;font-size:11px;font-weight:700;color:#4d6955;margin-bottom:2px}.delta-pair button{height:107px}}
+.hero-copy h2{white-space:pre-line}
+@media(min-width:761px) and (max-height:800px){.topbar{height:62px}main{padding-top:18px}.overview-heading{margin-bottom:14px}.overview-heading h1{font-size:28px}.hero{min-height:230px}.hero-copy{padding:23px 28px}.hero-copy h2{font-size:27px;line-height:1.35;margin:10px 0}.hero-copy p{font-size:14px;line-height:1.7}.hero-status{margin-top:15px}.kpis{margin:13px 0;gap:12px}.kpi{padding:12px 17px}.kpi strong{font-size:29px}.kpi b{font-size:13px}.overview-bottom>div{padding:12px 17px}.overview-bottom p{font-size:13px;line-height:1.7}.overview-bottom h3{margin-bottom:6px}.boundary-line{font-size:12px;line-height:1.7}}
 
-.delta-visual{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:12px;margin:9px 0 12px;align-items:start}
-#scene-delta .delta-motion img{aspect-ratio:768 / 452}.scene-preview{max-width:490px;margin:0}.scene-preview video{height:205px;width:100%;object-fit:contain}.delta-visual h3{margin:0 0 5px;font-size:15px;color:#294d38}
-.delta-motion{min-width:0;margin:0;border:1px solid #d6ded1;border-radius:9px;overflow:hidden;background:#edf1e5}
-.delta-motion img{display:block;width:100%;height:auto;max-height:410px;aspect-ratio:576 / 480;object-fit:contain}
-.recording-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:6px;padding:4px 4px 0;color:#294d38;font-size:12px;font-weight:700}
-.recording-labels span{white-space:normal}
-.delta-motion figcaption{display:flex;gap:10px;align-items:center;padding:5px 9px;font-size:12px}
-.delta-motion button{border:1px solid #b9ccba;border-radius:5px;background:#fffef8;color:#2a5740;padding:2px 8px;font-size:12px}
-.delta-pair{max-width:none;margin:0 0 7px}
-.delta-pair button{height:104px}
-.delta-pair figcaption{padding:4px;font-size:11px}
-.delta-group{margin:6px 0;padding:5px 0;border-top:1px solid #dce5d8}
-.delta-group>summary{padding:3px 0}
-.delta-group>summary span,.delta-row-evidence summary{font-size:12px;font-weight:400;color:#536b59}
-.delta-row-evidence{margin-top:3px;padding:0;border:0}
-.delta-row-evidence .delta-links{margin-top:3px}
-.delta-table th,.delta-table td{padding:5px 8px}
-@media(max-width:760px){.delta-visual{grid-template-columns:1fr;gap:8px}.delta-pair button{height:92px}}
+body.executive{background:#f7f8f3;color:#203b35;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.executive .sidebar{width:200px;background:#fffefb}.executive .workspace{margin-left:200px}.executive .brand small{letter-spacing:2px}.executive .sidebar-foot{font-size:12px}.executive .topbar{min-height:58px;padding:10px 32px;background:#f7f8f3f2}.executive main{padding:18px 32px 40px;max-width:1500px;margin:auto}.executive .stage{scroll-margin-top:0}.executive .overview{min-height:0;margin-bottom:42px}.executive .eyebrow{font-size:12px;letter-spacing:1px;color:#748479}.executive-heading{display:flex;justify-content:space-between;align-items:end;gap:20px}.executive-heading h1{font-size:23px;margin:4px 0 0}.executive-heading .edition{font-size:12px;white-space:nowrap}.executive-lead{margin:13px 0 16px;display:flex;align-items:end;justify-content:space-between;gap:25px}.executive-lead h2{font-size:29px;line-height:1.3;max-width:55%;margin:0;white-space:pre-line;letter-spacing:-.5px}.executive-lead p{max-width:40%;font-size:13px;line-height:1.7;margin:0;color:#62736a}
+.town-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.town-card{padding:0;border:1px solid #dde4d9;background:#fff;border-radius:13px;overflow:hidden;text-align:left;box-shadow:0 4px 15px #173f2e07;transition:transform .16s}.town-card:hover{transform:translateY(-3px)}.town-card img{width:100%;height:166px;object-fit:contain;display:block;background:#dce9cb}.town-copy{display:grid;grid-template-columns:1fr auto;padding:11px 13px;gap:3px 8px}.town-copy b{font-size:16px}.town-copy small{font-size:11px;color:#778476;grid-column:1}.town-copy em{font-size:11px;font-style:normal;color:#28664a;background:#e7f2df;padding:3px 7px;border-radius:6px;grid-column:2;grid-row:1/3;align-self:center}
+.outcome-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;padding:13px 0;border-top:1px solid #dfe6dc;border-bottom:1px solid #dfe6dc;gap:10px}.outcome-strip>div{display:flex;gap:10px;align-items:center;border-right:1px solid #dfe6dc;padding-right:8px}.outcome-strip>div:last-child{border:0}.outcome-strip strong{font-size:30px;line-height:1;color:#275a42;font-weight:750}.outcome-strip span{display:flex;flex-direction:column;gap:4px}.outcome-strip b{font-size:12px}.outcome-strip small{font-size:10px;line-height:1.5;color:#7b867b}
+.readiness{display:grid;grid-template-columns:105px repeat(3,1fr);gap:12px;align-items:center;padding:13px 16px;background:#edf1e6;border-radius:10px}.readiness-label{font-size:12px;color:#65735f}.readiness-step{display:flex;gap:8px;align-items:center;position:relative}.readiness-step>span{height:26px;width:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;border:1px solid #c9d1c4;background:#f9fbf6;color:#83917a;font-size:11px}.readiness-step.done>span{background:#2f6749;color:white;border-color:#2f6749}.readiness-step.progress>span{background:#fae9c1;color:#8b641b;border-color:#e5ca83}.readiness-step b{font-size:12px}.readiness-step small{display:block;color:#7a8574;font-size:10px;margin-top:3px}.executive-boundary{font-size:11px;color:#8b7046;margin:10px 1px 0;line-height:1.6}
+.executive .module{margin:0 0 46px;padding-top:12px}.executive .section-top{margin-bottom:17px}.executive .section-top h2{font-size:27px;margin:4px 0 6px}.executive .section-top p{font-size:14px;line-height:1.7;max-width:850px}.executive-media{display:grid;gap:14px;margin-bottom:17px;grid-template-columns:repeat(3,minmax(0,1fr))}.executive-media.phone,.executive-media.videos{grid-template-columns:repeat(2,minmax(0,1fr))}.executive-media.mosaic{grid-template-columns:repeat(6,minmax(0,1fr))}.executive .executive-media .media-card{margin:0;border-radius:13px;border:1px solid #e0e6da;overflow:hidden;background:#fff}.executive .executive-media .image-button{width:100%;height:210px;background:#edf1e3}.executive .executive-media .image-button img{width:100%;height:100%;object-fit:contain}.executive .executive-media.phone .image-button{height:270px}.executive .executive-media.mosaic .image-button{height:185px;background:#f0f4e8}.executive .executive-media.videos .media-card{display:grid;grid-template-columns:170px 1fr;align-items:center;background:#fff}.executive .executive-media.videos video{height:300px;width:170px;background:#18382d;object-fit:contain}.executive .media-copy{padding:12px 13px}.executive .media-copy b{font-size:13px;line-height:1.6}.executive .media-copy small{font-size:11px;line-height:1.6}.executive .media-status{font-size:10px;line-height:1.5;color:#8f733c}.executive .executive-media.mosaic .media-copy{padding:8px}.executive .executive-media.mosaic .media-copy b{font-size:11px}.executive .executive-media.mosaic .media-copy small{display:none}.executive .media-actions{gap:8px;flex-wrap:wrap}.executive .media-actions button{font-size:11px;padding:6px 9px}.executive .media-actions a{font-size:11px}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.takeaway{background:#fff;border:1px solid #e1e7dc;border-radius:10px;padding:13px 14px;display:flex;gap:9px;align-items:flex-start}.takeaway>span{font-size:15px;color:#89917e}.takeaway.done>span{color:#42805d}.takeaway.blocked{background:#fff4e8;border-color:#eed7b9}.takeaway.blocked>span{color:#aa733c}.takeaway p{font-size:13px;line-height:1.7;margin:0}.records-panel,.gallery-panel,.find-panel{border-top:1px solid #dce4d7;margin:13px 0;padding:12px 0}.records-panel>summary,.gallery-panel>summary,.find-panel>summary{font-size:12px;color:#55705b;cursor:pointer;width:fit-content;padding:5px 0}.executive .work-grid{margin-top:15px}.executive .work-card{box-shadow:none;background:#fff;border-color:#e2e7dd;padding:17px}.executive .work-title h3{font-size:15px}.executive .work-summary{font-size:13px;line-height:1.8}.executive .work-note{font-size:11px;line-height:1.7}.original-note{font-size:11px;line-height:1.8;color:#7b857c;margin-top:10px}.original-note>summary{cursor:pointer}.original-note p{font-size:11px;line-height:1.8}.executive .badge{font-size:10px}.executive .link-group{flex-wrap:wrap}.executive .artifact-link{font-size:11px}.executive .filter-bar{margin:10px 0;padding:14px;background:#fff}.executive #executive-search-hint{font-size:11px;color:#82907d}.executive .find-panel{margin-top:0;margin-bottom:38px}.executive .filter-result{font-size:11px}
+.visual-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:240px}.visual-note{border:1px solid #dce4d7;border-radius:14px;background:#edf2e4;padding:28px 23px;display:flex;flex-direction:column;justify-content:center}.visual-note>span{font-size:42px;font-weight:700;line-height:1;color:#719352;margin-bottom:21px}.visual-note>b{font-size:18px}.visual-note p{font-size:13px;color:#6a7e63;line-height:1.8;margin:10px 0 0}.visual-note.blocked{background:#fbf0e2;border-color:#eaddc8}.visual-note.blocked>span{color:#bc9052}.visual-note.pending{background:#eef0ee}.visual-note.pending>span{color:#98a397}.executive .next-grid{grid-template-columns:repeat(3,1fr);gap:16px}.executive .next-card{background:#fff;border:1px solid #dfe6d9;border-radius:14px;padding:24px;min-height:205px}.executive .next-card>b{font-size:18px;display:block}.executive .next-card p{font-size:13px;line-height:1.8}.step-number{display:block;font-size:32px;color:#9ab47c;margin-bottom:20px}.next-reminder{background:#fff5e7;border:1px solid #edddc2;padding:18px 22px;border-radius:12px;margin:22px 0;font-size:13px}.next-reminder p{font-size:12px;margin:7px 0}.executive .page-footer{font-size:10px;padding:15px 32px 28px}.executive.presenting .overview{margin-bottom:0}.executive.presenting main{padding-top:15px}.executive.presenting .module{padding-top:0;margin-bottom:0}.executive.presenting .executive-media.phone .image-button{height:235px}.executive.presenting .executive-media.videos video{height:260px}.executive.presenting .visual-notes{min-height:220px}.executive.presenting .find-panel{display:none}
+@media(min-width:1500px){.town-card img{height:180px}.executive-lead h2{font-size:34px}.executive-media .image-button{height:270px}}
+@media(max-width:1100px) and (min-width:901px){.executive main{padding-left:24px;padding-right:24px}.executive-media.mosaic{grid-template-columns:repeat(3,1fr)}.readiness{grid-template-columns:1fr 1fr 1fr}.readiness-label{display:none}.town-copy{padding:9px}.town-copy b{font-size:14px}.town-copy em{padding:3px 4px}.executive .executive-media.videos .media-card{grid-template-columns:135px 1fr}.executive .executive-media.videos video{width:135px}}
+@media(max-width:900px){.executive .sidebar{position:static;width:100%;height:auto;padding:15px 18px;bottom:auto}.executive .brand{margin-bottom:10px}.executive .brand-mark{width:34px;height:34px}.executive .nav-label,.executive .sidebar-foot{display:none}.executive nav{display:flex;overflow:auto;gap:5px;padding-bottom:4px}.executive nav button{white-space:nowrap;width:auto;min-width:fit-content;font-size:12px;padding:9px 10px}.executive .workspace{margin-left:0}.executive .topbar{padding:9px 18px;min-height:50px;position:sticky;top:0;z-index:12}.executive main{padding:18px}.executive-lead h2{font-size:26px}.executive .executive-media.mosaic{grid-template-columns:repeat(3,1fr)}.executive .executive-media.mosaic .image-button{height:170px}.readiness{grid-template-columns:1fr 1fr 1fr}.readiness-label{display:none}.executive .executive-media.videos .media-card{grid-template-columns:125px 1fr}.executive .executive-media.videos video{width:125px}.executive.presenting .sidebar{display:none}}
+@media(max-width:600px){.executive-heading h1{font-size:21px}.executive-heading{align-items:start;gap:10px}.executive-heading .edition{font-size:10px}.executive-lead{display:block}.executive-lead h2{max-width:100%;font-size:28px}.executive-lead p{max-width:100%;margin-top:11px;font-size:13px}.town-grid{grid-template-columns:1fr}.town-card{display:grid;grid-template-columns:48% 1fr}.town-card img{height:130px}.town-copy{display:flex;flex-direction:column;justify-content:center;padding:14px}.town-copy b{font-size:16px}.town-copy em{width:fit-content;margin-top:7px;font-size:10px}.outcome-strip{grid-template-columns:1fr 1fr;gap:17px 13px;padding:17px 0}.outcome-strip>div:nth-child(2){border:0}.outcome-strip strong{font-size:29px}.outcome-strip b{font-size:12px}.readiness{grid-template-columns:1fr;gap:13px;padding:16px}.readiness-label{display:block}.readiness-step small{font-size:11px}.executive-boundary{font-size:11px}.executive .topbar .eyebrow{display:none}.executive .topbar #period{font-size:10px}.executive .top-actions{gap:5px}.executive .top-actions button{font-size:11px;padding:8px 10px}.executive .section-top h2{font-size:25px}.executive .section-top p{font-size:13px}.executive-media,.executive-media.phone,.executive-media.videos{grid-template-columns:1fr}.executive .executive-media.mosaic{grid-template-columns:repeat(2,1fr)}.executive .executive-media.mosaic .image-button{height:185px}.executive .executive-media .image-button{height:210px}.executive .executive-media.phone .image-button{height:250px}.executive .executive-media.videos .media-card{grid-template-columns:145px 1fr}.executive .executive-media.videos video{width:145px;height:260px}.takeaways,.visual-notes,.executive .next-grid{grid-template-columns:1fr}.takeaway{padding:12px}.visual-notes{gap:10px;min-height:0}.visual-note{padding:22px;display:grid;grid-template-columns:55px 1fr;gap:6px 13px}.visual-note>span{grid-row:1/3;font-size:30px;margin:0;align-self:center}.visual-note>b{font-size:16px}.visual-note p{font-size:12px;margin:0}.executive .next-card{min-height:0;padding:22px}.step-number{font-size:25px;margin-bottom:12px}.executive .media-grid{grid-template-columns:1fr 1fr}.executive .work-grid{grid-template-columns:1fr}.executive .work-title{gap:8px}.executive .page-footer{padding:18px}.executive .presentation-controls{padding:9px 12px;gap:9px}.executive .presentation-controls button{padding:9px 12px;font-size:12px}.executive .key-hint{display:none}.executive #stage-counter{font-size:11px}}
 
+.executive .play-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0 0 16px;padding:12px 18px;background:#e8efe0;border-radius:10px}.play-flow>div{display:flex;gap:8px;align-items:center;position:relative}.play-flow>div:not(:last-child):after{content:"→";position:absolute;right:0;color:#98ad86}.play-flow span{display:grid;place-items:center;background:#d5e4c5;color:#52753a;width:25px;height:25px;border-radius:50%;font-size:11px}.play-flow b{font-size:12px}@media(max-width:600px){.executive .play-flow{padding:12px 8px;gap:7px}.play-flow>div{display:block;text-align:center}.play-flow span{margin:0 auto 5px}.play-flow b{font-size:10px}.play-flow>div:not(:last-child):after{top:6px;right:-6px}}
 
-.report-lead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font-size:15px}
-.report-lead span{color:#536256;font-size:12px;text-align:right}
-.flow-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:10px}
-.workflow-card{display:flex;flex-direction:column;gap:5px;padding:9px 10px 7px}
-.workflow-card .card-head{margin:0}
-.workflow-card .card-head h2{font-size:20px;color:#244634}
-.workflow-roles,.workflow-links{display:grid;gap:3px;margin:0;min-width:0;font-size:12px;line-height:1.35}
-.workflow-roles div,.workflow-links div{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:baseline;gap:6px}
-.workflow-roles dt,.workflow-links dt{font-weight:700;color:#385d47}
-.workflow-roles dd,.workflow-links dd{margin:0;overflow-wrap:anywhere;color:#3f5446}
-.ua-demo{margin:7px 0 0}
-.ua-demo video{display:block;width:100%;height:228px;background:#182b23;object-fit:contain}
-.ua-v22-picker{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:7px 0 2px;color:#294638;font-size:12px}
-.ua-v22-picker select{max-width:100%;min-height:32px;padding:3px 7px;border:1px solid #8ca694;border-radius:6px;background:#fff;color:#233d31;font:inherit}
-.ua-demo figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px}
-.ua-demo figcaption button{flex:none}
-.ua-v22-evidence .thumb button{height:70px}
-@media(max-width:660px){.ua-demo video{height:245px}}
-.workflow-examples{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:5px 0 3px}
-.workflow-example{min-width:0;padding:6px 7px;background:#f4f8f1;border:1px solid #e2ebdf;border-radius:8px}
-.workflow-example h3{margin:0 0 2px;font-size:13px;color:#294638}
-.workflow-example p{margin:0 0 4px;font-size:12px;line-height:1.42;color:#3f5446}
-.example-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.example-shots .thumb button,.workflow-example>.thumb button{height:78px}
-.order-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:4px 0 0;padding:0;list-style:none;font-size:11px}
-.order-results li{background:#e6f1e1;border-radius:6px;padding:3px 5px;color:#2f5240}
-@media(max-width:660px){.example-shots .thumb button,.workflow-example>.thumb button{height:112px}}
-.ua-localization{margin:8px 0 10px;padding:9px 10px;border-radius:8px;background:#e8f1e3;color:#294638}
-.ua-localization h3{margin:0 0 3px;font-size:14px}
-.ua-localization p{margin:0;font-size:12px;line-height:1.5}
-.ua-locales{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;padding:0;list-style:none}
-.ua-locales li{border-radius:10px;background:#fff;padding:1px 6px;font-size:11px}
-.workflow-result{margin:0;color:#304b3b;font-size:13px;line-height:1.42;min-height:2.84em}
-.workflow-content{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:8px;align-items:start}
-.workflow-copy{min-width:0}
-.workflow-content .workflow-result{margin-top:5px;min-height:0}
-.workflow-media{width:100%;min-width:0}
-.workflow-media .clips{gap:4px}
-.workflow-media .clips figcaption{display:grid;justify-items:start;gap:2px;padding:2px 4px}
-.workflow-media .clips figcaption button{padding:1px 5px}
-.thumb{min-width:0;margin:0;background:#edf1e6;border:1px solid #dce5d8;border-radius:8px;overflow:hidden}
-.thumb button{padding:0;border:0;background:transparent;width:100%;height:94px;display:block}
-.thumb img{display:block;width:100%;height:100%;object-fit:contain}
-.thumb figcaption{padding:2px 5px;font-size:11px;line-height:1.4;color:#435749;text-align:center}
-.workflow-media .thumb button,.workflow-media .clip video{height:96px}
-.workflow-media .clip figcaption{min-height:24px}
-.workflow-media .clip strong{font-size:11px}
-.workflow-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto;padding-top:1px}
-.workflow-links div{grid-template-columns:26px minmax(0,1fr);gap:3px}
-.workflow-card details{margin:0;padding-top:3px}
-.workflow-card summary{font-size:12px}
-.cluster-assignments{display:grid;gap:5px;margin:8px 0;padding:0;list-style:none}
-.cluster-assignments li{display:grid;gap:1px;padding:4px 7px;border:1px solid #dce7d9;border-radius:7px;background:#f8faf5;font-size:12px;line-height:1.4}
-.cluster-assignments strong{color:#274634}
-.cluster-task-links{display:flex;flex-wrap:wrap;gap:2px 9px}
-@media(max-width:1000px){.flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:660px){.flow-grid{grid-template-columns:minmax(0,1fr)}.workflow-content{grid-template-columns:minmax(0,1fr)}.workflow-result{min-height:0}.workflow-media .thumb button,.workflow-media .clip video{height:138px}}
+@media(min-width:1101px){.town-card img{height:190px}.outcome-strip b{font-size:13px}.outcome-strip small{font-size:11px}.readiness-label,.readiness-step b{font-size:13px}.readiness-step small{font-size:11px}.executive-boundary{font-size:13px;line-height:1.8}.executive-lead p{font-size:14px}}
+/* A portrait gameplay screenshot with room for a readable caption. */
+.overview-process{margin:0 0 13px;scroll-margin-top:76px}
+.overview-process h3{margin:0 0 7px;font-size:14px}
+.overview-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.overview-timeline li{min-width:0;padding:8px 9px;border:1px solid #dce5d8;border-top:2px solid #8ba780;border-radius:8px;background:#f2f5ec}
+.overview-timeline span{display:block;color:#43734f;font-size:12px;font-weight:700}
+.overview-timeline b{display:block;margin:3px 0;font-size:12px;line-height:1.35}
+.overview-timeline p{margin:0;color:#52665a;font-size:11px;line-height:1.5}
+.overview-process .records-panel{margin:7px 0 0;padding:0;border:0;background:transparent}
+.overview-process .records-panel summary{padding:2px 0}
+.overview-with-timeline .town-card img{height:118px}
+.overview-with-timeline .outcome-strip{margin:10px 0;padding:9px 0}
+.overview-with-timeline .readiness{padding:9px 12px}
+.overview-with-timeline .executive-boundary{margin-top:7px}
+@media(max-width:720px){
+  .overview-timeline{grid-template-columns:1fr;gap:6px}
+  .overview-timeline li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:8px;border-top-width:1px;border-left:2px solid #8ba780}
+  .overview-timeline span{grid-row:1/3}
+  .overview-timeline b{margin:0 0 3px}
+}
+.executive .executive-media.snapshot{grid-template-columns:1fr}
+.executive .executive-media.snapshot .media-card{display:grid;grid-template-columns:minmax(250px,36%) minmax(180px,1fr);align-items:center}
+.executive .executive-media.snapshot .image-button{height:420px}
+.executive .executive-media.snapshot .media-copy{padding:24px 28px;max-width:510px}
+.executive .executive-media.snapshot .media-copy b{font-size:17px}
+.executive .executive-media.snapshot .media-copy small{font-size:13px}
+.executive.presenting .executive-media.snapshot .image-button{height:355px}
+.executive .executive-media.snapshot .media-card:not(.portrait){grid-template-columns:minmax(0,2fr) minmax(180px,1fr)}
+.executive .executive-media.snapshot .media-card:not(.portrait) .image-button{height:auto;aspect-ratio:16/10}
+.executive .next-from-meeting .next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.executive .next-from-meeting .next-card small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.executive .next-from-meeting .next-card .artifact-link{display:inline-block;margin-top:12px}
+.overview-with-timeline .town-card img{object-fit:cover;object-position:center 44%}
+.overview-with-timeline .town-card:first-child img{object-position:center 56%}
+.results-first .result-group h3,.module-explanation h3{font-size:16px;margin:18px 0 10px}
+.module-explanation>p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 12px}
+.results-first .visual-notes{min-height:0;margin-bottom:20px}
+.results-first .visual-note{padding:16px}
+.results-first .visual-note>span{font-size:26px;margin-bottom:8px}
+.executive .executive-media.screens{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.executive .executive-media.screens .image-button{height:195px}
+.executive .executive-media.screens .media-copy{padding:9px 11px}
+.executive .executive-media.screens .media-copy b{font-size:12px}
+@media(max-width:600px){
+  .executive .executive-media.snapshot .media-card{display:block}
+  .executive .executive-media.snapshot .image-button{height:420px}
+  .executive .executive-media.snapshot .media-copy{padding:14px}
+  .executive .next-from-meeting .next-grid{grid-template-columns:minmax(0,1fr)}
+  .executive .executive-media.screens{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .executive .executive-media.screens .image-button{height:170px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="header">
-    <h1>动物小镇 · AI 工作周报</h1>
-    <div class="report-date-nav"><a href="archive/">周报仓库</a>
-    <p class="period"><time datetime="2026-11-23">11 月 23 日</time> – <time datetime="2026-11-27">27 日</time></p></div>
-  </header>
-  <main>
-
-
-
-    <p class="report-lead"><strong>六条工作流</strong><span>11 月 27 日 · 核对至 r480</span></p>
-    <div class="grid flow-grid">
-      <section class="card workflow-card" aria-labelledby="ua-title">
-        <header class="card-head"><h2 id="ua-title">自动 UA</h2></header>
-        <div class="workflow-content">
-        <div class="workflow-copy">
-        <dl class="workflow-roles">
-          <div><dt>Agent</dt><dd>产品、二合制作人、UA 素材、运营小云</dd></div>
-          <div><dt>Skill</dt><dd>买量创意、玩法拍摄与剪辑、广告多语种适配、运营核对</dd></div>
-        </dl>
-        <p class="workflow-result">玩法 R4 实录三轮交单。剧情 R29 已更新，待复审。</p>
-        </div>
-        <div class="workflow-media"><div class="clips"><figure class="clip"><video id="uaGameplay" controls playsinline preload="none" src="weekly/20261126/files/ua-tailwood-b-r4.mp4" poster="weekly/20261126/files/ua-tailwood-b-r4-poster.jpg" aria-label="玩法 B R4 · 内审试剪"></video><figcaption><strong>玩法 B R4 · 内审试剪</strong><button type="button" data-play="uaGameplay">播放</button></figcaption></figure><figure class="clip"><video id="uaStory" controls playsinline preload="none" src="weekly/20261126/files/ua-loaf-r29-480p.mp4" poster="weekly/20261126/files/ua-loaf-r29-poster.jpg" aria-label="剧情 R29 · 内部复审样片"></video><figcaption><strong>剧情 R29 · 内部复审样片</strong><button type="button" data-play="uaStory">播放</button></figcaption></figure></div></div>
-        </div>
-        <section class="ua-localization" aria-labelledby="ua-localization-title"><h3 id="ua-localization-title">视频多语言适配 · 支持 8 种语言</h3><p>自动换文字、图片、对白和配音，也能调整部分口型。已交商业化小组试用，等待反馈。</p><ul class="ua-locales" aria-label="支持的语言"><li>简中</li><li>繁中</li><li>西语</li><li>德语</li><li>阿语</li><li>韩语</li><li>印尼语</li><li>马来语</li></ul><p><strong>《一美分小费》V22 · 七语种完整审阅片</strong></p><label class="ua-v22-picker" for="uaV22Language">切换语种<select id="uaV22Language"><option value="zh-TW" data-src="weekly/20261126/files/one-cent-tip-zh-TW-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-zh-TW-v22-poster.png">繁体中文</option><option value="es" data-src="weekly/20261126/files/one-cent-tip-es-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-es-v22-poster.png">西班牙语</option><option value="de-DE" data-src="weekly/20261126/files/one-cent-tip-de-DE-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-de-DE-v22-poster.png">德语</option><option value="ar" data-src="weekly/20261126/files/one-cent-tip-ar-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-ar-v22-poster.png">阿拉伯语</option><option value="ko-KR" data-src="weekly/20261126/files/one-cent-tip-ko-KR-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-ko-KR-v22-poster.png">韩语</option><option value="id-ID" data-src="weekly/20261126/files/one-cent-tip-id-ID-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-id-ID-v22-poster.png">印尼语</option><option value="ms-MY" data-src="weekly/20261126/files/one-cent-tip-ms-MY-v22.mp4" data-poster="weekly/20261126/files/one-cent-tip-ms-MY-v22-poster.png">马来语</option></select></label><figure class="clip ua-demo" id="ua-v22-review"><video id="uaV22Film" controls playsinline preload="none" src="weekly/20261126/files/one-cent-tip-zh-TW-v22.mp4" poster="weekly/20261126/files/one-cent-tip-zh-TW-v22-poster.png" aria-label="一美分小费 V22 · 繁体中文"></video><figcaption><button type="button" data-play="uaV22Film">播放</button><span>每支约 36 秒 · 可切换到同一时点</span></figcaption></figure><details class="ua-v22-evidence"><summary>看七种片尾和图文对照</summary><div class="example-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/one-cent-tip-v22-outros.jpg" aria-label="放大七语种片尾实帧"><img src="weekly/20261126/files/one-cent-tip-v22-outros.jpg" loading="lazy" alt="七语种片尾实帧"></button><figcaption>七语种片尾实帧</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/one-cent-tip-v22-text-review.jpg" aria-label="放大七语种图文实帧"><img src="weekly/20261126/files/one-cent-tip-v22-text-review.jpg" loading="lazy" alt="七语种图文实帧"></button><figcaption>七语种图文实帧</figcaption></figure></div></details></section>
-        <dl class="workflow-links">
-          <div><dt>交付</dt><dd><a href="weekly/20261126/files/ua-loaf-r29-480p.mp4" target="_blank" rel="noopener">新版剧情样片 MP4</a></dd></div>
-          <div><dt>验收</dt><dd><a href="weekly/20261126/files/ua-new-samples-20261127.md" data-document target="_blank" rel="noopener">两支样片复核</a> · <a href="weekly/20261126/files/ua-localization-trial-20261127.md" data-document target="_blank" rel="noopener">多语言工具试用</a> · <a href="weekly/20261126/files/one-cent-tip-v22-review-evidence.md" data-document target="_blank" rel="noopener">V22 样片与审阅记录</a></dd></div>
-        </dl>
-        <details><summary>产品决策、样片和运营承接</summary><p class="capt">玩法 R4 把三次交单接到一张缺木板的新订单。剧情 R29 调整了水花、对应音效和片尾。试投回执待核。</p>
-          <div class="inline-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/ua-loaf-r29-rain-review.jpg" aria-label="放大 R29 · 雨景修订实帧"><img src="weekly/20261126/files/ua-loaf-r29-rain-review.jpg" loading="lazy" alt="R29 · 雨景修订实帧"></button><figcaption>R29 · 雨景修订实帧</figcaption></figure></div>
-          <div class="links"><a href="weekly/20261126/files/ua-tailwood-b-r4.mp4" target="_blank" rel="noopener">玩法 R4 MP4</a><a href="weekly/20261126/files/ua-new-samples-20261127.md" data-document target="_blank" rel="noopener">样片交付与复核</a><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">分镜审核 Skill 更新</a><a href="weekly/20261126/files/ai-role-workflow-record.md" data-document target="_blank" rel="noopener">分工与 Skill 记录</a><a href="weekly/20261126/files/readme-a454a3fdb866.md" data-document target="_blank" rel="noopener">历史样片归档</a><a href="weekly/20261126/files/tp2s-v46-editable-f7cb6d76466d.zip" target="_blank" rel="noopener">历史 v46 可编辑工程</a><a href="weekly/20261126/files/readme-6062166159b2.md" data-document target="_blank" rel="noopener">本地化 Skill 发布回执</a><a href="weekly/20261126/files/readme-14a8df8893bf.md" data-document target="_blank" rel="noopener">换皮流程验证</a></div>
-        </details>
-      </section>
-      <section class="card workflow-card" aria-labelledby="design-title">
-        <header class="card-head"><h2 id="design-title">自动设计</h2></header>
-        <div class="workflow-content">
-        <div class="workflow-copy">
-        <dl class="workflow-roles">
-          <div><dt>Agent</dt><dd>二合大牛、主策与数值策划</dd></div>
-          <div><dt>Skill</dt><dd>Foodstars 新手研究、新手引导调优</dd></div>
-        </dl>
-        <p class="workflow-result">重排客栈和早餐亭的委托，新增 4 个可选单。新版规则已复跑。</p>
-        </div>
-        <div class="workflow-media"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-design-proof.png" aria-label="放大r478 · 修门 12 金币"><img src="weekly/20261126/files/r478-design-proof.png" alt="r478 · 修门 12 金币"></button><figcaption>r478 · 修门 12 金币</figcaption></figure></div>
-        </div>
-        <div class="workflow-examples"><section class="workflow-example"><h3>开局两单接到修门</h3><p>第一单给 4 金，第二单给 8 金，刚好够用 12 金修车站门。</p><div class="example-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-example-first-order-delivered.png" aria-label="放大 第一单 · 到账 4 金"><img src="weekly/20261126/files/r478-example-first-order-delivered.png" loading="lazy" alt="第一单 · 到账 4 金"></button><figcaption>第一单 · 到账 4 金</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-design-proof.png" aria-label="放大 第二单后 · 可支付 12 金"><img src="weekly/20261126/files/r478-design-proof.png" loading="lazy" alt="第二单后 · 可支付 12 金"></button><figcaption>第二单后 · 可支付 12 金</figcaption></figure></div></section><section class="workflow-example"><h3>给合成成品安排去处</h3><p>可选委托 10 → 14。四张建设委托随对应进度开放，给这些高级成品明确的交付用途。</p><ul class="order-results"><li>餐椅 · 56 金</li><li>长椅 · 116 金</li><li>防雨罩 · 26 金</li><li>三明治 · 56 金</li></ul></section></div>
-        <dl class="workflow-links">
-          <div><dt>交付</dt><dd><a href="weekly/20261126/files/r478-opening-economy.xlsx" target="_blank" rel="noopener">新版策划源表</a></dd></div>
-          <div><dt>验收</dt><dd><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">新旧委托对照</a> · <a href="weekly/20261126/files/design-production-examples-20261127.md" data-document target="_blank" rel="noopener">设计与复跑</a></dd></div>
-        </dl>
-        <details><summary>策划表与竞品拆解</summary><div class="links"><a href="weekly/20261126/files/ai-role-workflow-record.md" data-document target="_blank" rel="noopener">分工与 Skill 记录</a><a href="weekly/20261126/files/material-2564ed2a5caf.xlsx" target="_blank" rel="noopener">下午交接表</a><a href="weekly/20261126/files/flambe-mainline-001af76b0e0c.xlsx" target="_blank" rel="noopener">可编辑策划源表</a><a href="weekly/20261126/files/readme-2228b0661384.md" data-document target="_blank" rel="noopener">数值交接说明</a><a href="weekly/20261126/files/material-e4a6e4d4de7f.md" data-document target="_blank" rel="noopener">竞品逐单拆解</a></div></details>
-      </section>
-      <section class="card workflow-card" aria-labelledby="production-title">
-        <header class="card-head"><h2 id="production-title">自动制作</h2></header>
-        <div class="workflow-content">
-        <div class="workflow-copy">
-        <dl class="workflow-roles">
-          <div><dt>Agent</dt><dd>客户端研发，实例名待核</dd></div>
-          <div><dt>Skill</dt><dd>客户端代码审核、出包校验</dd></div>
-        </dl>
-        <p class="workflow-result">正式棋盘换新。新档能合成、交单和修门，手机包待验。</p>
-        </div>
-        <div class="workflow-media"><figure class="clip"><video id="currentGame" controls playsinline preload="none" src="weekly/20261126/files/r478-opening.mp4" poster="weekly/20261126/files/r478-game-poster.png" aria-label="r478 · 开局实录"></video><figcaption><strong>r478 · 开局实录</strong><button type="button" data-play="currentGame">播放</button></figcaption></figure></div>
-        </div>
-        <div class="workflow-examples"><section class="workflow-example"><h3>修门后马上看到结果</h3><p>交互接通扣费、木板进场和门口恢复通行。桌面实录已走通。</p><div class="example-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-example-pr02-planks-moving.png" aria-label="放大 扣费后 · 木板进场"><img src="weekly/20261126/files/r478-example-pr02-planks-moving.png" loading="lazy" alt="扣费后 · 木板进场"></button><figcaption>扣费后 · 木板进场</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-example-pr02-window-reopened.png" aria-label="放大 施工后 · 门口恢复通行"><img src="weekly/20261126/files/r478-example-pr02-window-reopened.png" loading="lazy" alt="施工后 · 门口恢复通行"></button><figcaption>施工后 · 门口恢复通行</figcaption></figure></div></section><section class="workflow-example"><h3>棋盘加载时可以返回</h3><p>等待时能回到城镇，再点合成可以重新打开棋盘。桌面实点已复验。</p><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-board-loading.png" aria-label="放大 加载中的实际画面"><img src="weekly/20261126/files/r478-board-loading.png" loading="lazy" alt="加载中的实际画面"></button><figcaption>加载中的实际画面</figcaption></figure></section></div>
-        <dl class="workflow-links">
-          <div><dt>交付</dt><dd><a href="weekly/20261126/files/readme-2228b0661384.md" data-document target="_blank" rel="noopener">客户端交接</a></dd></div>
-          <div><dt>验收</dt><dd><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">新版工程与验收</a> · <a href="weekly/20261126/files/design-production-examples-20261127.md" data-document target="_blank" rel="noopener">施工与返回复验</a></dd></div>
-        </dl>
-        <details><summary>工程证据和出包核验</summary>
-          <div class="inline-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/current-material-source.png" aria-label="放大此前 r465 · 材料来源弹窗"><img src="weekly/20261126/files/current-material-source.png" loading="lazy" alt="此前 r465 · 材料来源弹窗"></button><figcaption>此前 r465 · 材料来源弹窗</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r469-board-frame.png" aria-label="放大r469 · 正式棋盘"><img src="weekly/20261126/files/r469-board-frame.png" loading="lazy" alt="r469 · 正式棋盘"></button><figcaption>r469 · 正式棋盘</figcaption></figure></div>
-          <div class="links"><a href="weekly/20261126/files/r471-opening-and-garden-check.md" data-document target="_blank" rel="noopener">r471 上轮复测</a><a href="weekly/20261126/files/r471-opening.mp4" target="_blank" rel="noopener">r471 上轮实录</a><a href="weekly/20261126/files/ai-role-workflow-record.md" data-document target="_blank" rel="noopener">分工与 Skill 记录</a><a href="weekly/20261126/files/readme-2228b0661384.md" data-document target="_blank" rel="noopener">客户端交接</a><a href="weekly/20261126/files/android-reference-profile-20261124-7be0f45fc815.md" data-document target="_blank" rel="noopener">出包核验记录</a><a href="weekly/20261126/files/board-sort-restoration-20261125-e52979e07f1a.md" data-document target="_blank" rel="noopener">棋盘整理修复回执</a></div>
-        </details>
-      </section>
-      <section class="card workflow-card" aria-labelledby="art-title">
-        <header class="card-head"><h2 id="art-title">自动美术</h2></header>
-        <div class="workflow-content">
-        <div class="workflow-copy">
-        <dl class="workflow-roles">
-          <div><dt>Agent</dt><dd>棋盘、场景和角色美术</dd></div>
-          <div><dt>Skill</dt><dd>棋盘落地、场景制作、D2 角色</dd></div>
-        </dl>
-        <p class="workflow-result">新版棋盘、锁区和订单画面已接入。车站拆件仍待整景验收。</p>
-        </div>
-        <div class="workflow-media"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-board-proof.png" aria-label="放大r478 · 正式棋盘"><img src="weekly/20261126/files/r478-board-proof.png" alt="r478 · 正式棋盘"></button><figcaption>r478 · 正式棋盘</figcaption></figure></div>
-        </div>
-        <dl class="workflow-links">
-          <div><dt>交付</dt><dd><a href="weekly/20261126/files/readme-288c27901ec8.md" data-document target="_blank" rel="noopener">场景 Skill 与资产归档</a></dd></div>
-          <div><dt>验收</dt><dd><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">新版棋盘实机</a></dd></div>
-        </dl>
-        <details><summary>候选图、前后对照与 Skill 归档</summary>
-          <p class="capt">松湾三态和居民入景仍为美术候选。地图拆件新增回装验收方法，车站整景仍待签收。</p><div class="inline-shots candidate-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/scene-art-r05-candidate.jpg" aria-label="放大场景与角色返修 · 候选"><img src="weekly/20261126/files/scene-art-r05-candidate.jpg" loading="lazy" alt="场景与角色返修 · 候选"></button><figcaption>场景与角色返修 · 候选</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/pinebay-three-stage-candidate.jpg" aria-label="放大松湾三态 · 候选"><img src="weekly/20261126/files/pinebay-three-stage-candidate.jpg" loading="lazy" alt="松湾三态 · 候选"></button><figcaption>松湾三态 · 候选</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/scene-art-r05-changes.jpg" aria-label="放大场景修改对照 · 候选"><img src="weekly/20261126/files/scene-art-r05-changes.jpg" loading="lazy" alt="场景修改对照 · 候选"></button><figcaption>场景修改对照 · 候选</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/scene-art-r05-characters.jpg" aria-label="放大角色入景对照 · 候选"><img src="weekly/20261126/files/scene-art-r05-characters.jpg" loading="lazy" alt="角色入景对照 · 候选"></button><figcaption>角色入景对照 · 候选</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/pinebay-before-repair-9ee5870542ed.png" aria-label="放大松湾调整前 · 候选"><img src="weekly/20261126/files/pinebay-before-repair-9ee5870542ed.png" loading="lazy" alt="松湾调整前 · 候选"></button><figcaption>松湾调整前 · 候选</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/pinebay-flourishing-roof-tree-80d7670e5f4d.png" aria-label="放大松湾调整后 · 候选"><img src="weekly/20261126/files/pinebay-flourishing-roof-tree-80d7670e5f4d.png" loading="lazy" alt="松湾调整后 · 候选"></button><figcaption>松湾调整后 · 候选</figcaption></figure></div>
-          <div class="links"><a href="weekly/20261126/files/ai-role-workflow-record.md" data-document target="_blank" rel="noopener">分工与 Skill 记录</a><a href="weekly/20261126/files/readme-c2f1bc872ba3.md" data-document target="_blank" rel="noopener">松湾制作记录</a><a href="weekly/20261126/files/readme-288c27901ec8.md" data-document target="_blank" rel="noopener">场景 Skill 与米洛资产归档</a></div>
-        </details>
-      </section>
-      <section class="card workflow-card" aria-labelledby="qa-title">
-        <header class="card-head"><h2 id="qa-title">自动测试与迭代</h2></header>
-        <div class="workflow-content">
-        <div class="workflow-copy">
-        <dl class="workflow-roles">
-          <div><dt>Agent</dt><dd>小Q、客户端 QA</dd></div>
-          <div><dt>Skill</dt><dd>历史缺陷回归</dd></div>
-        </dl>
-        <p class="workflow-result">模拟器和桌面专项有回执。25–27 日内测的真机用包仍待核。</p>
-        </div>
-        <div class="workflow-media"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-qa-repair.png" aria-label="放大r478 桌面复测 · 修门完成"><img src="weekly/20261126/files/r478-qa-repair.png" alt="r478 桌面复测 · 修门完成"></button><figcaption>r478 桌面复测 · 修门完成</figcaption></figure></div>
-        </div>
-        <dl class="workflow-links">
-          <div><dt>交付</dt><dd><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">桌面开局复测</a></dd></div>
-          <div><dt>验收</dt><dd><a href="weekly/20261126/files/company-qa-20261125-27.md" data-document target="_blank" rel="noopener">公司功能 QA 回查</a></dd></div>
-        </dl>
-        <details><summary>25–27 日功能 QA 与待复验</summary>
-          <div class="cluster-assignments" aria-label="公司内部功能 QA 回查">
-            <p class="capt"><strong>25 日 · v96／r396 模拟器。</strong> 39 个历史项里，21 个在所测条件下未复现，11 个只复测了一部分，5 个复现，1 个场景没能重现，1 个判为非缺陷。另确认建设预览英文被截断。</p>
-            <p class="capt"><strong>27 日 · 正式桌面。</strong> 开局 56 项和棋盘返回 20 项通过。风铃花园 32 个委托的规则复算通过。</p>
-            <p class="capt"><strong>待同包真机。</strong> 实际安装包和实体手机回执待核。封箱详情、拖放后绿色提示、详情遮挡需在手机上复验。五玩法预览仍待交 APK，独立验收未派发。</p>
-          </div>
-          <div class="links"><a href="weekly/20261126/files/company-qa-20261125-27.md" data-document target="_blank" rel="noopener">25–27 日核对明细</a><a href="http://sha1553:8788/?view=tasks&amp;task=1574eecd-1840-4824-b441-c0d0f8112d16" target="_blank" rel="noopener">工作站出包回执（内网）</a><a href="http://sha1553:8788/?view=tasks&amp;task=744c6c2b-8045-417b-b9ab-aaf694c81847" target="_blank" rel="noopener">工作站独立复验（内网）</a></div>
-          <div class="inline-shots"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/company-qa-r396-build-text.png" aria-label="放大 25 日 MuMu · 建设预览截字"><img src="weekly/20261126/files/company-qa-r396-build-text.png" loading="lazy" alt="25 日 MuMu · 建设预览截字"></button><figcaption>25 日 MuMu · 建设预览截字</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r478-board-loading.png" aria-label="放大r478 · 棋盘加载中可返回"><img src="weekly/20261126/files/r478-board-loading.png" loading="lazy" alt="r478 · 棋盘加载中可返回"></button><figcaption>r478 · 棋盘加载中可返回</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r469-loading-cancel.png" aria-label="放大r469 复测 · 棋盘加载中可返回"><img src="weekly/20261126/files/r469-loading-cancel.png" loading="lazy" alt="r469 复测 · 棋盘加载中可返回"></button><figcaption>r469 复测 · 棋盘加载中可返回</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/r469-board-frame.png" aria-label="放大r469 复测 · 进入棋盘"><img src="weekly/20261126/files/r469-board-frame.png" loading="lazy" alt="r469 复测 · 进入棋盘"></button><figcaption>r469 复测 · 进入棋盘</figcaption></figure></div>
-          <div class="links"><a href="weekly/20261126/files/ai-role-workflow-record.md" data-document target="_blank" rel="noopener">分工与 Skill 记录</a><a href="weekly/20261126/files/animaltown-bug-brief-20261125-111630-a1a0d2fc8642.html" target="_blank" rel="noopener">25 日新档 QA</a><a href="weekly/20261126/files/animaltown-bug-brief-20261125-142923-69e3abff6a4c.html" target="_blank" rel="noopener">25 日 v96 模拟器原报告</a><a href="weekly/20261126/files/qa-a0a995305fb0.md" data-document target="_blank" rel="noopener">问题处理与复测</a><a href="weekly/20261126/files/readme-1299eba797fc.md" data-document target="_blank" rel="noopener">首局路线与体力</a><a href="weekly/20261126/files/readme-f6278337024f.md" data-document target="_blank" rel="noopener">历史缺陷回归 Skill</a><a href="weekly/20261126/files/board-action-frame-pacing-20261125-bc1a548d59b0.md" data-document target="_blank" rel="noopener">历史模拟器卡顿对照</a></div>
-        </details>
-      </section>
-      <section class="card workflow-card" aria-labelledby="cluster-title">
-        <header class="card-head"><h2 id="cluster-title">集群工作流</h2></header>
-        <div class="workflow-content">
-        <div class="workflow-copy">
-        <dl class="workflow-roles">
-          <div><dt>Agent</dt><dd>两台工作站完成 Pip 接力和五套棋盘。</dd></div>
-          <div><dt>Skill</dt><dd>角色动画、窗口测试、棋盘换图与核对。</dd></div>
-        </dl>
-        <p class="workflow-result">Pip 跨站复验通过。五套棋盘已合版，末轮独立复验待补。</p>
-        </div>
-        <div class="workflow-media"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/cluster-overview-ed7b30392569.jpg" aria-label="放大工作站调度看板 · 历史实拍"><img src="weekly/20261126/files/cluster-overview-ed7b30392569.jpg" alt="工作站调度看板 · 历史实拍"></button><figcaption>工作站调度看板 · 历史实拍</figcaption></figure></div>
-        </div>
-        <dl class="workflow-links">
-          <div><dt>交付</dt><dd><a href="weekly/20261126/files/board-execution-receipts-20261127.md" data-document target="_blank" rel="noopener">五套棋盘分工与交付</a></dd></div>
-          <div><dt>验收</dt><dd><a href="weekly/20261126/files/workstation-records-ea584c82aad4.html" target="_blank" rel="noopener">工作站原始回执</a></dd></div>
-        </dl>
-        <details>
-          <summary>Agent、Skill 与验收回执</summary>
-          <p class="capt"><strong>Pip 已通过。</strong> SHA1713 核对 3 件动画资源和 9 个动作，按角色 Spine Skill 交回核验数据。SHA1256 复核同一份数据，使用角色 Spine、Godot 自动检查和界面交互方法做窗口复验。50 项窗口检查通过，日志、代表帧和证据包已留档。</p>
-          <div class="links"><a href="http://sha1553:8788/?view=tasks&amp;task=53a56f7b-8ac3-4761-bbea-f1daba8ef60a" target="_blank" rel="noopener">资源核验</a><a href="http://sha1553:8788/?view=tasks&amp;task=f08c9993-36ac-475e-9933-8638fcc3517b" target="_blank" rel="noopener">窗口复验</a></div>
-          <p class="capt"><strong>五套棋盘已冻结候选。</strong> 两台工作站完成五条制作线。海边首轮交齐，其余四套按样板接力补齐。每套 582 件，同一 Windows 候选 <code>f898ddc3</code> 已跑通开局。</p>
-          <ul class="cluster-assignments" aria-label="五套棋盘的实际工作站和 Agent">
-            <li><strong>海边木作</strong><span>SHA1713 Agent 1 完成全量</span><span class="cluster-task-links"><a href="http://sha1553:8788/?view=tasks&amp;task=df94019f-99d1-4d62-acec-20480c0ac5af" target="_blank" rel="noopener" aria-label="制作回执 TASK-00186">制作回执</a></span></li>
-            <li><strong>花园温室</strong><span>SHA1256 Agent 2 样板，SHA1713 补齐</span><span class="cluster-task-links"><a href="http://sha1553:8788/?view=tasks&amp;task=e341302a-e4df-4481-8c2d-f5290180ca08" target="_blank" rel="noopener" aria-label="样板回执 TASK-00187">样板回执</a> <a href="http://sha1553:8788/?view=tasks&amp;task=8218cd6f-216c-4314-ba73-b5e3d58a8bfa" target="_blank" rel="noopener" aria-label="补齐回执 TASK-00193">补齐回执</a></span></li>
-            <li><strong>街角工坊</strong><span>SHA1713 Agent 3 样板，SHA1713 补齐</span><span class="cluster-task-links"><a href="http://sha1553:8788/?view=tasks&amp;task=a4debf21-d381-4ef1-99c9-b1537f6231dc" target="_blank" rel="noopener" aria-label="样板回执 TASK-00188">样板回执</a> <a href="http://sha1553:8788/?view=tasks&amp;task=8317a6d8-ad10-46aa-8a1a-b5a3382727bf" target="_blank" rel="noopener" aria-label="补齐回执 TASK-00194">补齐回执</a></span></li>
-            <li><strong>山间集市</strong><span>SHA1256 Agent 4 样板，SHA1256 补齐</span><span class="cluster-task-links"><a href="http://sha1553:8788/?view=tasks&amp;task=0fcf2b5c-ee3a-449b-9a00-61a2f0ed3ef2" target="_blank" rel="noopener" aria-label="样板回执 TASK-00189">样板回执</a> <a href="http://sha1553:8788/?view=tasks&amp;task=3d5d89d4-f436-4c94-9a8e-f7d380921f17" target="_blank" rel="noopener" aria-label="补齐回执 TASK-00195">补齐回执</a></span></li>
-            <li><strong>灯火广场</strong><span>SHA1713 Agent 5 样板，SHA1256 补齐</span><span class="cluster-task-links"><a href="http://sha1553:8788/?view=tasks&amp;task=02a45df8-0db0-4112-8a82-5aa194c0dc5c" target="_blank" rel="noopener" aria-label="样板回执 TASK-00190">样板回执</a> <a href="http://sha1553:8788/?view=tasks&amp;task=bfeaa110-108a-4139-a8d2-daebc63730b2" target="_blank" rel="noopener" aria-label="补齐回执 TASK-00196">补齐回执</a></span></li>
-          </ul>
-          <p class="capt"><strong>日志核实的 Skill。</strong> 五套均有换图、逐件画面核对、交互验收和客户端接入的 Skill 读取记录。海边另读代码审核、关系核对、GDScript 和行为对照。工坊补齐另读需求验收。<a href="weekly/20261126/files/board-execution-receipts-20261127.md" data-document target="_blank" rel="noopener">看每个会话的 Skill 和验收</a></p>
-          <div class="links"><a href="http://sha1553:8788/?view=tasks&amp;task=a76bf107-b070-4d0e-959e-1a6bf1762b1a" target="_blank" rel="noopener">旧版独立 QA</a><a href="http://sha1553:8788/?view=tasks&amp;task=55d262ae-7e2b-423f-971d-6dd83dc138fb" target="_blank" rel="noopener">集成冻结</a><a href="http://sha1553:8788/?view=tasks&amp;task=90621db8-0bdb-45ec-8c78-5f4d2de67498" target="_blank" rel="noopener">末轮独立 QA</a></div>
-          <p class="capt"><strong>待补验收。</strong> SHA1122 的末轮交付失败，任务取消。旧版验收报告及新版集成回执均已留存，五套尚待独立签收。原任务需公司网络和工作站权限。</p>
-          <div class="links"><a href="weekly/20261126/files/cluster-receipts-20261127.md" data-document target="_blank" rel="noopener">Pip 与合版回执</a><a href="weekly/20261126/files/ai-role-workflow-record.md" data-document target="_blank" rel="noopener">原分工资料</a></div>
-        </details>
-      </section>
-    </div>
-
-    <details class="delta" id="weekly-delta">
-      <summary>每周项目增量对比 <span>11 月 19 日 → 27 日 · 30 项</span></summary>
-      <div class="delta-content">
-        <div class="delta-visual">
-          <div>
-            <h3>上周与本周 · 合成和交单</h3>
-            <figure class="delta-motion">
-              <div class="recording-labels"><span>11 月 20 日 · v35 续档</span><span>11 月 27 日 · r478 新档</span></div>
-              <img id="delta-gif" src="weekly/20261126/files/nov20-v35-nov27-r478-board-compare-poster.jpg" data-poster="weekly/20261126/files/nov20-v35-nov27-r478-board-compare-poster.jpg" data-animated="weekly/20261126/files/nov20-v35-nov27-r478-board-compare.gif" alt="左为 11 月 20 日 v35 续档，右为 11 月 27 日 r478 新档。两侧为合成和交第二单的真实录屏。" width="432" height="468" loading="lazy">
-              <figcaption><button type="button" id="delta-gif-toggle">播放 GIF</button><span>两版都实点合成并交第二单</span></figcaption>
-            </figure>
-          </div>
-          <div>
-            <h3>车站第二单 · 前后画面</h3>
-            <div class="delta-pair"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/nov20-v35-second-order.png" aria-label="放大 11 月 20 日 · v35 续档"><img src="weekly/20261126/files/nov20-v35-second-order.png" loading="lazy" alt="11 月 20 日 · v35 续档"></button><figcaption>11 月 20 日 · v35 续档</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/nov27-r478-second-order.png" aria-label="放大 11 月 27 日 · r478 新档"><img src="weekly/20261126/files/nov27-r478-second-order.png" loading="lazy" alt="11 月 27 日 · r478 新档"></button><figcaption>11 月 27 日 · r478 新档</figcaption></figure></div>
-            <h3>盖布解锁 · 26 日下午交接记录</h3>
-            <div class="delta-pair"><figure><button type="button" aria-label="放大解锁前" data-image="weekly/20261126/files/01-0b56a0bee134.png"><img loading="lazy" src="weekly/20261126/files/01-0b56a0bee134.png" alt="解锁前"></button><figcaption>解锁前</figcaption></figure><figure><button type="button" aria-label="放大解锁后 · 奖励到账" data-image="weekly/20261126/files/02-43bdc4c61107.png"><img loading="lazy" src="weekly/20261126/files/02-43bdc4c61107.png" alt="解锁后 · 奖励到账"></button><figcaption>解锁后 · 奖励到账</figcaption></figure></div>
-          </div>
-        </div>
-        <div class="delta-visual" id="scene-delta">
-          <div>
-            <h3>局外实录 · 米洛早餐亭</h3>
-            <figure class="delta-motion">
-              <div class="recording-labels"><span>11 月 20 日版本 · v35</span><span>11 月 27 日工程 · r486</span></div>
-              <img id="scene-delta-gif" src="weekly/20261126/files/milo-breakfast-v35-r486-poster.jpg" data-poster="weekly/20261126/files/milo-breakfast-v35-r486-poster.jpg" data-animated="weekly/20261126/files/milo-breakfast-v35-r486.gif" alt="米洛早餐亭 10/10 的两个实际运行版本。左为 11 月 20 日 v35 复录，右为 11 月 27 日 r486，能看到 3D 小动物沿场景走动。" width="768" height="452" loading="lazy">
-              <figcaption><button type="button" id="scene-delta-gif-toggle">播放 GIF</button><span>同为早餐亭开张后 · 两版均在 27 日复录</span></figcaption>
-            </figure>
-          </div>
-          <div>
-            <h3>最新工程 · 3D 小动物巡游</h3>
-            <figure class="clip scene-preview"><video id="miloPatrol" src="weekly/20261126/files/milo-breakfast-r486-patrol.mp4" poster="weekly/20261126/files/milo-breakfast-r486-patrol.jpg" controls playsinline preload="none" aria-label="米洛早餐亭 r486 · 3D 角色巡游"></video><figcaption><strong>r486 · 桌面实录</strong><button type="button" data-play="miloPatrol">播放</button></figcaption></figure>
-            <div class="delta-pair"><figure class="thumb"><button type="button" data-image="weekly/20261126/files/milo-breakfast-v35-replay.jpg" aria-label="放大v35 · 上周版本复录"><img src="weekly/20261126/files/milo-breakfast-v35-replay.jpg" loading="lazy" alt="v35 · 上周版本复录"></button><figcaption>v35 · 上周版本复录</figcaption></figure><figure class="thumb"><button type="button" data-image="weekly/20261126/files/milo-breakfast-r486-patrol.jpg" aria-label="放大r486 · 当前工程"><img src="weekly/20261126/files/milo-breakfast-r486-patrol.jpg" loading="lazy" alt="r486 · 当前工程"></button><figcaption>r486 · 当前工程</figcaption></figure></div>
-            <p class="delta-meta"><a href="weekly/20261126/files/milo-breakfast-comparison-20261127.md" data-document target="_blank" rel="noopener">早餐亭实录与版本记录</a></p>
-          </div>
-        </div>
-        <details id="delta-1" class="delta-group"><summary>正式工程与功能 <span>· 21 项</span></summary><table class="delta-table" aria-label="正式工程与功能"><colgroup><col><col><col></colgroup><thead><tr><th scope="col">变化项</th><th scope="col">上周</th><th scope="col">本周</th></tr></thead><tbody><tr><th scope="row">默认玩法与出包<span class="delta-status">模拟器已复验</span></th><td><span class="delta-side">上周</span><p>内测车站版，备选开场并行</p></td><td><span class="delta-side">本周</span><p>统一车站版，出包可拦错</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/android-reference-profile-20261124-7be0f45fc815.md" data-document target="_blank" rel="noopener">参考包与出包验证</a></div></details></td></tr>
-<tr><th scope="row">序章开场和续玩<span class="delta-status">桌面已实点</span></th><td><span class="delta-side">上周</span><p>车厢教学后进车站</p></td><td><span class="delta-side">本周</span><p>5 秒片头可跳过，旧档可续</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/android-reference-profile-20261124-7be0f45fc815.md" data-document target="_blank" rel="noopener">片头、跳过与旧档</a></div></details></td></tr>
-<tr><th scope="row">章节入口与场景<span class="delta-status">桌面已复验</span></th><td><span class="delta-side">上周</span><p>三处场景已能试玩</p></td><td><span class="delta-side">本周</span><p>进早餐亭后首项建设会弹出</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-chapter-entry.md" data-document target="_blank" rel="noopener">跨章走查</a></div></details></td></tr>
-<tr><th scope="row">订单与续单<span class="delta-status">正式工程交接</span></th><td><span class="delta-side">上周</span><p>主线与续单已走通</p></td><td><span class="delta-side">本周</span><p>可选委托 10 → 14，晚期六种委托按新配置循环</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/material-2564ed2a5caf.xlsx" target="_blank" rel="noopener">下午交接表</a> <a href="weekly/20261126/files/readme-2228b0661384.md" data-document target="_blank" rel="noopener">可运行规则</a></div></details></td></tr>
-<tr><th scope="row">生产器与补货<span class="delta-status">正式工程交接</span></th><td><span class="delta-side">上周</span><p>基础合成和交单已测</p></td><td><span class="delta-side">本周</span><p>六个设备每 45 秒补货</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/readme-2228b0661384.md" data-document target="_blank" rel="noopener">供给规则</a> <a href="weekly/20261126/files/readme-1299eba797fc.md" data-document target="_blank" rel="noopener">运行复测</a></div></details></td></tr>
-<tr><th scope="row">建设与体力节奏<span class="delta-status">自动路线已有结果</span></th><td><span class="delta-side">上周</span><p>三处场景、23 步建设</p></td><td><span class="delta-side">本周</span><p>重排开局供给和委托。早餐亭整段实跑待复验。</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/readme-1299eba797fc.md" data-document target="_blank" rel="noopener">两条自动路线</a> <a href="weekly/20261126/files/material-2564ed2a5caf.xlsx" target="_blank" rel="noopener">建设数值表</a></div></details></td></tr>
-<tr><th scope="row">初始棋盘与解锁奖励<span class="delta-status">桌面实跑</span></th><td><span class="delta-side">上周</span><p>已有开局棋盘和解锁</p></td><td><span class="delta-side">本周</span><p>新版调整上方锁区、建设解锁与奖励</p><div class="inline-shots"><figure><button type="button" aria-label="放大本周操作前" data-image="weekly/20261126/files/01-0b56a0bee134.png"><img src="weekly/20261126/files/01-0b56a0bee134.png" loading="lazy" alt="本周操作前"></button><figcaption>本周操作前</figcaption></figure><figure><button type="button" aria-label="放大本周到账后" data-image="weekly/20261126/files/02-43bdc4c61107.png"><img src="weekly/20261126/files/02-43bdc4c61107.png" loading="lazy" alt="本周到账后"></button><figcaption>本周到账后</figcaption></figure></div></td></tr>
-<tr><th scope="row">棋盘整理<span class="delta-status">内网更新已发</span></th><td><span class="delta-side">上周</span><p>已验常用棋盘操作</p></td><td><span class="delta-side">本周</span><p>v96 内网补回整理</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/board-sort-restoration-20261125-e52979e07f1a.md" data-document target="_blank" rel="noopener">补丁与实点记录</a></div></details></td></tr>
-<tr><th scope="row">棋盘换新与交互修复<span class="delta-status">正式桌面</span></th><td><span class="delta-side">此前</span><p>旧版棋盘和订单栏。</p></td><td><span class="delta-side">本周</span><p>新棋盘接入，修正封箱详情、落位绿格和详情遮挡。</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">新版工程与验收</a></div></details></td></tr>
-<tr><th scope="row">棋盘拖拽与订单横滑<span class="delta-status">桌面已复验</span></th><td><span class="delta-side">上周</span><p>已调整订单显示</p></td><td><span class="delta-side">本周</span><p>拖走棋子后原格恢复，顾客跟随横滑</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-scroll-and-drag.md" data-document target="_blank" rel="noopener">拖拽和横滑复测</a></div></details></td></tr>
-<tr><th scope="row">仓库、售价与撤销<span class="delta-status">规则及事务回归</span></th><td><span class="delta-side">上周</span><p>已有资产收支检查</p></td><td><span class="delta-side">本周</span><p>先用盘面再扣仓库，70 种材料卖出换体力</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/qa-a0a995305fb0.md" data-document target="_blank" rel="noopener">交单、仓库与撤销</a> <a href="weekly/20261126/files/readme-2228b0661384.md" data-document target="_blank" rel="noopener">材料售价口径</a></div></details></td></tr>
-<tr><th scope="row">顾客动作与交付<span class="delta-status">桌面已复验</span></th><td><span class="delta-side">上周</span><p>已有接物和交单反馈</p></td><td><span class="delta-side">本周</span><p>五位顾客实跑待机、眨眼、接物和退场</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-order-animation.md" data-document target="_blank" rel="noopener">订单交付复测</a> <a href="weekly/20261126/files/delta-order-idle.md" data-document target="_blank" rel="noopener">待机和双单复测</a></div></details></td></tr>
-<tr><th scope="row">连续交单、升等与到账<span class="delta-status">桌面专项</span></th><td><span class="delta-side">上周</span><p>已有金币和建设回执</p></td><td><span class="delta-side">本周</span><p>第二单排队演出，奖励到账后退场</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-level-and-reward.md" data-document target="_blank" rel="noopener">连交和升级复测</a></div></details></td></tr>
-<tr><th scope="row">操作按钮、文案与竖屏<span class="delta-status">桌面已验证</span></th><td><span class="delta-side">上周</span><p>调整订单、奖励和底栏</p></td><td><span class="delta-side">本周</span><p>按钮统一，长短屏复测</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-button-and-screen.md" data-document target="_blank" rel="noopener">长短屏复测</a> <a href="weekly/20261126/files/qa-a0a995305fb0.md" data-document target="_blank" rel="noopener">章节标题、导航和文案</a></div></details></td></tr>
-<tr><th scope="row">合成操作卡顿<span class="delta-status">模拟器候选</span></th><td><span class="delta-side">上周</span><p>已减少重复刷新</p></td><td><span class="delta-side">本周</span><p>同机卡顿 11 → 0，待真机验</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/board-action-frame-pacing-20261125-bc1a548d59b0.md" data-document target="_blank" rel="noopener">同机会话实测</a></div></details></td></tr>
-<tr><th scope="row">订单材料怎么获得<span class="delta-status">晚间工程 · 已见弹窗</span></th><td><span class="delta-side">上周</span><p>能查看材料合成关系</p></td><td><span class="delta-side">本周</span><p>点订单材料，直接显示来源和合成链</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/current-engine-record.md" data-document target="_blank" rel="noopener">19:22 工程复验留档</a></div></details></td></tr>
-<tr><th scope="row">进棋盘等待与返回<span class="delta-status">晚间工程 · 桌面复测</span></th><td><span class="delta-side">上周</span><p>进入棋盘时等待资源</p></td><td><span class="delta-side">本周</span><p>提前准备画面，加载能返回，重进可用</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/current-engine-record.md" data-document target="_blank" rel="noopener">19:22 工程复验留档</a></div></details></td></tr>
-<tr><th scope="row">场景内动物巡游<span class="delta-status">r469 · 工程已接入</span></th><td><span class="delta-side">上周</span><p>有场景常驻角色动作</p></td><td><span class="delta-side">本周</span><p>补入巡游路径、步幅与贴地动作</p></td></tr>
-<tr><th scope="row">风铃花园<span class="delta-status">r478 · 规则复跑通过</span></th><td><span class="delta-side">上周</span><p>范围到早餐亭</p></td><td><span class="delta-side">本周</span><p>32 份委托规则再次通过。整章试玩待验。</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/r471-opening-and-garden-check.md" data-document target="_blank" rel="noopener">开局与花园复测</a></div></details></td></tr>
-<tr><th scope="row">章节资源下载<span class="delta-status">桌面限速与分包验证</span></th><td><span class="delta-side">上周</span><p>试过早餐分享单项分包</p></td><td><span class="delta-side">本周</span><p>首次进客栈 188 → 19.9 MB</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-chapter-priority.md" data-document target="_blank" rel="noopener">首场景下载和恢复</a> <a href="weekly/20261126/files/delta-download-progress.md" data-document target="_blank" rel="noopener">提前下载和进度显示</a></div></details></td></tr>
-<tr><th scope="row">旅行等待、棋盘伙伴与触感<span class="delta-status">源码记录 · 待实测</span></th><td><span class="delta-side">上周</span><p>已有进章等待和触感候选</p></td><td><span class="delta-side">本周</span><p>盖章、伙伴和触感有改动，待实跑</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-engine-scope.md" data-document target="_blank" rel="noopener">工程变更取证范围</a></div></details></td></tr></tbody></table></details><details id="delta-2" class="delta-group"><summary>内容产出与候选 <span>· 5 项</span></summary><table class="delta-table" aria-label="内容产出与候选"><colgroup><col><col><col></colgroup><thead><tr><th scope="col">变化项</th><th scope="col">上周</th><th scope="col">本周</th></tr></thead><tbody><tr><th scope="row">前 20 级玩法候选<span class="delta-status">独立候选</span></th><td><span class="delta-side">上周</span><p>已能试玩前三处场景</p></td><td><span class="delta-side">本周</span><p>独立候选跑到晨市开张</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/delta-20-level-candidate.md" data-document target="_blank" rel="noopener">候选版复测</a> <a href="weekly/20261126/files/workstation-records-ea584c82aad4.html" target="_blank" rel="noopener">原集群需求</a></div></details></td></tr>
-<tr><th scope="row">场景素材与返修<span class="delta-status">美术候选与归档</span></th><td><span class="delta-side">上周</span><p>已有实景和待改场景图</p></td><td><span class="delta-side">本周</span><p>松湾做出三态；米洛恢复 16 张选图</p><div class="inline-shots"><figure><button type="button" aria-label="放大松湾候选返修图" data-image="weekly/20261126/files/pinebay-flourishing-roof-tree-80d7670e5f4d.png"><img src="weekly/20261126/files/pinebay-flourishing-roof-tree-80d7670e5f4d.png" loading="lazy" alt="松湾候选返修图"></button><figcaption>松湾候选返修图</figcaption></figure></div><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/readme-c2f1bc872ba3.md" data-document target="_blank" rel="noopener">松湾三态</a>  <a href="weekly/20261126/files/readme-288c27901ec8.md" data-document target="_blank" rel="noopener">米洛资产归档</a></div></details></td></tr>
-<tr><th scope="row">居民概念<span class="delta-status">概念候选</span></th><td><span class="delta-side">上周</span><p>已有居民草图</p></td><td><span class="delta-side">本周</span><p>新增六位角色概念，待采用</p><div class="inline-shots"><figure><button type="button" aria-label="放大六位居民候选图" data-image="weekly/20261126/files/delta-six-resident-candidates.jpg"><img src="weekly/20261126/files/delta-six-resident-candidates.jpg" loading="lazy" alt="六位居民候选图"></button><figcaption>六位居民候选图</figcaption></figure></div></td></tr>
-<tr><th scope="row">五套棋盘主题<span class="delta-status">整合候选</span></th><td><span class="delta-side">上周</span><p>试玩盘检查过 582 件物品</p></td><td><span class="delta-side">本周</span><p>五套棋盘已合版，16/17 项完成</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/workstation-records-ea584c82aad4.html" target="_blank" rel="noopener">派单与交回记录</a></div></details></td></tr>
-<tr><th scope="row">宣传短片<span class="delta-status">内部样例归档</span></th><td><span class="delta-side">上周</span><p>有修门、合成及救援样片</p></td><td><span class="delta-side">本周</span><p>玩法 B R4 与剧情 R29 已上页，试投待核</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/readme-a454a3fdb866.md" data-document target="_blank" rel="noopener">实录与剧情归档</a> <a href="weekly/20261126/files/tp2s-v46-editable-f7cb6d76466d.zip" target="_blank" rel="noopener">可编辑工程</a> <a href="weekly/20261126/files/ua-tailwood-b-r4.mp4" target="_blank" rel="noopener">玩法 B R4</a> <a href="weekly/20261126/files/tp2s-v46-03548d45d0eb.mp4" target="_blank" rel="noopener">历史 v46</a> <a href="weekly/20261126/files/ua-loaf-r28-480p.mp4" target="_blank" rel="noopener">历史剧情 R28</a> <a href="weekly/20261126/files/ua-loaf-r29-480p.mp4" target="_blank" rel="noopener">剧情 R29</a> <a href="weekly/20261126/files/loaf-r25-b8ec6742cbd7.mp4" target="_blank" rel="noopener">历史剧情 R25</a></div></details></td></tr></tbody></table></details><details id="delta-3" class="delta-group"><summary>AI 与交付流程 <span>· 4 项</span></summary><table class="delta-table" aria-label="AI 与交付流程"><colgroup><col><col><col></colgroup><thead><tr><th scope="col">变化项</th><th scope="col">上周</th><th scope="col">本周</th></tr></thead><tbody><tr><th scope="row">自动设计<span class="delta-status">设计到实跑</span></th><td><span class="delta-side">上周</span><p>开局和订单方案已复算</p></td><td><span class="delta-side">本周</span><p>更新委托与奖励，可选委托增到 14 个</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/material-e4a6e4d4de7f.md" data-document target="_blank" rel="noopener">实录拆解</a> <a href="weekly/20261126/files/material-2564ed2a5caf.xlsx" target="_blank" rel="noopener">数值交付</a> <a href="weekly/20261126/files/readme-1299eba797fc.md" data-document target="_blank" rel="noopener">自动复跑</a></div></details></td></tr>
-<tr><th scope="row">自动 QA 与缺陷复盘<span class="delta-status">两份专项报告</span></th><td><span class="delta-side">上周</span><p>已跑过 23 步和六份 AI 首玩</p></td><td><span class="delta-side">本周</span><p>模拟器和桌面专项有记录，安卓真机待对包</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/animaltown-bug-brief-20261125-111630-a1a0d2fc8642.html" target="_blank" rel="noopener">工程新档报告</a> <a href="weekly/20261126/files/animaltown-bug-brief-20261125-142923-69e3abff6a4c.html" target="_blank" rel="noopener">安卓包报告</a> <a href="weekly/20261126/files/readme-f6278337024f.md" data-document target="_blank" rel="noopener">历史缺陷回归</a></div></details></td></tr>
-<tr><th scope="row">集群工作流<span class="delta-status">Pip 通过 · 五盘待独立签收</span></th><td><span class="delta-side">上周</span><p>已有远端回报与分组交付</p></td><td><span class="delta-side">本周</span><p>Pip 双站接力通过；五盘已冻结候选</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/workstation-records-ea584c82aad4.html" target="_blank" rel="noopener">跨站原始回执</a></div></details></td></tr>
-<tr><th scope="row">制作 Skill<span class="delta-status">可复用流程</span></th><td><span class="delta-side">上周</span><p>已有分工手册和初期案例</p></td><td><span class="delta-side">本周</span><p>新增场景、录制和本地化案例</p><details class="delta-row-evidence"><summary>证据</summary><div class="delta-links"><a href="weekly/20261126/files/readme-288c27901ec8.md" data-document target="_blank" rel="noopener">场景制作</a> <a href="weekly/20261126/files/readme-6062166159b2.md" data-document target="_blank" rel="noopener">本地化</a> <a href="weekly/20261126/files/readme-14a8df8893bf.md" data-document target="_blank" rel="noopener">视频换皮</a></div></details></td></tr></tbody></table></details>
-        <p class="delta-meta"><a href="weekly/20261126/files/r478-engine-verification.md" data-document target="_blank" rel="noopener">新版工程与验收</a> · <a href="weekly/20261126/files/weekly-baseline-nov20-nov27.md" data-document target="_blank" rel="noopener">两版录屏来源</a> · <a href="weekly/20261126/files/delta-previous-week-baseline.md" data-document target="_blank" rel="noopener">上周基线</a> · <a href="weekly/20261126/files/delta-engine-scope.md" data-document target="_blank" rel="noopener">核对范围与待补证据</a></p>
-      </div>
-    </details>
-    <section class="schedule" aria-labelledby="schedule-title">
-      <h2 id="schedule-title">计划节点</h2>
-      <div class="milestone"><b>23 日</b><span>候选版已分段复测，验收待确认</span></div>
-      <div class="milestone"><b>24 日</b><span>试投未见回执</span></div>
-      <div class="milestone"><b>25–27 日</b><span>已核模拟器和桌面专项，真机包与整批签收待核</span></div>
-    </section>
-  </main>
-  <footer class="footer"><a href="weekly/20261126/files/readme-4ff384c16681.md" data-document target="_blank" rel="noopener">下午报告存档</a><a href="weekly/20261126/files/current-engine-record.md" data-document target="_blank" rel="noopener">19:22 工程复验留档</a><span>r478 开局录于 11 月 27 日 12:13</span></footer>
-</div>
-
-<dialog id="preview" aria-labelledby="preview-title">
-  <div class="dialog-head"><h2 id="preview-title"></h2><button type="button" class="close">关闭</button></div>
-  <div class="dialog-body"></div>
-  <div class="dialog-foot"><a target="_blank" rel="noopener">打开原文件</a></div>
-</dialog>
-<script id="report-data" type="application/json">{"attachments":[{"url":"weekly/20261126/files/readme-4ff384c16681.md"},{"url":"weekly/20261126/files/readme-1299eba797fc.md"},{"url":"weekly/20261126/files/r469-board-frame.png"},{"url":"weekly/20261126/files/material-2564ed2a5caf.xlsx"},{"url":"weekly/20261126/files/flambe-mainline-001af76b0e0c.xlsx"},{"url":"weekly/20261126/files/readme-2228b0661384.md"},{"url":"weekly/20261126/files/material-e4a6e4d4de7f.md"},{"url":"weekly/20261126/files/readme-288c27901ec8.md"},{"url":"weekly/20261126/files/readme-c2f1bc872ba3.md"},{"url":"weekly/20261126/files/pinebay-before-repair-9ee5870542ed.png"},{"url":"weekly/20261126/files/pinebay-flourishing-roof-tree-80d7670e5f4d.png"},{"url":"weekly/20261126/files/readme-a454a3fdb866.md"},{"url":"weekly/20261126/files/tp2s-v46-editable-f7cb6d76466d.zip"},{"url":"weekly/20261126/files/readme-6062166159b2.md"},{"url":"weekly/20261126/files/readme-14a8df8893bf.md"},{"url":"weekly/20261126/files/tp2s-v46-03548d45d0eb.mp4"},{"url":"weekly/20261126/files/final-contact-5b5b5f686558.jpg"},{"url":"weekly/20261126/files/loaf-r25-b8ec6742cbd7.mp4"},{"url":"weekly/20261126/files/r25-final-review-7c556da8e42c.jpg"},{"url":"weekly/20261126/files/animaltown-bug-brief-20261125-111630-a1a0d2fc8642.html"},{"url":"weekly/20261126/files/animaltown-bug-brief-20261125-142923-69e3abff6a4c.html"},{"url":"weekly/20261126/files/qa-a0a995305fb0.md"},{"url":"weekly/20261126/files/android-reference-profile-20261124-7be0f45fc815.md"},{"url":"weekly/20261126/files/readme-f6278337024f.md"},{"url":"weekly/20261126/files/board-action-frame-pacing-20261125-bc1a548d59b0.md"},{"url":"weekly/20261126/files/board-sort-restoration-20261125-e52979e07f1a.md"},{"url":"weekly/20261126/files/01-0b56a0bee134.png"},{"url":"weekly/20261126/files/02-43bdc4c61107.png"},{"url":"weekly/20261126/files/workstation-records-ea584c82aad4.html"},{"url":"weekly/20261126/files/cluster-overview-ed7b30392569.jpg"},{"url":"weekly/20261126/files/delta-scroll-and-drag.md"},{"url":"weekly/20261126/files/delta-order-animation.md"},{"url":"weekly/20261126/files/delta-order-idle.md"},{"url":"weekly/20261126/files/delta-level-and-reward.md"},{"url":"weekly/20261126/files/delta-button-and-screen.md"},{"url":"weekly/20261126/files/delta-chapter-priority.md"},{"url":"weekly/20261126/files/delta-download-progress.md"},{"url":"weekly/20261126/files/delta-20-level-candidate.md"},{"url":"weekly/20261126/files/delta-chapter-entry.md"},{"url":"weekly/20261126/files/delta-six-resident-candidates.jpg"},{"url":"weekly/20261126/files/delta-previous-week-baseline.md"},{"url":"files/ddc2c8f4d2bfbda1d56bbcdf.png"},{"url":"weekly/20261126/files/delta-engine-scope.md"},{"url":"weekly/20261126/files/current-engine-opening-stream.mp4"},{"url":"weekly/20261126/files/r471-opening-compare.gif"},{"url":"weekly/20261126/files/r471-opening-compare-poster.jpg"},{"url":"weekly/20261126/files/current-build-payment.png"},{"url":"weekly/20261126/files/current-build-receipt.png"},{"url":"weekly/20261126/files/current-station-scene.png"},{"url":"weekly/20261126/files/current-material-source.png"},{"url":"weekly/20261126/files/current-board-wait.png"},{"url":"weekly/20261126/files/current-inn-scene.png"},{"url":"weekly/20261126/files/pinebay-three-stage-candidate.jpg"},{"url":"weekly/20261126/files/current-engine-record.md"},{"url":"weekly/20261126/files/r469-game-opening.mp4"},{"url":"weekly/20261126/files/r469-build-design.png"},{"url":"weekly/20261126/files/r469-repair-receipt.png"},{"url":"weekly/20261126/files/r469-town-frame.png"},{"url":"weekly/20261126/files/r469-loading-cancel.png"},{"url":"weekly/20261126/files/scene-art-r05-candidate.jpg"},{"url":"weekly/20261126/files/scene-art-r05-changes.jpg"},{"url":"weekly/20261126/files/scene-art-r05-characters.jpg"},{"url":"weekly/20261126/files/ai-role-workflow-record.md"},{"url":"weekly/20261126/files/r471-opening.mp4"},{"url":"weekly/20261126/files/r471-design-proof.png"},{"url":"weekly/20261126/files/r471-game-poster.png"},{"url":"weekly/20261126/files/r471-qa-repair.png"},{"url":"weekly/20261126/files/r471-board-proof.png"},{"url":"weekly/20261126/files/r471-opening-and-garden-check.md"},{"url":"weekly/20261126/files/cluster-receipts-20261127.md"},{"url":"weekly/20261126/files/board-execution-receipts-20261127.md"},{"url":"weekly/20261126/files/r478-board-proof.png"},{"url":"weekly/20261126/files/r478-design-proof.png"},{"url":"weekly/20261126/files/r478-qa-repair.png"},{"url":"weekly/20261126/files/r478-board-loading.png"},{"url":"weekly/20261126/files/r478-opening-economy.xlsx"},{"url":"weekly/20261126/files/r478-opening.mp4"},{"url":"weekly/20261126/files/r478-game-poster.png"},{"url":"weekly/20261126/files/r471-r478-board-compare.gif"},{"url":"weekly/20261126/files/r471-r478-board-compare-poster.jpg"},{"url":"weekly/20261126/files/r478-engine-verification.md"},{"url":"weekly/20261126/files/company-qa-20261125-27.md"},{"url":"weekly/20261126/files/company-qa-r396-build-text.png"},{"url":"weekly/20261126/files/nov20-v35-nov27-r478-board-compare.gif"},{"url":"weekly/20261126/files/nov20-v35-nov27-r478-board-compare-poster.jpg"},{"url":"weekly/20261126/files/nov20-v35-second-order.png"},{"url":"weekly/20261126/files/nov27-r478-second-order.png"},{"url":"weekly/20261126/files/weekly-baseline-nov20-nov27.md"},{"url":"weekly/20261126/files/ua-localization-trial-20261127.md"},{"url":"weekly/20261126/files/ua-tailwood-b-r4.mp4"},{"url":"weekly/20261126/files/ua-tailwood-b-r4-poster.jpg"},{"url":"weekly/20261126/files/ua-loaf-r28-480p.mp4"},{"url":"weekly/20261126/files/ua-loaf-r28-poster.jpg"},{"url":"weekly/20261126/files/ua-loaf-r28-order-review.jpg"},{"url":"weekly/20261126/files/ua-new-samples-20261127.md"},{"url":"weekly/20261126/files/ua-loaf-r29-480p.mp4"},{"url":"weekly/20261126/files/ua-loaf-r29-poster.jpg"},{"url":"weekly/20261126/files/ua-loaf-r29-rain-review.jpg"},{"url":"weekly/20261126/files/ua-localization-demo-en-zh.mp4"},{"url":"weekly/20261126/files/ua-localization-demo-en-zh.jpg"},{"url":"weekly/20261126/files/ua-localization-original-en.mp4"},{"url":"weekly/20261126/files/ua-localization-output-zh.mp4"},{"url":"weekly/20261126/files/r478-example-first-order-delivered.png"},{"url":"weekly/20261126/files/r478-example-pr02-planks-moving.png"},{"url":"weekly/20261126/files/r478-example-pr02-window-reopened.png"},{"url":"weekly/20261126/files/ua-localization-demo-evidence.md"},{"url":"weekly/20261126/files/design-production-examples-20261127.md"},{"url":"weekly/20261126/files/nov20-v35-nov27-r478-station-compare.gif"},{"url":"weekly/20261126/files/nov20-v35-nov27-r478-station-compare-poster.jpg"},{"url":"weekly/20261126/files/nov20-v35-inn-arrival.png"},{"url":"weekly/20261126/files/nov27-r478-inn-arrival.png"},{"url":"weekly/20261126/files/weekly-town-scene-compare-20261127.md"},{"url":"weekly/20261126/files/one-cent-tip-zh-TW-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-zh-TW-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-es-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-es-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-de-DE-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-de-DE-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-ar-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-ar-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-ko-KR-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-ko-KR-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-id-ID-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-id-ID-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-ms-MY-v22.mp4"},{"url":"weekly/20261126/files/one-cent-tip-ms-MY-v22-poster.png"},{"url":"weekly/20261126/files/one-cent-tip-v22-outros.jpg"},{"url":"weekly/20261126/files/one-cent-tip-v22-text-review.jpg"},{"url":"weekly/20261126/files/one-cent-tip-v22-review-evidence.md"},{"url":"weekly/20261126/files/milo-breakfast-v35-r486.gif"},{"url":"weekly/20261126/files/milo-breakfast-v35-r486-poster.jpg"},{"url":"weekly/20261126/files/milo-breakfast-r486-patrol.mp4"},{"url":"weekly/20261126/files/milo-breakfast-r486-patrol.jpg"},{"url":"weekly/20261126/files/milo-breakfast-v35-replay.jpg"},{"url":"weekly/20261126/files/milo-breakfast-comparison-20261127.md"},{"url":"archive/index.html"},{"url":"week-2026-11-16.html"},{"url":"week-2026-11-23.html"}]}</script>
-<script>
-
-const comparePanel=document.querySelector('#weekly-delta');
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const comparisons=[
-  {image:document.querySelector('#delta-gif'),button:document.querySelector('#delta-gif-toggle'),motion:!reduceMotion.matches},
-  {image:document.querySelector('#scene-delta-gif'),button:document.querySelector('#scene-delta-gif-toggle'),motion:false}
-];
-function updateGif(record){
-  const playing=comparePanel.open&&record.motion;
-  const src=playing?record.image.dataset.animated:record.image.dataset.poster;
-  if(record.image.getAttribute('src')!==src)record.image.setAttribute('src',src);
-  record.button.textContent=playing?'暂停 GIF':'播放 GIF';
-}
-for(const record of comparisons){
-  record.button.addEventListener('click',()=>{record.motion=!record.motion;updateGif(record);});
-  updateGif(record);
-}
-comparePanel.addEventListener('toggle',()=>comparisons.forEach(updateGif));
-const dialog=document.querySelector('#preview');
-const previewBody=dialog.querySelector('.dialog-body');
-const players=[...document.querySelectorAll('video')];
-const v22Language=document.querySelector('#uaV22Language');
-const v22Film=document.querySelector('#uaV22Film');
-v22Language.addEventListener('change',()=>{
-  const picked=v22Language.selectedOptions[0];
-  const playhead=Number.isFinite(v22Film.currentTime)?v22Film.currentTime:0;
-  v22Film.pause();
-  v22Film.src=picked.dataset.src;
-  v22Film.poster=picked.dataset.poster;
-  v22Film.setAttribute('aria-label','一美分小费 V22 · '+picked.textContent);
-  v22Film.load();
-  v22Film.currentTime=playhead;
-});
-let activeRequest;
-function pauseVideos(except){for(const video of players){if(video!==except)video.pause();}}
-function preview(title,url,showSource=true){
-  activeRequest?.abort();
-  pauseVideos();
-  dialog.querySelector('h2').textContent=title;
-  const source=dialog.querySelector('.dialog-foot');
-  source.hidden=!showSource;
-  if(showSource)source.querySelector('a').href=url;
-  previewBody.replaceChildren();
-  dialog.showModal();
-}
-for(const video of players){video.addEventListener('play',()=>pauseVideos(video));}
-document.querySelector('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{if(dialog.open)return;activeRequest?.abort();previewBody.replaceChildren();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseVideos();});
-document.addEventListener('click',async event=>{
-  const photo=event.target.closest('[data-image]');
-  if(photo){
-    const title=photo.getAttribute('aria-label')||photo.textContent;
-    preview(title,photo.dataset.image,false);
-    const image=document.createElement('img');
-    image.alt=title;
-    image.src=photo.dataset.image;
-    previewBody.append(image);
-    return;
+  <a class="skip" href="#overview">跳到概览</a>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">镇</span><div><b id="project-name"></b><small>本周进展</small></div></div>
+    <p class="nav-label">本期汇报</p><nav id="navigation" aria-label="报告模块"></nav>
+    <div class="sidebar-foot"><span>做成了什么，还差什么。</span><small id="side-period"></small><a href="archive/">往期周报</a><a id="source-link" target="_blank" rel="noopener">完整工作记录</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="eyebrow">本周工作进展</span><span id="period"></span></div><div class="top-actions"><button id="read-source" class="quiet">完整资料</button><button id="presentation" class="primary">开始汇报</button></div></header>
+    <main id="main"></main>
+    <footer class="page-footer">按本期资料汇总；试玩版、待确认内容和下一步分别说明。<a id="verification-link" target="_blank" rel="noopener">查看资料依据</a><a href="archive/">往期周报</a></footer>
+  </div>
+  <div class="presentation-controls" hidden><button id="prev-stage" class="quiet">上一页</button><span id="stage-counter" aria-live="polite"></span><button id="next-stage" class="primary">下一页</button><span class="key-hint">左右键翻页 · Esc退出</span></div>
+  <dialog id="preview-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><div><span id="dialog-kind" class="eyebrow"></span><h2 id="dialog-title"></h2></div><button id="close-preview" class="quiet" aria-label="关闭预览">关闭</button></div><div id="dialog-body"></div><div class="dialog-foot"><span id="dialog-caption"></span><a id="dialog-original" target="_blank" rel="noopener">打开原文件</a></div></dialog>
+  <script id="report-data" type="application/json">{"title": "动物小镇 · AI 工作流周报", "project": "动物小镇", "period": "2026.11.30 — 12.04", "cutoff": "12 月 4 日 · 全周过程与美术补查", "audience": "executive", "lead": "这周把前三店从方案推进到试玩。", "summary": "三家店已能打开，动物角色可选、可接单。第一轮素材继续合包，整包和重点手机待复验。", "hero": {"label": "街角咖啡店 · 绛尾", "status": "动物角色版实拍", "url": "weekly/20261204/files/town-actor-da60d802faac.png", "available": true}, "kpis": [{"value": "84", "label": "个施工任务已梳理", "scope": "前三店的制作参照"}, {"value": "93", "label": "张首章场景贴图", "scope": "子浩提交待整合"}, {"value": "106", "label": "件棋子已做细描边", "scope": "第 4 版 · 部分待复审"}, {"value": "7", "label": "类界面已交切图", "scope": "石曦交付待包内核对"}], "source": {"label": "本期工作记录", "url": "weekly/20261204/files/material-1d73726f0490.md", "available": true}, "verification": {"label": "全周过程与资料依据", "url": "weekly/20261204/files/material-0df7adecf756.md", "available": true}, "cautions": ["早会要求先合前三张的第一轮自有素材，再核引导、数值、性能和包体。", "重点手机和离线重连仍等实际回执。"], "nextTitle": "12 月 4 日早会安排", "nextIntro": "前三店各交一轮自有素材，先选版合包，再复验和重录。以下按早会待办整理，完成情况以回执为准。", "next": [{"title": "对齐基准包，交第一批素材", "when": "12 月 4 日 · 14:00 对齐，15:30 前交素材", "text": "崔毅和老蔡先核对前三店基准包，试首段引导能不能点。各组交场景、棋子、角色动画、剧情、界面和音乐。", "source": {"label": "早会待办 01、02", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}}, {"title": "选版合包，先试玩再精修", "when": "第一轮素材上传后", "text": "Dash 去重、选版、列缺项，崔毅合包。实跑首段引导，看试玩节奏、运行流畅度和安装包大小。首店太像参照的地方再细修。", "source": {"label": "早会待办 03", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}}, {"title": "用新包重录广告玩法", "when": "换入新素材后", "text": "Dash 重录棋盘操作、交单和奖励，做不同开头及成功、失败结尾。首轮准备约 15–16 支候选，投放待确认。", "source": {"label": "早会待办 04", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}}, {"title": "确认断网能玩到哪一步", "when": "先查方案，客户端可玩后联调", "text": "老蔡和崔毅先查接入文档，暂按首次注册联网、之后核心玩法可离线推进。新设备断网首开、重连和数据补传待确认。", "source": {"label": "早会待办 05", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}}], "gaps": [{"label": "新包和三张自有素材的整体联测、重点手机复验待回执"}, {"label": "首次零网进入、补传和重连待验证"}], "executive": {"scenes": [{"module": "production", "index": 0, "title": "街角咖啡店", "caption": "首店 · 绛尾进场", "status": "动物角色版"}, {"module": "production", "index": 1, "title": "德州烧烤", "caption": "第二店 · 桌面实拍", "status": "动物角色版"}, {"module": "production", "index": 2, "title": "怀石料理", "caption": "第三店 · 桌面实拍", "status": "动物角色版"}], "readiness": [{"title": "已定", "text": "前三店制作范围和资产清单", "tone": "done"}, {"title": "已交", "text": "场景、棋子、角色和界面分批交付", "tone": "done"}, {"title": "待验", "text": "前三店换皮整包和重点手机", "tone": "progress"}], "boundary": "首页为本周新工程实拍。美术页标出制作图、独立样板和新端采用状态。", "timeline_module": "week-process", "visuals_first": true}, "modules": [{"id": "week-process", "title": "这一周怎么推进", "kicker": "11 月 30 日至 12 月 4 日", "intro": "从旧包交测和确定方向，到前三店制作、交接与新工程试玩。", "visuals": [{"value": "11/30", "title": "定方向，稳交测", "text": "确定动物＋美食，先修旧端棋盘手感。", "tone": "done"}, {"value": "12/01", "title": "拆清玩法规则", "text": "梳理订单和解锁，旧端双档各走完 23 单。", "tone": "done"}, {"value": "12/02", "title": "定下前三店", "text": "明确 84 项施工与棋子、加工重制范围。", "tone": "done"}, {"value": "12/03", "title": "验底包，收素材", "text": "订单和读档已验证，收到首章场景与七类界面。", "tone": "done"}, {"value": "12/04", "title": "新端试玩", "text": "换入动物角色，第二店肉类链已签收。", "tone": "done"}], "highlights": [{"text": "旧端交测、对照底包和新端试玩各有对应回执。", "tone": "done"}], "media": [], "items": [{"id": "week-mon", "title": "11 月 30 日 · 定方向和交测门槛", "summary": "确认动物加美食，旧包先修阻断。拖拽落点、合成反馈和字标均有记录。", "status": "verified", "badge": "阶段纪要与提交", "note": "当日只取得阶段纪要。各项是否发包按实际回执。", "deliverables": [], "evidence": [{"label": "全周过程及早会原页", "url": "weekly/20261204/files/material-0df7adecf756.md", "available": true}, {"label": "棋盘拖拽修复", "url": "weekly/20261204/files/board-drag-alignment-20261130-2fbefbe53a63.md", "available": true}, {"label": "首版字标采用", "url": "weekly/20261204/files/readme-a808f30acd72.md", "available": true}]}, {"id": "week-tue", "title": "12 月 1 日 · 规则到交接清单", "summary": "拆出棋盘规则和解锁关系。旧端两个模拟器新档完成 23 单。", "status": "verified", "badge": "规格与模拟器回执", "note": "v105 旧端模拟器结果单列。", "deliverables": [], "evidence": [{"label": "研发策划案", "url": "weekly/20261204/files/material-813f5146cbcc.md", "available": true}, {"label": "v105 固定产出复测", "url": "weekly/20261204/files/readme-194cb41dd837.md", "available": true}]}, {"id": "week-wed", "title": "12 月 2 日 · 前三店定范围", "summary": "核对施工、棋子和加工清单；反馈闪退、卡顿与折叠屏，针对性安排复验。", "status": "verified", "badge": "定案与缺陷回执", "note": "重制清单用于排产。手机候选另记设备和包号。", "deliverables": [], "evidence": [{"label": "前三店定案", "url": "weekly/20261204/files/material-42ab8b5ace40.md", "available": true}, {"label": "OnePlus 候选范围", "url": "weekly/20261204/files/v106-oneplus-android9-startup-crash-202612-68e27518f005.md", "available": true}, {"label": "三支获批样片", "url": "weekly/20261204/files/readme-6ef5fdbe4de4.md", "available": true}]}, {"id": "week-thu", "title": "12 月 3 日 · 底包通过局部复验", "summary": "离线启动、餐厅气泡和交单读档已实测。收件区收到场景和界面交付。", "status": "verified", "badge": "底包和收件有据", "note": "底包为当时 FoodStarNew 对照工程，后续另开 Tailwood 新端。", "deliverables": [], "evidence": [{"label": "双尺寸现场记录", "url": "weekly/20261204/files/material-bf7fdd256a04.md", "available": true}, {"label": "策划素材核对", "url": "weekly/20261204/files/material-f247ab02448a.md", "available": true}, {"label": "12 月 3 日群聊来源", "url": "weekly/20261204/files/material-2ad96f424260.md", "available": true}]}, {"id": "week-fri", "title": "12 月 4 日 · 新端复录和首轮合包", "summary": "三店可打开，动物角色在本地通过选人和交单，第二店肉类链已签收。", "status": "verified", "badge": "本地运行与签收", "note": "待复验事项有前三店换皮整包、引导与重点手机。", "deliverables": [], "evidence": [{"label": "星期五早会", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}, {"label": "新端动物角色实录", "url": "weekly/20261204/files/material-f27918079e46.md", "available": true}, {"label": "本周 SVN 记录 · 公网阅览", "url": "weekly/20261204/files/svn-week-process-f42695ba7e1e.md", "available": true}]}]}, {"id": "design", "title": "自动设计", "kicker": "策划", "intro": "策划把前三店的施工、订单和加工规则整理成制作清单。首章场景按红松鼠车站快餐主题完成换装样板，交给工程按原位置回填。", "visuals": [{"value": "84", "title": "项施工任务", "text": "前三店逐项列出施工任务和所需素材", "tone": "done"}, {"value": "27", "title": "条棋子链", "text": "记录整链重制决定", "tone": "done"}, {"value": "57", "title": "项加工成品", "text": "定为重制，保留原配方", "tone": "done"}], "media": [{"type": "image", "label": "红松鼠车站快餐 · 场景换装", "status": "样板素材已交 · 新端待验", "caption": "首章场景包的原始地面拆件。12 月 3 日交付 71 张场景贴图和 22 张动画图集。", "portrait": false, "url": "weekly/20261204/files/chapter1-scene-sample-b9aa4f3c2787.png", "available": true}, {"type": "image", "label": "首店四道切配的订单设计", "status": "设计交接图", "caption": "同页列出四份菜品的用料、设备、加工时间和交单奖励。", "url": "weekly/20261204/files/material-8f90f013637e.png", "available": true}], "highlights": [{"text": "从参考版本拆出首单、加工与场景解锁条件，给程序和美术同一份规则。", "tone": "done"}, {"tone": "done", "text": "首章场景换装已有样板包，场景布局和施工步骤沿用原结构。本轮交了 93 张换装贴图，新端整章装入和十步施工待验。"}, {"text": "离线方向先按首次注册联网、以后可离线玩梳理。零网首开、断线重连待验证。", "tone": "watch"}], "items": [{"id": "design-direction-week", "title": "先定动物美食城的方向", "summary": "餐厅、店主和菜系串成一条线。开场尽快让玩家合成并交付第一单。", "status": "recorded", "badge": "11 月 30 日阶段纪要", "note": "制作人、策划、场景和 UI/UE 的分工在 r523 留档。实际每次 Agent 调用依各个任务记录。", "deliverables": [], "evidence": [{"label": "阶段纪要和本周过程", "url": "weekly/20261204/files/material-0df7adecf756.md", "available": true}, {"label": "制作分工提交 · 公网阅览", "url": "weekly/20261204/files/svn-week-process-f42695ba7e1e.md", "available": true}]}, {"id": "design-reverse", "title": "整理原版规则与解锁关系", "summary": "6 份研发设计文档、7 份解锁核对文档入 SVN，覆盖订单、加工、解锁及场景推进。", "status": "verified", "badge": "文档已交付", "note": "执行记录来自 Codex 策划会话，项目专用策划 Agent 和 Skill 未见调用凭证。", "deliverables": [{"label": "研发策划案", "url": "weekly/20261204/files/material-813f5146cbcc.md", "available": true}, {"label": "解锁核对表", "url": "weekly/20261204/files/readme-ee8a6d954982.md", "available": true}], "evidence": [{"label": "复核记录", "url": "weekly/20261204/files/material-1ef3f1b9b61c.md", "available": true}, {"label": "SVN r545／r548／r549 · 公网阅览", "url": "weekly/20261204/files/svn-workflows-recheck-dd21f40d0ed6.md", "available": true}], "technical": {"title": "整理原版规则与解锁关系", "summary": "6 份研发设计文档、7 份解锁核对文档入 SVN，覆盖订单、加工、解锁及场景推进。", "note": "执行记录来自 Codex 策划会话，项目专用策划 Agent 和 Skill 未见调用凭证。"}}, {"id": "design-handoff", "title": "前三场景制作范围定案", "summary": "27 条棋子链、57 个固定加工成品进入重制范围。审核资料列出 84 项施工及所需素材。", "status": "verified", "badge": "定案有回执", "note": "场景核验记录具名 animal_food_city_scene_design 与 3 项场景 Skill。界面核验由 animal_food_city_ui_ue 与 2 项交互 Skill 支持。具体分工见原始记录。", "deliverables": [{"label": "定案与制作交接", "url": "weekly/20261204/files/material-ad36b44eabbc.md", "available": true}, {"label": "前三场景审核包 · 公网阅览", "url": "weekly/20261204/files/foodstars-52c4f0780e0d.md", "available": true}, {"label": "首店四道切配配方图", "type": "image", "url": "weekly/20261204/files/material-8f90f013637e.png", "available": true}], "evidence": [{"label": "执行分工与 Skill", "url": "weekly/20261204/files/material-579356916bb8.md", "available": true}, {"label": "合成链审核回执 · 公网阅览", "url": "weekly/20261204/files/material-58e5d6f84b1f.md", "available": true}, {"label": "原始订单和配方清单", "url": "weekly/20261204/files/readme-2466bb9dbffe.md", "available": true}, {"label": "用量、耗时和奖励核对", "url": "weekly/20261204/files/readme-bd4792309a64.md", "available": true}], "technical": {"title": "前三场景制作范围定案", "summary": "27 条棋子链、57 个固定加工成品进入重制范围。审核资料列出 84 项施工及所需素材。", "note": "场景核验记录具名 animal_food_city_scene_design 与 3 项场景 Skill。界面核验由 animal_food_city_ui_ue 与 2 项交互 Skill 支持。具体分工见原始记录。"}}, {"id": "design-scene-reskin", "title": "场景换装换皮 · 红松鼠车站快餐", "summary": "定下首章主题和换装范围。子浩提交 71 张场景贴图、22 张动画图集及回填说明，原施工顺序和资源位置沿用。", "status": "recorded", "badge": "12 月 3 日交样板包", "note": "样板按 FoodStar 1.45.0 原目录交付。贴图文件名、尺寸和原件指纹已对过，Tailwood 整章采用和十步施工待复验。提交记录具名子浩，未记录此包具体执行 Agent 或 Skill。", "deliverables": [{"label": "首章场景换装包", "url": "weekly/20261204/files/chapter1-ea3f756448b8.zip", "available": true}, {"label": "首章回填清单与说明", "url": "weekly/20261204/files/chapter1-receipt-cde859866028.txt", "available": true}], "evidence": [{"label": "93 张贴图与原文件指纹", "url": "weekly/20261204/files/chapter1-proof-45e750f56bae.json", "available": true}, {"label": "场景与棋盘制作交接", "url": "weekly/20261204/files/material-ad36b44eabbc.md", "available": true}]}, {"id": "design-friday", "title": "定下今天的换皮与离线范围", "summary": "前三张各接一轮资源，先确保可玩，再拉开首张与参照的差异。上线效果优先看玩家会不会继续玩。", "status": "recorded", "badge": "早会已定", "note": "策划与制作人在 12 月 4 日早会上确认了方向和分工。首次零网注册、离线数据补传及正式效果等后续回执。", "deliverables": [], "evidence": [{"label": "12 月 4 日早会纪要", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}], "technical": {"title": "定下今天的换皮与离线范围", "summary": "早会待办 T-20261204-02、03、05。初期付费观察安排在 D3／D4，D1 不作首要判断。", "note": "策划与制作人在 12 月 4 日早会上确认了方向和分工。首次零网注册、离线数据补传及正式效果等后续回执。"}}], "flow": ["取 1 颗西红柿", "四阶切菜桌 · 20 秒", "得到番茄块", "交第 10602 单 · 得 6 金币"], "layout": "snapshot", "media_groups": [{"title": "场景换装换皮", "layout": "snapshot", "indices": [0]}, {"title": "订单与加工规则", "layout": "snapshot", "indices": [1]}]}, {"id": "production", "title": "自动制作", "kicker": "程序开发", "intro": "前半周先修棋盘和验证对照底包。周五在新工程跑了三店、选人、棋盘交单和回店。", "layout": "wide", "media": [{"type": "image", "label": "街角咖啡店 · 绛尾", "caption": "首项施工后的场景实拍", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/town-actor-da60d802faac.png", "available": true}, {"type": "image", "label": "德州烧烤", "status": "动物角色版", "caption": "新端 · 第二店装修场景", "portrait": true, "url": "weekly/20261204/files/shop-2-9e63a3c5c181.png", "available": true}, {"type": "image", "label": "怀石料理", "status": "动物角色版", "caption": "新端 · 第三店装修场景", "portrait": true, "url": "weekly/20261204/files/shop-3-cd8629cf46cf.png", "available": true}, {"type": "image", "label": "皮普接单", "caption": "街角咖啡店 · 合成后，皮普回应", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/after-order-ready-4af7e67b89f6.png", "available": true}, {"type": "video", "label": "新版棋盘 · 合成、交单、回店", "caption": "怀石料理 · 动物顾客版连续实录", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/gameplay-664763245234.mp4", "available": true, "poster_url": "weekly/20261204/files/board-bb71dfe6ed6e.png"}, {"type": "image", "label": "四选一 · 米洛", "caption": "正式选人入口", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/after-picker-8094f6b11e51.png", "available": true}, {"type": "image", "label": "街角咖啡店全景", "caption": "同一动物角色版的餐厅进度档", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/shop-1-d06354f8c1a1.png", "available": true}], "highlights": [{"text": "先修旧端棋盘、验对照底包，再切到周五的新试玩工程。", "tone": "done"}, {"text": "关卡用上新动物顾客、厨师和学徒。下一步用待验包复测引导和重点手机。", "tone": "watch"}], "items": [{"id": "dev-baselines-week", "title": "前半周先稳棋盘与底包", "summary": "旧端先修拖拽和合成反馈。12 月 3 日对照底包跑通离线启动、后续订单、餐厅气泡和存档。", "status": "verified", "badge": "原对应版实测", "note": "旧端 r530 的修复与 FoodStarNew r625／r638 的验证各有记录。工程 Agent、Skill 以现有任务回执为准。", "deliverables": [{"label": "旧端拖拽修复记录", "url": "weekly/20261204/files/board-drag-alignment-20261130-2fbefbe53a63.md", "available": true}], "evidence": [{"label": "r638 原入口和操作记录", "url": "weekly/20261204/files/material-bf7fdd256a04.md", "available": true}, {"label": "本周提交 · 公网阅览", "url": "weekly/20261204/files/svn-workflows-recheck-dd21f40d0ed6.md", "available": true}]}, {"id": "dev-tailwood", "title": "三店试玩入口已迁到新工程", "summary": "从 client_tailwood 直接启动，更新后的试玩端已重拍三个店和完整的一次合成、交单、回店。", "status": "verified", "badge": "桌面已实跑", "note": "开发提交署名 yicui。源码在 r693 增加，r694 调整目录名，AnimalTownClient 检出已同步至 r698。开发专用 Agent、Skill 的执行凭证尚待补。", "deliverables": [{"label": "新客户端说明", "url": "weekly/20261204/files/readme-2977b25d8a3f.md", "available": true}, {"label": "旧端归档与检出", "url": "weekly/20261204/files/readme-72a1ade2edd0.md", "available": true}, {"label": "新端运行原录", "url": "weekly/20261204/files/gameplay-664763245234.mp4", "available": true}], "evidence": [{"label": "本次实跑验收", "url": "weekly/20261204/files/material-d4fad6267c25.md", "available": true}, {"label": "当前工程与新录屏指纹 · 公网阅览", "url": "weekly/20261204/files/capture-manifest-e16e8cfc8187.md", "available": true}], "technical": {"title": "三店试玩入口已迁到新工程", "summary": "根游戏入口和 Play.cmd 当前均已指向 client_tailwood。游戏配置为 0.1.18，本次画面另带本地动物 Spine 更新。", "note": "开发提交署名 yicui。源码在 r693 增加，r694 调整目录名，AnimalTownClient 检出已同步至 r698。开发专用 Agent、Skill 的执行凭证尚待补。"}}, {"id": "tailwood-resident-spine-live", "title": "新版动物角色接进试玩端", "summary": "8 位顾客、6 个厨师模板和四位学徒换上新版动物动画。实际点过选人、合成和交单。", "status": "verified", "badge": "本地接入已验证", "note": "角色 Spine Skill 用于核对每位原角色与动物的对应、动作、画框和宿主。工程接入与桌面验收由本次 Codex 执行，部分动作仍待独立审片。", "deliverables": [{"label": "角色选人和结算实录", "url": "weekly/20261204/files/resident-entry-7b2a9e3e985e.mp4", "available": true}, {"label": "角色对应与资产来源 · 公网阅览", "url": "weekly/20261204/files/resident-cast-25cd50881996.md", "available": true}], "evidence": [{"label": "26 套骨架和实际入口回执 · 公网阅览", "url": "weekly/20261204/files/resident-host-verification-c25fca8d4905.md", "available": true}, {"label": "桌面验收范围", "url": "weekly/20261204/files/material-d4fad6267c25.md", "available": true}, {"label": "本次同入口与同订单验收", "url": "weekly/20261204/files/material-f27918079e46.md", "available": true}], "technical": {"title": "本地动物 Spine 接入", "summary": "按 8 个订单头像、6 个厨师模板、四位学徒各三个宿主接入。加载、角色选择、场景露出、结算播放与订单结算分别检查。", "note": "从当前 client_tailwood 直接启动。移动端和完整换皮包待复验。"}}, {"id": "dev-friday-integration", "title": "前三张按同一批进包", "summary": "早会先提三店底包，下午收第一轮自有素材，去重选版后交开发统一接入。", "status": "recorded", "badge": "合包待验", "note": "Dash 去重选版、标缺项，崔毅负责整合。程序另外归纳了旧项目的广告数据记录方式，供后续接入用。", "deliverables": [{"label": "广告数据接入参考", "url": "weekly/20261204/files/rr-appsflyer-events-af1ce30b24da.md", "available": true}], "evidence": [{"label": "早会交接顺序", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}, {"label": "本次核对口径", "url": "weekly/20261204/files/12-4-ace1184e304d.md", "available": true}], "technical": {"title": "前三张按同一批进包", "summary": "广告事件参考文档为 r695。本次没有取得该功能的正式接入回执。", "note": "Dash 去重选版、标缺项，崔毅负责整合。程序另外归纳了旧项目的广告数据记录方式，供后续接入用。"}}], "media_groups": [{"title": "合成、交单和选人", "layout": "wide", "indices": [4, 3, 5]}, {"title": "三家店和动物角色", "layout": "screens", "indices": [6, 1, 2, 0]}]}, {"id": "art", "title": "自动美术工作流", "kicker": "美术制作", "intro": "场景同机位交三态，棋子按链逐阶审，界面交给开发复装。角色分批回看动作，字标交了一主三备。", "layout": "videos", "media": [{"type": "image", "label": "慢垒咖啡馆 · 完工", "status": "静态美术已过审", "caption": "第 6 版 · 美术交付，样板曾独立复跑", "portrait": false, "url": "weekly/20261204/files/after-b3c9c7380c88.png", "available": true}, {"type": "image", "label": "首店蔬菜 · 12 阶棋子", "status": "逐项过审", "caption": "含 4 种切配成品，签收与采用查回执", "portrait": false, "url": "weekly/20261204/files/chain-candidate-7bd65932ff4a.png", "available": true}, {"type": "image", "label": "生产链", "status": "已交付 · 效果图", "caption": "七类界面之一，正式接入待验", "portrait": true, "url": "weekly/20261204/files/p04-a9ba00009a52.jpg", "available": true}, {"type": "image", "label": "禽类棋子 · 第 4 版细描边", "status": "候选 · 待复审", "caption": "鸡翅、鸡腿和整鸭已返修，和禽类整组一起待复审", "portrait": false, "url": "weekly/20261204/files/candidate-e5dca18e17d3.png", "available": true}, {"type": "video", "label": "四位动物学徒 · 选人与结算", "caption": "四位学徒在实际游戏入口展示", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/resident-entry-7b2a9e3e985e.mp4", "available": true, "poster_url": "weekly/20261204/files/after-picker-8094f6b11e51.png"}, {"type": "image", "label": "Tailwood Merge · 品牌字标", "status": "已采用", "caption": "12 月 1 日的透明母版", "portrait": false, "url": "weekly/20261204/files/tailwood-merge-8671c915c9ff.png", "available": true}, {"type": "image", "label": "慢垒咖啡馆 · 施工前", "status": "静态美术已过审", "caption": "第 6 版 · 同一机位", "url": "weekly/20261204/files/before-175144a26572.png", "available": true}, {"type": "image", "label": "慢垒咖啡馆 · 施工中", "status": "静态美术已过审", "caption": "第 6 版 · 同一机位", "url": "weekly/20261204/files/during-5f4f030e9dc6.png", "available": true}, {"type": "image", "label": "第二店肉类 · 11 阶棋子", "status": "第 6 版整批签收", "caption": "从培根到鹿肉，独立样板跑过生产和交单", "url": "weekly/20261204/files/chain-candidate-4e614ea57f18.png", "available": true}, {"type": "image", "label": "确认弹窗", "status": "已交付 · 效果图", "caption": "确认与取消", "portrait": true, "url": "weekly/20261204/files/p01-103d451b6d16.jpg", "available": true}, {"type": "image", "label": "购买体力", "status": "已交付 · 效果图", "caption": "体力购买界面", "portrait": true, "url": "weekly/20261204/files/p03-110acce39985.jpg", "available": true}, {"type": "image", "label": "设置", "status": "已交付 · 效果图", "caption": "声音和操作开关", "portrait": true, "url": "weekly/20261204/files/p05-aae8ffe53600.jpg", "available": true}, {"type": "image", "label": "账号绑定", "status": "已交付 · 效果图", "caption": "绑定入口", "portrait": true, "url": "weekly/20261204/files/p06-eea340f36ba8.jpg", "available": true}, {"type": "image", "label": "地点列表", "status": "已交付 · 效果图", "caption": "展示锁定、推进和完工三种状态，场景为占位图", "portrait": true, "url": "weekly/20261204/files/dd02-3987748992ca.png", "available": true}, {"type": "image", "label": "图鉴", "status": "已交付 · 效果图", "caption": "棋子收集与奖励", "portrait": true, "url": "weekly/20261204/files/tj02-b62599783114.png", "available": true}], "highlights": [{"text": "首章交 93 张场景贴图。慢垒咖啡馆施工三态已过静态评审。", "tone": "done"}, {"text": "106 件棋子已出细描边第 4 版。鸡翅、鸡腿和整鸭返修，连同禽类整组待复审。", "tone": "watch"}, {"text": "七类界面已交切图。新增资产的整包采用还要验。", "tone": "watch"}], "items": [{"id": "art-cafe-scene", "title": "场景 · 慢垒咖啡馆施工三态", "summary": "同机位做出施工前、中、后。第六版静态首件共 22 项逐项通过，独立样板跑过付金币施工、领奖和重进。", "status": "verified", "badge": "静态过审 · 隔离复跑", "note": "场景 Agent 与场景、地图 Skill 用于原型拆解及挂点核对。整批静态签收和当前客户端整章采用仍待回执。", "deliverables": [{"label": "首件制作包 · 公网阅览", "url": "weekly/20261204/files/animalfoodcity-firstart-v1-4f3a8ab76e17.md", "available": true}, {"label": "三态与分层说明", "url": "weekly/20261204/files/readme-46a0c3b2a819.md", "available": true}], "evidence": [{"label": "第 6 轮审核回执 · 公网阅览", "url": "weekly/20261204/files/submitted-receipt-e52b05e6f52e.md", "available": true}, {"label": "三态原图 · 公网阅览", "url": "weekly/20261204/files/construction-candidate-088ab22599b3.md", "available": true}, {"label": "独立复跑", "url": "weekly/20261204/files/readme-fb2e4a536bba.md", "available": true}, {"label": "实际场景 Agent 和 Skill 记录", "url": "weekly/20261204/files/material-f1e21b5b4cc5.md", "available": true}]}, {"id": "art-chapter-scene", "title": "场景 · 首章拆件包", "summary": "子浩交了红松鼠车站快餐，包含 71 张场景纹理和 22 张动作图集，自带回填说明。", "status": "recorded", "badge": "12 月 3 日已提交", "note": "r640 交的是 FoodStar 样板回填包。新端整章采用、十步施工验收，以及该包的执行 Agent 和 Skill 待回执。", "deliverables": [{"label": "原场景包", "url": "weekly/20261204/files/chapter1-ea3f756448b8.zip", "available": true}, {"label": "回填说明原文", "url": "weekly/20261204/files/chapter1-receipt-cde859866028.txt", "available": true}], "evidence": [{"label": "贴图清点与文件指纹", "url": "weekly/20261204/files/chapter1-proof-45e750f56bae.json", "available": true}, {"label": "SVN 提交日期 · 公网阅览", "url": "weekly/20261204/files/svn-week-process-f42695ba7e1e.md", "available": true}]}, {"id": "art-board-scope", "title": "棋盘 · 棋子、设备和菜品分批做", "summary": "先做首件菜篮和切配，再做蔬菜、香料、咖啡和茶饮。从转换产物扩到第二店的肉类、禽类。", "status": "verified", "badge": "首店蔬菜和切配过审", "note": "27 条合成链及 57 项固定加工成品是重制范围。框、格位和底栏沿已有基础补齐。陈骁按棋盘美术 Skill 检查小尺寸辨识和升阶，逐批人审。", "deliverables": [{"label": "蔬菜与切配批次 · 公网阅览", "url": "weekly/20261204/files/animalfoodcity-store01-batch02-87685c7bcc9d.md", "available": true}, {"label": "前三店美术制作范围", "url": "weekly/20261204/files/material-42ab8b5ace40.md", "available": true}], "evidence": [{"label": "16 项通过回执 · 公网阅览", "url": "weekly/20261204/files/submitted-receipt-ecfdc32a66fe.md", "available": true}, {"label": "本周各批制作与返修", "url": "weekly/20261204/files/production-review-feedback-771becc49e8d.md", "available": true}]}, {"id": "art-meat", "title": "第二店肉类棋子整批签收", "summary": "第二店肉类链 11 阶均在第 6 版签收。隔离试玩跑过从出物、加工到交单。", "status": "verified", "badge": "11 阶已签收", "note": "棋子制作按 merge2-board-visualdesign 的实际制作与返修规则执行。r698 提交同步完善制作参考。试跑是独立样例，自有素材进三店整包另行验收。", "deliverables": [{"label": "第二店肉类资产包 · 公网阅览", "url": "weekly/20261204/files/animalfoodcity-store02-batch10-meat-c6089c312300.md", "available": true}, {"label": "制作交付说明", "url": "weekly/20261204/files/readme-259ecc96d87e.md", "available": true}], "evidence": [{"label": "第六版签收 · 公网阅览", "url": "weekly/20261204/files/submitted-receipt-090cca2aaed5.md", "available": true}, {"label": "隔离试玩回执 · 公网阅览", "url": "weekly/20261204/files/capture-4db727bc177c.md", "available": true}], "technical": {"title": "第二店肉类棋子整批签收", "summary": "依据第六版整批签收、实机录像及技术记录。可核的提交署名 xiaochen03。", "note": "棋子制作按 merge2-board-visualdesign 的实际制作与返修规则执行。r698 提交同步完善制作参考。试跑是独立样例，自有素材进三店整包另行验收。"}}, {"id": "art-pieces", "title": "把棋子返修要求写回 Skill", "summary": "水乳第 3 版 9 项通过，瓶皿第 3 版 7 项通过。玉米和香草转换也有各自通过回执。", "status": "verified", "badge": "各批逐项过审", "note": "棋子制作 Codex 会话实际读取 merge2-board-visualdesign，修订棋子制作参考。独立 Agent 实例名未取得。", "deliverables": [{"label": "第九批交付包 · 公网阅览", "url": "weekly/20261204/files/animalfoodcity-store01-batch09-glassware-fc3962d3e652.md", "available": true}, {"label": "返修与 Skill 更新", "url": "weekly/20261204/files/production-review-feedback-771becc49e8d.md", "available": true}], "evidence": [{"label": "上一轮冻结回执 · 公网阅览", "url": "weekly/20261204/files/submitted-receipt-488ded5b7fb0.md", "available": true}, {"label": "SVN r676／r682 · 公网阅览", "url": "weekly/20261204/files/svn-workflows-recheck-dd21f40d0ed6.md", "available": true}, {"label": "瓶皿第 3 版回执 · 公网阅览", "url": "weekly/20261204/files/submitted-receipt-40238d1860c5.md", "available": true}], "technical": {"title": "把棋子返修要求写回 Skill", "summary": "这些批次各自有复审回执，隔离实跑和新端整包采用分别核对。", "note": "棋子制作 Codex 会话实际读取 merge2-board-visualdesign，修订棋子制作参考。独立 Agent 实例名未取得。"}}, {"id": "art-outline-week", "title": "棋盘 · 106 件图标的细描边", "summary": "11 个批次统一试了细边。第 4 版调整鸡翅、鸡腿和整鸭，连同禽类整组复审。其他通过项沿用原回执。", "status": "candidate", "badge": "第 4 版 · 部分待复审", "note": "本轮包含已成图的食材、发射器、加工器及成品。体力、钻石和体力宝箱按原型定案推进。", "deliverables": [{"label": "106 件交付包 · 公网阅览", "url": "weekly/20261204/files/animalfoodcity-boardicons-outline-v4-95e80f0c2e9a.md", "available": true}, {"label": "第 4 版说明", "url": "weekly/20261204/files/readme-121e71ab87f8.md", "available": true}], "evidence": [{"label": "前一版审核回执 · 公网阅览", "url": "weekly/20261204/files/submitted-receipt-83010cbb1c64.md", "available": true}, {"label": "独立棋盘验证", "url": "weekly/20261204/files/readme-0af9d6475958.md", "available": true}]}, {"id": "art-ui-assets", "title": "界面 · 七类效果图及切图", "summary": "交了确认弹窗、买体力、生产链、设置、账号绑定、地点列表和图鉴。长短屏、关键状态和摆放说明随包。", "status": "recorded", "badge": "12 月 3 日交给开发", "note": "石曦提交 r636。既有 UI/UE Agent 及交互 Skill 参与前三店原型核对。新包内逐界面复装还要验。", "deliverables": [{"label": "效果图离线浏览 · 公网阅览", "url": "weekly/20261204/files/ui-e4cac4caa4d0.md", "available": true}, {"label": "整套切图交接说明", "url": "weekly/20261204/files/material-a3a385d14196.md", "available": true}, {"label": "生产链复装清单 · 公网阅览", "url": "weekly/20261204/files/material-e395025b4155.md", "available": true}], "evidence": [{"label": "群内收件回执 · 公网阅览", "url": "weekly/20261204/files/iggchat-23-994bb1e3d343.md", "available": true}, {"label": "本周素材核对", "url": "weekly/20261204/files/material-f247ab02448a.md", "available": true}]}, {"id": "art-spine", "title": "绒拍按原速回看并定版", "summary": "修正四套造型左臂穿衣与脱离身体，13 段通过用户复审。皮普 v10 已在隔离订单验收。", "status": "verified", "badge": "角色独立验收", "note": "角色制作 Codex 会话实际读取 animaltown-character-spine。该会话未记录独立项目 Agent 名。", "deliverables": [{"label": "绒拍交付包 · 公网阅览", "url": "weekly/20261204/files/rongpai-spine42-97fcbc1dc3cc.md", "available": true}, {"label": "绒拍定版与用户确认", "url": "weekly/20261204/files/readme-0a28e764a5b3.md", "available": true}], "evidence": [{"label": "动作检查回执 · 公网阅览", "url": "weekly/20261204/files/review-checks-a5e6d9e840c1.md", "available": true}, {"label": "SVN r657／r664／r672 · 公网阅览", "url": "weekly/20261204/files/svn-workflows-recheck-dd21f40d0ed6.md", "available": true}], "technical": {"title": "绒拍按原速回看并定版", "summary": "修正四套造型左臂穿衣与脱离身体，13 段通过用户复审。皮普 v10 已在隔离订单验收。", "note": "角色制作 Codex 会话实际读取 animaltown-character-spine。该会话未记录独立项目 Agent 名。"}}, {"id": "art-171", "title": "补做 171 段角色动作", "summary": "覆盖季节订单、小游戏、下厨、剧情和活动，逐段附上原速对比。返修后的重点画面待复审。", "status": "candidate", "badge": "候选待复审", "note": "角色制作沿 animaltown-character-spine；更新了角色动作覆盖核对。具体在新端的采用情况待查。", "deliverables": [{"label": "逐段动作审片页 · 公网阅览", "url": "weekly/20261204/files/index-e3ceb16fe4e1.md", "available": true}, {"label": "覆盖说明", "url": "weekly/20261204/files/readme-90f429f999e2.md", "available": true}], "evidence": [{"label": "逐段校验 · 公网阅览", "url": "weekly/20261204/files/verification-0d2b874e6a0f.md", "available": true}, {"label": "覆盖核对原账", "url": "weekly/20261204/files/readme-a4bd2be232f7.md", "available": true}], "technical": {"title": "补做 171 段角色动作", "summary": "活动开放、正式包挂接和用户采用仍单列登记。", "note": "角色制作沿 animaltown-character-spine；更新了角色动作覆盖核对。具体在新端的采用情况待查。"}}, {"id": "art-ada-brand", "title": "角色和品牌 · 艾达与 Tailwood 字标", "summary": "艾达 v10 腰饰获认可。Tailwood 一主三备字标母版交付。", "status": "verified", "badge": "样稿获认可", "note": "艾达当前进展为动作样片和骨架包，实际订单卡还要复验。字标已定，标题图标和包内运用另按宿主验收。", "deliverables": [{"label": "艾达订单动画 v10 · 公网阅览", "url": "weekly/20261204/files/ada-order-show-v10-ef3711edb49d.md", "available": true}, {"label": "字标透明母版", "url": "weekly/20261204/files/tailwood-merge-8671c915c9ff.png", "available": true}], "evidence": [{"label": "艾达验收范围", "url": "weekly/20261204/files/readme-dac682342045.md", "available": true}, {"label": "字标系列定稿记录", "url": "weekly/20261204/files/readme-d92b6ec6a451.md", "available": true}]}], "media_groups": [{"title": "场景施工三态", "layout": "wide", "indices": [6, 7, 0]}, {"title": "棋盘棋子", "layout": "wide", "indices": [1, 8, 3]}, {"title": "七类界面", "layout": "screens", "indices": [9, 10, 2, 11, 12, 13, 14]}, {"title": "动物角色和品牌", "layout": "wide", "indices": [4, 5]}]}, {"id": "ua", "title": "自动 UA", "kicker": "产品、素材与运营", "intro": "做了清盘、连续交单和奖励反馈的广告样片。根据审片意见修改卡点，并用新工程补录真实玩法。", "layout": "videos", "media": [{"type": "video", "label": "新版买量玩法取材", "caption": "怀石料理 · 动物顾客回应与交单 · 待剪", "portrait": true, "status": "动物角色版", "url": "weekly/20261204/files/ua-current-gameplay-7edde0b24c02.mp4", "available": true, "poster_url": "weekly/20261204/files/ua-current-gameplay-23022dbab720.jpg"}, {"type": "video", "label": "皮普与米洛 · 20 秒清盘", "status": "12 月 4 日获认可", "caption": "按角色动作重新对齐音乐节拍，保留连续合成实录", "portrait": true, "url": "weekly/20261204/files/ua-pip-milo-v2-20261204-356ffd5c3a3c.mp4", "available": true, "poster_url": "weekly/20261204/files/ua-pip-milo-v2-20261204-c5a7764cd283.jpg"}, {"type": "video", "label": "连发快合 · 21 秒三单", "status": "已核对播放 · 待人工评审", "caption": "25 次出物、15 次合成、3 单结算", "portrait": true, "url": "weekly/20261204/files/tailwood-b-21s-20261204-4582d5948fcb.mp4", "available": true, "poster_url": "weekly/20261204/files/tailwood-b-21s-20261204-d1c481598261.jpg"}], "highlights": [{"text": "皮普与米洛新版已认可，真实合成与角色节拍的复核方法已写回两个 Skill。", "tone": "done"}, {"text": "早会汇报两段剧情和五个玩法模板已有阶段稿。首轮约 15–16 支是候选目标。", "tone": "watch"}], "items": [{"id": "ua-three-week", "title": "12 月 2 日 · 三支玩法样片获批", "summary": "合成卡点、连续三单和开箱奖励分别过审。后续用新包把玩法再录一遍。", "status": "verified", "badge": "三支已过审", "note": "按实际成片回执确认。此处为审片结果，投放数据等待商业化回传。", "deliverables": [{"label": "三支成片和原件", "url": "weekly/20261204/files/readme-6ef5fdbe4de4.md", "available": true}], "evidence": [{"label": "审核与指纹清单 · 公网阅览", "url": "weekly/20261204/files/approval-ce168c80a01f.md", "available": true}]}, {"id": "ua-battle-v2", "title": "皮普与米洛的新版已认可", "summary": "重排音乐与角色动作，保留真实清盘过程。旧版退回，12 月 4 日新版获认可，相关方法已进 SVN。", "status": "verified", "badge": "新版已认可", "note": "用 merge-ua-creative 与 music-rhythm-analysis 复查操作结果、动作峰值和实际起音。r691 保留返修与证据。", "deliverables": [{"label": "20.25 秒新版成片", "url": "weekly/20261204/files/ua-pip-milo-v2-20261204-356ffd5c3a3c.mp4", "available": true}], "evidence": [{"label": "用户反馈、修订与方法更新", "url": "weekly/20261204/files/ua---v2-6f1c8a6e3e72.md", "available": true}, {"label": "交付复核 · 公网阅览", "url": "weekly/20261204/files/ua---v2-30e2b8fc83b7.md", "available": true}], "technical": {"title": "皮普与米洛的新版已认可", "summary": "成片为既有棋盘实录的清盘素材；早会另安排等换皮新包后重录。", "note": "用 merge-ua-creative 与 music-rhythm-analysis 复查操作结果、动作峰值和实际起音。r691 保留返修与证据。"}}, {"id": "ua-ops", "title": "运营小云给出素材与商店页建议", "summary": "结合过往素材表现设优先级，明确广告承诺对应商店页展示。", "status": "verified", "badge": "运营材料已交", "note": "运营小云（xiaoyun_operations）。实际调用记录包含 merge-ua-creative、merge-store-listing。", "deliverables": [{"label": "素材覆盖与商店页承接", "url": "weekly/20261204/files/ua-40d877864af8.md", "available": true}], "evidence": [{"label": "执行会话复核", "url": "weekly/20261204/files/material-1ef3f1b9b61c.md", "available": true}], "technical": {"title": "运营小云给出素材与商店页建议", "summary": "结合过往素材表现设优先级，明确广告承诺对应商店页展示。", "note": "运营小云（xiaoyun_operations）。实际调用记录包含 merge-ua-creative、merge-store-listing。"}}, {"id": "ua-film", "title": "重拍 21 秒 B 片", "summary": "真实棋盘 25 次出物、15 次合成、3 单结算。已过完整播放和音画检查，卡点听感与节奏待人工评审。", "status": "candidate", "badge": "新版待审", "note": "制作 Codex 会话实际读取 merge-ua-creative、merge-core-gameplay-ua、ua-gameplay-production、music-rhythm-analysis。", "deliverables": [{"label": "21 秒 B 版成片", "url": "weekly/20261204/files/tailwood-b-21s-20261204-4582d5948fcb.mp4", "available": true}], "evidence": [{"label": "音画复核 · 公网阅览", "url": "weekly/20261204/files/ua-b-21-89d07ec2cbb3.md", "available": true}, {"label": "播放验收 · 公网阅览", "url": "weekly/20261204/files/ua-b-21-cda090b6b6d0.md", "available": true}, {"label": "已审三支短片清单 · 公网阅览", "url": "weekly/20261204/files/approval-ce168c80a01f.md", "available": true}], "technical": {"title": "重拍 21 秒 B 片", "summary": "真实棋盘 25 次出物、15 次合成、3 单结算。已过完整播放和音画检查，卡点听感与节奏待人工评审。", "note": "制作 Codex 会话实际读取 merge-ua-creative、merge-core-gameplay-ua、ua-gameplay-production、music-rhythm-analysis。"}}, {"id": "ua-friday", "title": "新包出来后重录玩法", "summary": "早会确认要保留真实操作与奖励反馈，商业化意见是提高实录和特效完成度。", "status": "recorded", "badge": "下一轮准备", "note": "Dash 负责新包后重录及变体。约 15–16 支是准备目标，等实际素材和投放回执。", "deliverables": [], "evidence": [{"label": "12 月 4 日早会 UA 安排", "url": "weekly/20261204/files/20261204-e838b877129b.md", "available": true}], "technical": {"title": "新包出来后重录玩法", "note": "Dash 负责新包后重录及变体。约 15–16 支是准备目标，等实际素材和投放回执。"}}], "media_groups": [{"title": "", "layout": "wide", "indices": [1, 2, 0]}]}, {"id": "delta", "title": "动物角色替换前后", "kicker": "同一个入口实录", "intro": "左边是替换前，右边是动物角色版。两边点同一个学徒位置，交同一笔订单。", "layout": "phone", "media": [{"type": "image", "label": "学徒选择 · 点第 4 位", "caption": "Jamal → 米洛 · 约 4 秒", "portrait": false, "status": "同一入口实录", "url": "weekly/20261204/files/compare-picker-ca0c3c7df54e.gif", "available": true}, {"type": "image", "label": "棋盘交单 · 同一笔订单", "caption": "原顾客 → 皮普 · 两边都到账 6 金币 · 约 5 秒", "portrait": false, "status": "同一动作实录", "url": "weekly/20261204/files/compare-order-c1cf3a6d47d9.gif", "available": true}], "highlights": [{"text": "选同一个位置，看米洛举爪回应。", "tone": "done"}, {"text": "合成同样的棋子，给皮普交同一单。", "tone": "done"}], "items": [{"id": "resident-matched-picker", "title": "同一个选人位置", "summary": "两边都点第 4 位学徒，旧版展示 Jamal，新版展示米洛和举爪动作。", "status": "verified", "badge": "同入口实录", "note": "12 月 4 日分别在替换之前和之后的 Tailwood 0.1.18 录制。", "deliverables": [{"label": "替换前选人原片 · 公网阅览", "url": "weekly/20261204/files/before-picker-full-1d974d81f17a.md", "available": true}, {"label": "动物版选人原片 · 公网阅览", "url": "weekly/20261204/files/after-picker-full-b58e7232057e.md", "available": true}], "evidence": [{"label": "选人验收", "url": "weekly/20261204/files/material-f27918079e46.md", "available": true}, {"label": "两边时间码与原录屏 · 公网阅览", "url": "weekly/20261204/files/compare-manifest-63e28d52e7bc.md", "available": true}]}, {"id": "resident-matched-order", "title": "同一笔合成与交单", "summary": "两边合成同样的棋子，实际交同一单。皮普替换了旧顾客，金币都从 29 到 35。", "status": "verified", "badge": "同订单实录", "note": "街角咖啡店，订单 10002。两侧相同存档进度、相同动作和裁切。", "deliverables": [{"label": "替换前交单原片 · 公网阅览", "url": "weekly/20261204/files/before-order-full-7cd85c4fbfe9.md", "available": true}, {"label": "动物版交单原片 · 公网阅览", "url": "weekly/20261204/files/after-order-full-7eee8bcf4a46.md", "available": true}], "evidence": [{"label": "替换前运行回执 · 公网阅览", "url": "weekly/20261204/files/before-order-9a8639f2532c.md", "available": true}, {"label": "动物版运行回执 · 公网阅览", "url": "weekly/20261204/files/after-order-7d3d702b6fb1.md", "available": true}, {"label": "上周棋盘和餐厅对照存档 · 公网阅览", "url": "weekly/20261204/files/index-802eb9f91649.md", "available": true}]}]}], "item_count": 31}</script>
+  <script>function renderExecutiveReport({data,esc,media,link,mediaLookup,filters}) {
+  const ex=data.executive;
+  const visualsFirst=ex.visuals_first;
+  const timeline=data.modules.find(m=>m.id===ex.timeline_module);
+  const artwork=(moduleId,index,changes={})=>({...data.modules.find(m=>m.id===moduleId).media[index],...changes});
+  function sceneCard(scene,index) {
+    const asset=artwork(scene.module,scene.index,{label:scene.title,status:scene.status,caption:scene.caption});
+    const key='overview-scene-'+index;mediaLookup.set(key,asset);
+    return `<button class="town-card" data-image="${key}" aria-label="放大：${esc(scene.title)}"><img src="${esc(asset.url)}" alt="${esc(scene.title)}"><span class="town-copy"><b>${esc(scene.title)}</b><small>${esc(scene.caption)}</small><em>${esc(scene.status)}</em></span></button>`;
   }
-  const play=event.target.closest('[data-play]');
-  if(play){
-    const player=document.getElementById(play.dataset.play);
-    play.disabled=true;
-    play.textContent='加载中';
+  function record(item) {
+    const raw=item.technical||item;
+    return `<article class="work-card" data-item="${esc(item.id)}" data-status="${esc(item.status)}"><div class="work-title"><h3>${esc(item.title)}</h3><span class="badge ${esc(item.status)}">${esc(item.badge||'本周进展')}</span></div><p class="work-summary">${esc(item.summary)}</p>${item.note?`<p class="work-note">${esc(item.note)}</p>`:''}<div class="link-group">${(item.deliverables||[]).map(link).join('')}${(item.evidence||[]).map(link).join('')}</div><details class="original-note"><summary>原始说明与版本</summary><p>${esc(raw.title)}</p><p>${esc(raw.summary)}</p><p>${esc(raw.note)}</p></details></article>`;
+  }
+  function recordList(m,label) {
+    return `<details class="records-panel"><summary>${esc(label)}</summary><div class="work-grid">${m.items.map(record).join('')}</div></details>`;
+  }
+  const progress=timeline?`<section id="${esc(timeline.id)}" class="overview-process" aria-labelledby="overview-process-title">
+    <h3 id="overview-process-title">本周推进</h3>
+    <ol class="overview-timeline">${timeline.visuals.map(day=>`<li><span>${esc(day.value)}</span><b>${esc(day.title)}</b><p>${esc(day.text)}</p></li>`).join('')}</ol>
+    ${recordList(timeline,'每日交付与验收')}
+  </section>`:'';
+  const overview=`<section id="overview" class="stage overview active${timeline?' overview-with-timeline':''}"><div class="executive-heading"><div><span class="eyebrow">本周工作，一页看懂</span><h1>${esc(data.title)}</h1></div><span class="edition">${esc(data.period)}</span></div><div class="executive-lead"><h2>${esc(data.lead)}</h2><p>${esc(data.summary)}</p></div>${visualsFirst?'':progress}<div class="town-grid">${ex.scenes.map(sceneCard).join('')}</div><div class="outcome-strip">${data.kpis.map(k=>`<div><strong>${esc(k.value)}</strong><span><b>${esc(k.label)}</b><small>${esc(k.scope)}</small></span></div>`).join('')}</div>${visualsFirst?progress:''}<div class="readiness"><span class="readiness-label">目前走到哪一步</span>${ex.readiness.map((s,i)=>`<div class="readiness-step ${esc(s.tone)}"><span>${i===0?'✓':i+1}</span><div><b>${esc(s.title)}</b><small>${esc(s.text)}</small></span></div></div>`).join('')}</div><p class="executive-boundary">${esc(ex.boundary)}</p></section>`;
+  function moduleView(m) {
+    const assets=m.media||[];
+    const featured=m.featured||[];
+    const primary=featured.map(index=>media(assets[index],index,m.id)).join('');
+    const others=assets.map((a,i)=>({a,i})).filter(x=>!featured.includes(x.i));
+    const visualNotes=m.visuals?.length?`<div class="visual-notes">${m.visuals.map(v=>`<div class="visual-note ${esc(v.tone||'pending')}"><span>${esc(v.value)}</span><b>${esc(v.title)}</b><p>${esc(v.text)}</p></div>`).join('')}</div>`:'';
+    const flow=m.flow?`<div class="play-flow" aria-label="流程示例">${m.flow.map((s,i)=>`<div><span>${i+1}</span><b>${esc(s)}</b></div>`).join('')}</div>`:'';
+    const highlights=`<div class="takeaways">${m.highlights.map(h=>`<div class="takeaway ${esc(h.tone)}"><span aria-hidden="true">${h.tone==='done'?'✓':h.tone==='blocked'?'!':'·'}</span><p>${esc(h.text)}</p></div>`).join('')}</div>`;
+    const records=recordList(m,`交付物与验收证据（${m.items.length} 项）`);
+    const heading=`<div class="section-top"><div><span class="eyebrow">${esc(m.kicker||'本周进展')}</span><h2>${esc(m.title)}</h2>${visualsFirst?'':`<p>${esc(m.intro)}</p>`}</div></div>`;
+    if(visualsFirst){
+      const groups=m.media_groups||[{layout:m.layout,indices:assets.map((a,i)=>i)}];
+      const results=groups.filter(g=>g.indices.length).map(g=>`<div class="result-group">${g.title?`<h3>${esc(g.title)}</h3>`:''}<div class="executive-media ${esc(g.layout||'wide')}">${g.indices.map(i=>media(assets[i],i,m.id)).join('')}</div></div>`).join('');
+      return `<section id="${esc(m.id)}" class="stage module results-first">${heading}${results}${flow}${visualNotes}<div class="module-explanation"><h3>做了什么</h3><p>${esc(m.intro)}</p>${highlights}</div>${records}</section>`;
+    }
+    const visual=primary?`<div class="executive-media ${esc(m.layout||'wide')}">${primary}</div>`:visualNotes;
+    return `<section id="${esc(m.id)}" class="stage module">${heading}${flow}${visual}${highlights}${records}${others.length?`<details class="gallery-panel"><summary>查看更多画面（${others.length}${m.media[0]?.type==='video'?'段':'张'}）</summary><div class="media-grid">${others.map(({a,i})=>media(a,i,m.id)).join('')}</div></details>`:''}</section>`;
+  }
+  const modules=data.modules.filter(m=>!m.hidden && m!==timeline).map(moduleView).join('');
+  const meetingNext=data.next.some(n=>n.source);
+  const nextCards=data.next.map((n,i)=>`<article class="next-card">${meetingNext?(n.when?`<small>${esc(n.when)}</small>`:''):`<span class="step-number">0${i+1}</span>`}<b>${esc(n.title)}</b><p>${esc(n.text)}</p>${n.source?link(n.source):''}</article>`).join('');
+  const nextNotes=meetingNext?'':`<div class="next-reminder"><b>汇报时带上这三句话</b>${data.cautions.map(s=>`<p>· ${esc(s)}</p>`).join('')}</div><details class="gap-panel"><summary>还有哪些材料没带齐</summary><p>部分原件仍在其他电脑或历史目录；本页保留已取得的记录。</p><ul>${data.gaps.map(g=>`<li>${esc(g.label)}</li>`).join('')}</ul></details><p class="work-note">${esc(data.cutoff)}。${esc(data.cost||'')}</p>`;
+  const next=`<section id="next" class="stage next-stage${meetingNext?' next-from-meeting':''}"><div class="section-top"><div><span class="eyebrow">${meetingNext?'早会待办':'下一步建议'}</span><h2>${esc(data.nextTitle || '接下来，先把体验验证做好')}</h2><p>${esc(data.nextIntro || '先确认玩家玩得明白、手机运行稳定，再决定推广和后续内容投入。')}</p></div></div><div class="next-grid">${nextCards}</div>${nextNotes}</section>`;
+  return {overview,modules,next,filters:`<details class="find-panel"><summary>查找具体工作</summary>${filters}<div id="executive-search-hint">输入关键词可展开相应进展与资料。</div></details>`};
+}
+
+(() => {
+  'use strict';
+  const data = JSON.parse(document.getElementById('report-data').textContent);
+  const executive = data.audience === 'executive';
+  document.body.classList.toggle('executive', executive);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const labels = executive ? {verified:'已有检查记录',candidate:'还在打磨',recorded:'资料待补齐',proposal:'方案待实施'} : {verified:'已验证',candidate:'候选 / 待评审',recorded:'记录待补齐',proposal:'方案 / 未实施'};
+  const icons = ['▦','▤','◈','◇','♧','▷','≡','☷'];
+  const visibleModules = data.modules.filter(m=>!m.hidden);
+  const allItems = visibleModules.flatMap(m => m.items);
+  let status = 'all', query = '', presenting = false, current = 0, request = null;
+  const mediaLookup = new Map();
+  const linkLookup = new Map();
+  let counter = 0;
+  function link(entry) {
+    const key = 'l' + counter++;
+    linkLookup.set(key, entry);
+    return `<a class="artifact-link" href="${esc(entry.url)}" data-document="${key}" target="_blank" rel="noopener">${esc(entry.label)}</a>`;
+  }
+  function work(item) {
+    return `<article class="work-card" data-item="${esc(item.id)}" data-status="${item.status}"><div class="work-title"><h3>${esc(item.title)}</h3><span class="badge ${item.status}">${labels[item.status]}</span></div><p class="work-summary">${esc(item.summary)}</p>${item.deliverables?.length ? `<div class="link-group"><b>交付物</b>${item.deliverables.map(link).join('')}</div>` : ''}${item.evidence?.length ? `<div class="link-group"><b>验收证据</b>${item.evidence.map(link).join('')}</div>` : ''}<p class="work-note">${esc(item.note)}</p></article>`;
+  }
+  function media(asset, index, moduleId) {
+    const key = `${moduleId}-${index}`;
+    mediaLookup.set(key, asset);
+    const classes = ['media-card',asset.type,asset.portrait?'portrait':''].join(' ');
+    const extra = !executive && index >= 8 ? ' data-extra="true" hidden' : '';
+    const visual = asset.type === 'image'
+      ? `<button class="image-button" data-image="${key}" aria-label="放大：${esc(asset.label)}"><img loading="lazy" decoding="async" src="${esc(asset.url)}" alt="${esc(asset.label)}"></button>`
+      : `<video id="video-${key}" controls playsinline preload="none" ${asset.poster_url ? `poster="${esc(asset.poster_url)}"`:''} src="${esc(asset.url)}" aria-label="${esc(asset.label)}"></video>`;
+    return `<figure class="${classes}"${extra}>${visual}<figcaption class="media-copy"><span class="media-status">${esc(asset.status || '本期成果')}</span><b>${esc(asset.label)}</b><small>${esc(asset.caption || '')}</small><div class="media-actions">${asset.type === 'video' ? `<button data-play="${key}">播放视频</button><button data-video="${key}" aria-label="放大播放：${esc(asset.label)}">放大播放</button>` : `<span></span><a href="${esc(asset.url)}" target="_blank" rel="noopener">原图</a>`}</div></figcaption></figure>`;
+  }
+  document.title = data.title;
+  $('project-name').textContent = data.project;
+  $('period').textContent = data.period;
+  $('side-period').textContent = data.period;
+  $('source-link').href = data.source.url;
+  $('verification-link').href = data.verification.url;
+  mediaLookup.set('hero',data.hero);
+  const overview = `<section id="overview" class="stage overview active"><div class="overview-heading"><div><span class="eyebrow">本周成果 · WEEKLY REVIEW</span><h1>${esc(data.title)}</h1></div><span class="edition">${esc(data.cutoff)}</span></div><div class="hero"><div class="hero-copy"><span class="eyebrow">本期核心进展</span><h2>${esc(data.lead)}</h2><p>${esc(data.summary)}</p><span class="hero-status">${esc(data.hero.status || '已交付内部体验')}</span></div><button class="hero-picture" data-image="hero" aria-label="放大：${esc(data.hero.label)}"><img src="${esc(data.hero.url)}" alt="${esc(data.hero.label)}"><span>查看成果原图</span></button></div><div class="kpis">${data.kpis.map(k=>`<div class="kpi"><strong>${esc(k.value)}</strong><b>${esc(k.label)}</b><small>${esc(k.scope)}</small></div>`).join('')}</div><div class="overview-bottom"><div><h3>本周做成了什么</h3><p>${esc(data.overview)}</p></div><div class="boundaries"><h3>汇报时需要说明的边界</h3>${data.cautions.map(t=>`<div class="boundary-line">${esc(t)}</div>`).join('')}</div></div></section>`;
+  const filters = `<div class="filter-bar"><div class="filter-chips" role="group" aria-label="成果状态筛选"><button data-filter="all" class="active" aria-pressed="true">全部记录<span>${allItems.length}</span></button>${Object.entries(labels).map(([key,label])=>`<button data-filter="${key}" aria-pressed="false">${label}<span>${allItems.filter(i=>i.status===key).length}</span></button>`).join('')}</div><div class="search-box"><input id="search" type="search" placeholder="搜索成果、版本或关键词" aria-label="搜索成果"><button id="clear-search">清空</button></div><p id="filter-result" class="filter-result" aria-live="polite">按${allItems.length}项工作记录归并，多轮返修不重复计数。</p></div><div id="empty-result" class="empty" hidden>没有匹配的成果。调整状态或清空搜索后继续查看。</div>`;
+  const modules = visibleModules.map(m=>`<section id="${esc(m.id)}" class="stage module"><div class="section-top"><div><span class="eyebrow">${esc(m.kicker || '模块成果')}</span><h2>${esc(m.title)}</h2><p>${esc(m.intro)}</p></div><span class="section-tag">${m.items.length}项工作记录</span></div><div class="work-grid">${m.items.map(work).join('')}</div>${m.media?.length?`<div class="media-grid">${m.media.map((a,i)=>media(a,i,m.id)).join('')}</div>${m.media.length>8?`<button class="show-more quiet" data-expand="${esc(m.id)}" aria-expanded="false">展开全部${m.media.length}张作品</button>`:''}`:''}</section>`).join('');
+  const next = `<section id="next" class="stage next-stage"><div class="section-top"><div><span class="eyebrow">下一批重点</span><h2>${esc(data.nextTitle || '下一阶段的重点工作')}</h2><p>优先补齐影响交付判断的证据，再根据实际结果安排投入。</p></div></div><div class="next-grid">${data.next.map(n=>`<div class="next-card"><b>${esc(n.title)}</b><p>${esc(n.text)}</p></div>`).join('')}</div><details class="gap-panel"><summary>${data.gaps.length}处指定原始文件当前未带齐</summary><p>已有文档记录仍保留。当前工作区缺件，不代表原执行失败；这些文件没有显示为可下载交付。</p><ul>${data.gaps.map(g=>`<li>${esc(g.label)}<br>${esc(g.path)}</li>`).join('')}</ul></details><p class="work-note">本页来自既有周报快照。后续反馈、源代码与新包可能继续变化，按完整版本及指纹重新绑定验收。<br>${esc(data.cost || '')}</p></section>`;
+  const view = executive ? renderExecutiveReport({data,esc,media,link,mediaLookup,filters}) : null;
+  $('main').innerHTML = view ? view.overview + view.filters + view.modules + view.next : overview + filters + modules + next;
+  const timelineId = executive ? data.executive.timeline_module : undefined;
+  const stageModules = visibleModules.filter(m=>m.id!==timelineId);
+  const stages = [$('overview'),...stageModules.map(m=>$(m.id)),$('next')];
+  const names = [timelineId?'概览与推进':'一页概览',...stageModules.map(m=>m.title),executive?'接下来做什么':'风险与下一步'];
+  $('navigation').innerHTML = stages.map((stage,i)=>`<button data-stage="${i}" class="${i===0?'active':''}" ${i===0?'aria-current="location"':''}><span class="nav-icon" aria-hidden="true">${icons[i % icons.length]}</span>${esc(names[i])}</button>`).join('');
+  function pauseAll(except) {
+    document.querySelectorAll('video').forEach(v=>{if(v!==except)v.pause();});
+  }
+  document.addEventListener('play', event=>{if(event.target.tagName==='VIDEO')pauseAll(event.target);},true);
+  function updateStage(index,scroll=true) {
+    current = Math.max(0,Math.min(stages.length-1,index));
+    if(scroll && stages[current].hidden){resetFilters();filter();}
+    stages.forEach((s,i)=>s.classList.toggle('active',i===current));
+    document.querySelectorAll('[data-stage]').forEach((b,i)=>{b.classList.toggle('active',i===current);if(i===current)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});
+    $('stage-counter').textContent = `${current+1} / ${stages.length} · ${names[current]}`;
+    $('prev-stage').disabled = current===0;
+    $('next-stage').disabled = current===stages.length-1;
+    if(scroll){
+      pauseAll();
+      if(presenting)window.scrollTo({top:0,behavior:'instant'});
+      else if(executive){
+        const header=document.querySelector('.topbar').getBoundingClientRect().height;
+        const top=stages[current].getBoundingClientRect().top+window.scrollY-header-18;
+        window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+      }else stages[current].scrollIntoView({behavior:'instant'});
+    }
+  }
+  function filter() {
+    let count = 0;
+    visibleModules.forEach(module=>{
+      let matched=0;
+      module.items.forEach(item=>{
+        const text=[item.title,item.summary,item.note,item.technical?.title,item.technical?.summary,item.technical?.note,...(item.deliverables||[]).map(l=>l.label)].join(' ').toLowerCase();
+        const show=(status==='all'||status===item.status)&&(!query||text.includes(query));
+        document.querySelector(`[data-item="${item.id}"]`).hidden=!show;
+        if(show){matched++;count++;}
+      });
+      $(module.id).hidden=matched===0;
+      if(executive && matched && (query || status!=='all'))$(module.id).querySelector('.records-panel').open=true;
+    });
+    $('filter-result').textContent = executive ? `找到 ${count} 项相关进展。` : `显示 ${count} / ${allItems.length} 项记录。状态只描述各项材料，不表示项目整体完成比例。`;
+    $('empty-result').hidden=count!==0;
+  }
+  $('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();filter();});
+  $('clear-search').addEventListener('click',()=>{$('search').value='';query='';filter();$('search').focus();});
+  function resetFilters(){status='all';query='';$('search').value='';document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter==='all');b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));});}
+  function presentation() {
+    presenting=!presenting;
+    if(presenting){resetFilters();filter();}
+    document.body.classList.toggle('presenting',presenting);
+    document.querySelector('.presentation-controls').hidden=!presenting;
+    $('presentation').textContent=presenting?'退出汇报':'开始汇报';
+    updateStage(presenting?0:current);
+  }
+  $('presentation').addEventListener('click',presentation);
+  $('prev-stage').addEventListener('click',()=>updateStage(current-1));
+  $('next-stage').addEventListener('click',()=>updateStage(current+1));
+  $('read-source').addEventListener('click',()=>documentPreview(data.source));
+  const dialog=$('preview-dialog');
+  function openDialog(asset,kind) {
+    request?.abort();pauseAll();
+    $('dialog-title').textContent=asset.label;
+    $('dialog-kind').textContent=kind;
+    $('dialog-caption').textContent=[asset.status,asset.caption].filter(Boolean).join(' · ');
+    $('dialog-original').href=asset.url;
+    $('dialog-body').replaceChildren();
+    if(!dialog.open)dialog.showModal();
+  }
+  function imagePreview(asset) {
+    openDialog(asset,'原图预览');
+    const img=document.createElement('img');img.src=asset.url;img.alt=asset.label;
+    img.addEventListener('error',()=>{$('dialog-caption').textContent='图片读取失败，请通过原文件链接重试。';});
+    $('dialog-body').append(img);
+  }
+  async function documentPreview(asset) {
+    const name=asset.url.split('?')[0].toLowerCase();
+    if(!/\.(md|json|csv|txt|log|gd|godot|tscn|py)$/.test(name))return false;
+    openDialog(asset,executive?'查看工作资料':'验收与交付文档');
+    $('dialog-body').innerHTML='<p class="loading">正在读取原始文件…</p>';
+    request=new AbortController();
+    const signal=request.signal;
     try{
-      if(player.error)player.load();
-      if(player.ended)player.currentTime=0;
-      await player.play();
-      play.textContent='播放';
-    }catch{play.textContent='重试';}
-    finally{play.disabled=false;}
-    return;
+      const response=await fetch(asset.url,{signal});
+      if(!response.ok)throw new Error(`HTTP ${response.status}`);
+      let text=await response.text();
+      if(signal.aborted)return true;
+      if(name.endsWith('.json')){try{text=JSON.stringify(JSON.parse(text),null,2);}catch{}}
+      const pre=document.createElement('pre');pre.textContent=text;
+      $('dialog-body').replaceChildren(pre);
+      $('dialog-caption').textContent='原始文本预览。需要完整文件时可打开原文件。';
+    }catch(error){
+      if(signal.aborted)return true;
+      $('dialog-body').innerHTML='<p class="loading">资料暂时没能打开。可点击下方“打开原文件”重试。</p>';
+    }
+    return true;
   }
-  const documentLink=event.target.closest('a[data-document]');
-  if(!documentLink||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();
-  preview(documentLink.textContent,documentLink.href);
-  activeRequest=new AbortController();
-  const signal=activeRequest.signal;
-  previewBody.textContent='正在读取…';
-  try{
-    const response=await fetch(documentLink.href,{signal});
-    if(!response.ok)throw Error(response.status);
-    const text=await response.text();
-    if(signal.aborted)return;
-    const pre=document.createElement('pre');
-    pre.textContent=text;
-    previewBody.replaceChildren(pre);
-  }catch{if(!signal.aborted)previewBody.textContent='资料暂时无法预览，请打开原文件。';}
-});
+  function closePreview(){request?.abort();pauseAll();dialog.close();$('dialog-body').replaceChildren();}
+  $('close-preview').addEventListener('click',closePreview);
+  dialog.addEventListener('cancel',event=>{event.preventDefault();closePreview();});
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closePreview();}});
+  document.addEventListener('click',async event=>{
+    const stage=event.target.closest('[data-stage]');if(stage){updateStage(Number(stage.dataset.stage));return;}
+    const chip=event.target.closest('[data-filter]');if(chip){status=chip.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===chip);b.setAttribute('aria-pressed',String(b===chip));});filter();return;}
+    const img=event.target.closest('[data-image]');if(img){imagePreview(mediaLookup.get(img.dataset.image));return;}
+    const expand=event.target.closest('[data-expand]');if(expand){const expanded=expand.getAttribute('aria-expanded')!=='true';$(expand.dataset.expand).querySelectorAll('[data-extra]').forEach(e=>e.hidden=!expanded);expand.setAttribute('aria-expanded',String(expanded));expand.textContent=expanded?'收起扩展作品':`展开全部${data.modules.find(m=>m.id===expand.dataset.expand).media.length}张作品`;return;}
+    const play=event.target.closest('[data-play]');if(play){const video=$('video-'+play.dataset.play);try{if(video.error)video.load();if(video.ended)video.currentTime=0;await video.play();play.textContent='重新播放';}catch{play.textContent='播放失败，点击重试';}return;}
+    const videoButton=event.target.closest('[data-video]');if(videoButton){const asset=mediaLookup.get(videoButton.dataset.video);openDialog(asset,'视频预览');const v=document.createElement('video');v.src=asset.url;v.controls=true;v.playsInline=true;$('dialog-body').append(v);try{await v.play();}catch{$('dialog-caption').textContent='请点击播放器开始播放，或打开原文件。';}return;}
+    const doc=event.target.closest('[data-document]');
+    if(doc && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+      const asset=linkLookup.get(doc.dataset.document);
+      if(asset.type==='image'){
+        event.preventDefault();
+        imagePreview(asset);
+      }else if(/\.(md|json|csv|txt|log|gd|godot|tscn|py)$/i.test(asset.url)){
+        event.preventDefault();
+        await documentPreview(asset);
+      }
+    }
+  });
+  document.addEventListener('keydown',event=>{
+    if(dialog.open||/INPUT|TEXTAREA|VIDEO/.test(event.target.tagName)||event.target.isContentEditable)return;
+    if(!presenting)return;
+    if(event.key==='ArrowRight'){event.preventDefault();updateStage(current+1);}
+    if(event.key==='ArrowLeft'){event.preventDefault();updateStage(current-1);}
+    if(event.key==='Escape'){event.preventDefault();presentation();}
+  });
+  document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{if(!img.parentElement.querySelector('.media-error')){const msg=document.createElement('span');msg.className='media-error';msg.textContent='图片暂不可用，可打开原文件。';img.parentElement.append(msg);}}));
+  const observer=new IntersectionObserver(entries=>{if(presenting)return;entries.forEach(entry=>{if(entry.isIntersecting)updateStage(stages.indexOf(entry.target),false);});},{rootMargin:'-10% 0px -65% 0px'});
+  stages.forEach(s=>observer.observe(s));
+  updateStage(0,false);
+  if(!location.hash){history.scrollRestoration='manual';window.scrollTo({top:0,behavior:'instant'});}
+})();
 </script>
 </body>
 </html>
