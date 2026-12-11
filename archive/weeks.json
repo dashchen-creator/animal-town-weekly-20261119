@@ -2,6 +2,20 @@
   "title": "动物小镇周报仓库",
   "weeks": [
     {
+      "start": "2026-12-07",
+      "versions": [
+        {
+          "file": "week-2026-12-07.html",
+          "sha256": "7255bfcfb01817e431d6ac0cd46aa2a8533e09a4e820ec68cb6c4af483ee7db3"
+        }
+      ],
+      "end": "2026-12-11",
+      "title": "动物美食城 · 12 月 7–11 日",
+      "summary": "首店施工、实机回归、广告成片和局内外增量对比。",
+      "cover": "weekly/20261211/files/062-operator-open-100-percent-ce-6cc5f065498a.jpg",
+      "cover_alt": "动物美食城 · 12 月 7–11 日"
+    },
+    {
       "start": "2026-11-30",
       "versions": [
         {
