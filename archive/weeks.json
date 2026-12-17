@@ -2,6 +2,20 @@
   "title": "动物小镇周报仓库",
   "weeks": [
     {
+      "start": "2026-12-14",
+      "versions": [
+        {
+          "file": "week-2026-12-14.html",
+          "sha256": "11f67a590936e7f84b74a3c37546bfa62eaf7872a5d10a19ddc904954ade6311"
+        }
+      ],
+      "end": "2026-12-18",
+      "title": "动物小镇 · 12 月 14–18 日",
+      "summary": "二合手感、首店装修、前三章测试、地编工具和市调接入。",
+      "cover": "weekly/20261218/files/town-live-a6d4630fb32f.jpg",
+      "cover_alt": "动物小镇 · 12 月 14–18 日"
+    },
+    {
       "start": "2026-12-07",
       "versions": [
         {
