@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动物小镇 · 项目周报 | 12.14 — 12.18</title>
+  <style>:root{--paper:#f6f7f3;--ink:#152f2e;--sub:#526862;--green:#126953;--line:#dce4dc;--amber:#a75010;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,figure,ol{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;transition:background .16s,color .16s}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.4;cursor:default}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8826;outline-offset:3px}
+button:hover:not(:disabled){color:var(--green)}
+.wrap{width:min(1380px,91vw);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.topline,.identity,.controls,.row,footer,.links,.legend,.dialog-head,#preview-info,.searchline,.comparison-source{display:flex;align-items:center;gap:12px}
+.topline,.row,footer,.dialog-head,#preview-info,.comparison-source{justify-content:space-between}
+.topline{height:68px}
+.identity{letter-spacing:.01em;color:var(--ink);font-size:19px}
+.identity:hover,nav a:hover,.step:hover{text-decoration:none}
+.identity img{width:40px;height:40px;border-radius:11px}
+.identity span{border-left:1px solid #ccd7cf;padding-left:14px;font-size:14px;color:var(--sub)}
+.controls button,.searchline button{background:white;padding:8px 17px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.controls .primary{color:white;border-color:#135f50;background:#135f50}
+.controls button:hover:not(:disabled),.searchline button:hover{background:#e5f2e9}
+.controls .primary:hover:not(:disabled){background:#084439;color:white}
+nav{display:flex;gap:clamp(14px,2.1vw,40px);overflow:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;position:relative;font-size:14px;line-height:44px;color:var(--sub);font-weight:550;border-bottom:3px solid transparent}
+nav a[aria-current],nav a:hover{color:var(--green);border-color:var(--green)}
+main{padding-top:clamp(20px,3vh,36px)}
+h1{font-size:clamp(27px,2.55vw,40px);letter-spacing:-.035em;line-height:1.28;font-weight:750;text-wrap:balance}
+h2{font-size:20px;line-height:1.45;letter-spacing:-.02em}
+p{color:var(--sub);line-height:1.75}
+.headline{display:flex;justify-content:space-between;align-items:center;gap:32px;margin:0 0 clamp(16px,2.6vh,26px)}
+.headline p{margin-top:9px;font-size:clamp(14px,1.05vw,16px)}
+.edition{display:grid;gap:5px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.edition b{font-size:16px}
+small{font-size:13px;color:var(--sub)}
+.covers{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:16px;height:clamp(248px,35vh,410px)}
+.cover{position:relative;isolation:isolate;border-radius:var(--radius);overflow:hidden;background:#1e5144;text-align:left;box-shadow:0 4px 10px #24352e0b}
+.cover img,.cover::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.triptych{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2px;background:#fff9}
+.triptych img{position:static;min-width:0;min-height:0;object-position:50% 66%}
+.cover-1 img{object-position:50% 13%}
+.cover-2 img{object-position:50% 85%}
+.cover::after{content:"";z-index:-1;background:linear-gradient(0deg,rgba(9,32,27,.97),rgba(9,32,27,.78) 12%,transparent 49%)}
+.cover:hover>img{transform:scale(1.04)}
+.cover-control{display:grid;place-items:center;position:absolute;top:14px;right:14px;background:#0c241eaa;border:1px solid #fff7;color:white;border-radius:50%;width:39px;height:39px;font-size:16px;backdrop-filter:blur(5px)}
+.cover-copy{display:grid;gap:2px;position:absolute;inset:auto 21px 17px;color:white}
+.cover-copy b{font-size:clamp(17px,1.42vw,22px);letter-spacing:-.015em}
+.cover-copy small{font-size:14px;color:#ebf4f0}
+.road,.tally,.receipts,.matrix,.explain,.goals article,.timeline,.comparison-source{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.road{margin-top:18px;padding:19px 26px 23px}
+.road h2{font-size:18px}
+.row a,.links,.links button,.ref,#source{font-size:13px;color:var(--green);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:16px}
+.step{position:relative;display:grid;justify-items:start;align-items:start;align-content:start;gap:4px;color:var(--ink);padding-right:10px}
+.step:not(:last-child)::before{content:"";position:absolute;left:12px;top:11px;width:100%;height:3px;background:#dfe6e1}
+.step.done::before{background:#419a79}
+.dot{display:grid;place-items:center;position:relative;width:24px;height:24px;color:white;border:3px solid #cdd8d1;background:white;border-radius:50%;margin-bottom:3px;box-shadow:0 0 0 4px white;font:bold 15px/1 Arial}
+.step.done .dot{background:var(--green);border-color:var(--green)}
+.step.active .dot{background:#db7a28;border:5px solid #ffe5c1;outline:1px solid #e5802e}
+.step.active strong,.active em,em.active{color:var(--amber)}
+.step:hover strong{text-decoration:underline}
+.step small{font-size:13px;line-height:1.5}
+.step.pending{color:#50635e}
+footer{padding:22px 0 30px;flex-wrap:wrap}
+footer .controls button{padding:5px 15px;font-size:17px}
+#counter{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+#source{display:flex;gap:20px;flex-wrap:wrap}
+.heading{margin-bottom:23px}
+.heading>span{display:block;font-weight:650;font-size:14px;color:var(--green);margin-bottom:8px}
+.heading h1{font-size:clamp(27px,2.3vw,36px)}
+.group{margin:0 0 26px}
+.group h2{margin-bottom:12px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.duo,.grid.weekly,.grid.brand,.goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.grid.brand{grid-template-columns:1fr 2fr}
+figure{overflow:hidden;display:flex;flex-direction:column;min-width:0;border-radius:var(--radius);background:white;border:1px solid var(--line)}
+.frame{background:#ebefea;display:grid;position:relative;place-items:center;height:clamp(260px,41vh,450px);overflow:hidden}
+.frame video,.zoom,.zoom img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}
+.frame video{position:absolute;inset:0;background:#162b28}
+.zoom{position:absolute;inset:0;border:0}
+.zoom span{display:grid;place-items:center;position:absolute;top:12px;right:12px;font-size:16px;border-radius:50%;width:32px;height:32px;background:#fff;color:#145749;box-shadow:0 1px 6px #263e331c}
+.zoom:hover span{background:var(--green);color:white}
+.frame:has(.retry){display:flex;align-items:center;justify-content:center}
+.retry{z-index:1;background:#fff;padding:8px 12px;border-radius:8px}
+figcaption{padding:15px 19px 18px;display:flex;flex-direction:column;flex:1;align-items:start;gap:5px}
+figcaption strong{font-size:18px;line-height:1.45}
+figcaption p,.explain p,.goals p,.record p,.comparison-source p,.timeline p,.footnote{font-size:14px}
+figcaption small{color:var(--green);font-weight:600}
+figcaption .links{margin-top:auto;padding-top:8px}
+.links{gap:8px 18px;flex-wrap:wrap}
+.links button:hover{text-decoration:underline}
+.grid.five .frame{height:auto;aspect-ratio:9/16}
+.grid.five figcaption{padding:12px 14px}
+.grid.five small{font-size:12px}
+.grid.five strong{font-size:16px}
+.grid.brand .frame{height:clamp(210px,22vw,360px)}
+.grid.brand .frame img{padding:12px}
+.grid.weekly .frame{height:clamp(330px,51vh,560px);background:#e3eae5}
+.grid.duo figure{display:grid;grid-template-columns:46% 54%;align-items:center}
+.grid.duo .frame{height:auto;aspect-ratio:9/16}
+.grid.duo figcaption{padding:20px;gap:14px}
+.wipe{--cut:45%;position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:18px;max-width:900px;margin:auto}
+.wipe img,.wipe input,.line{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0}
+.wipe input{opacity:0;cursor:ew-resize}
+.wipe:focus-within{outline:3px solid #de8629}
+.wipe .left-frame{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.line{display:grid;place-items:center;left:var(--cut);width:3px;box-shadow:0 0 6px #152f2e77;background:white}
+.line span{display:grid;position:absolute;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px;background:#fff;box-shadow:0 3px 12px #0c261833}
+.split-labels{max-width:900px;margin:10px auto;font-size:14px}
+.split-labels span{color:var(--sub);font-size:13px}
+.tally,.comparison-source{padding:22px 26px;margin:20px 0}
+.bar,.legend{display:flex;gap:4px}
+.bar{height:15px;border-radius:5px;overflow:hidden;margin:18px 0 14px}
+.legend{gap:24px;flex-wrap:wrap;font-size:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.color-0{background:#13795c}.color-1{background:#56a999}.color-2{background:#6a90ac}.color-3{background:#db9950}.color-4{background:#a9b1b1}
+.explain,.goals{display:grid;gap:24px}
+.explain{grid-template-columns:repeat(3,1fr);padding:22px 26px;margin:24px 0}
+.explain h2{font-size:16px;margin-bottom:6px}
+.explain div:last-child h2{color:var(--amber)}
+.goals{gap:15px}
+.goals article{padding:24px}
+.goals h2{margin:6px 0}
+.goals b{font-size:14px;color:var(--green)}
+.goals p{margin:7px 0 10px}
+.footnote{margin-top:18px}
+.receipts summary{padding:17px 23px;font-weight:650;cursor:pointer}
+.receipts summary span{font-weight:normal;color:var(--sub);margin-left:6px;font-size:13px}
+.record{border-top:1px solid var(--line);padding:20px 23px}
+.record p{margin:8px 0}
+.record.selected{background:#fff5df}
+.status{display:inline-block;font-weight:600;background:#edf1f8;color:#455c83;margin-right:12px;padding:3px 9px;border-radius:6px}
+.verified{background:#e4f5eb;color:var(--green)}
+.candidate{background:#fff1d9;color:var(--amber)}
+.matrix{margin-bottom:25px;overflow:hidden}
+.matrix-row{display:grid;grid-template-columns:10% 21% 51% 18%;padding:14px 24px;width:100%;align-items:center;text-align:left;border-top:1px solid #e9eee8}
+.matrix-row strong{font-size:19px;font-variant-numeric:tabular-nums}
+.matrix-row span{color:var(--sub);padding-right:8px}
+.matrix-row em{font-size:14px;font-weight:650;font-style:normal;text-align:right}
+.matrix-row em.done{color:var(--green)}
+.matrix-row:hover:not(.header-row){background:#e9f3ee}
+.header-row{background:#edf2ee;border:0;font-size:13px}
+.header-row span:last-child{text-align:right}
+.timeline{display:flex;list-style:none;padding:22px 24px;gap:22px;margin:0 0 23px}
+.timeline li{flex:1;position:relative;padding-top:14px;border-top:3px solid #78ad92}
+.timeline li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;background:var(--green);border-radius:50%}
+.timeline b{display:block;margin:3px 0}
+.timeline small{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.timeline li:last-child{border-color:#dba55b}
+.timeline li:last-child::before{background:#db8226}
+.play-label{margin-bottom:12px}
+.timeline button{margin-top:6px}
+.chapters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chapters button{background:#e3f2eb;color:#145749;border-radius:16px;padding:5px 10px;font-size:13px}
+.chapters button:hover{background:#cce6dc}
+.record{scroll-margin:115px}
+dialog{border:0;border-radius:18px;padding:0;max-width:94vw;width:fit-content;max-height:94vh;color:var(--ink);background:#fff;box-shadow:0 16px 80px #0718125c}
+dialog::backdrop{background:rgba(8,27,24,.77);backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head,#preview-info{padding:12px 18px;flex-wrap:wrap}
+.dialog-head button{font-size:24px;width:32px;line-height:32px;border-radius:50%;background:#edf3ee}
+#preview-info{font-size:13px;color:var(--sub);border-top:1px solid var(--line);max-width:min(90vw,1050px)}
+#preview-body{max-height:72vh;overflow:auto;background:#f4f6f2;min-width:min(470px,90vw);position:relative}
+#preview-body img,#preview-body video{display:block;max-width:100%;margin:auto;max-height:72vh;object-fit:contain}
+#preview-body pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.9 'Microsoft YaHei',sans-serif;padding:20px;width:min(900px,91vw);margin:0}
+#preview-body pre a{font-weight:bold;text-decoration:underline}
+#finder{width:min(790px,94vw)}
+.searchline{padding:4px 18px 15px;gap:8px}
+.searchline input,.searchline select{border:1px solid #c9d9cd;border-radius:8px;padding:9px;min-width:0}
+.searchline input{flex:1}
+#matches{max-height:60vh;overflow:auto}
+#matches button{display:grid;grid-template-columns:24% 1fr 22%;text-align:left;width:100%;align-items:center;border-top:1px solid var(--line);padding:16px}
+#matches span{font-size:13px;color:var(--green);text-align:right}
+#matches button:hover{background:#edf6ef}
+#matches p{padding:26px}
+.presenting nav,.presenting #source{display:none}
+.presenting header{position:sticky;top:0;z-index:5}
+.presenting footer{position:fixed;right:18px;bottom:15px;z-index:4;background:#fff;border-radius:14px;width:auto;padding:6px 9px;box-shadow:0 2px 20px #1a433b22}
+.presenting main{padding-bottom:85px}
+@media(min-width:981px) and (max-height:780px){
+  .topline{height:56px}.identity img{width:34px;height:34px}nav a{line-height:37px}
+  main{padding-top:17px}.headline{margin-bottom:15px}.headline p{margin-top:6px;line-height:1.55}
+  .covers{height:clamp(222px,35vh,272px)}.road{padding:13px 20px 16px;margin-top:14px}.steps{margin-top:12px}
+  .dot{margin-bottom:0}.step{gap:3px}footer{padding:13px 0}.heading{margin-bottom:15px}
+}
+@media(max-width:1040px){
+  .wrap{width:94vw}.headline{gap:16px}.edition{font-size:13px}
+  .cover-copy{inset:auto 14px 14px}.covers{gap:10px;grid-template-columns:1.4fr 1fr 1fr}
+  .timeline{gap:14px}.explain{gap:16px}.step small{font-size:12px}.step strong{font-size:14px}
+  .grid.duo figure{display:flex;align-items:stretch}.grid.duo .frame{height:350px;aspect-ratio:auto}.grid.duo figcaption{gap:5px}
+}
+@media(max-width:760px){
+  .wrap{width:92vw}.topline{height:60px}.identity{font-size:17px;gap:7px}.identity img{width:34px;height:34px}.identity span{display:none}
+  nav{gap:16px}nav a{line-height:38px;font-size:13px}
+  .controls{gap:7px}.controls button,.searchline button{font-size:13px;padding:7px 10px}
+  .headline{display:flex;flex-direction:column-reverse;align-items:start;gap:9px}
+  .edition{display:flex;align-items:center;gap:9px;flex-wrap:wrap;text-align:left}
+  .edition b,.edition small{font-size:12px}.headline h1,.heading h1{font-size:25px}.headline p{font-size:14px}
+  .covers{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:225px 193px}
+  .cover-0{grid-column:span 2}.cover-copy{inset:auto 10px 12px}.cover-copy b{font-size:15px}.cover-copy small{font-size:12px}
+  .cover-control{width:32px;height:32px;right:8px;top:8px;font-size:14px}
+  .road{padding:16px}.row{gap:8px;flex-wrap:wrap}.row h2{font-size:16px}
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:27px 1fr;gap:0 12px;padding:0 0 17px}
+  .step .dot{grid-row:span 2}.step small{grid-column:2;font-size:13px}
+  .step:not(:last-child)::before{width:3px;height:100%;left:11px}.step:last-child{padding-bottom:0}
+  .grid,.grid.duo,.grid.weekly,.grid.brand,.goals,.explain{grid-template-columns:1fr;gap:14px}
+  .grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.five figcaption{padding:8px 10px}
+  .frame,.grid.duo .frame,.grid.weekly .frame{height:clamp(295px,54vh,510px)}
+  .square .frame,.wide .frame,.paper .frame{height:min(85vw,370px)}
+  .grid.weekly .frame{height:101vw}
+  .group h2,h2{font-size:18px}
+  .timeline{display:grid;grid-template-columns:1fr 1fr;padding:20px 15px;gap:19px 12px}
+  .legend{gap:9px 16px;font-size:13px}.tally,.explain,.goals article,.comparison-source{padding:17px}
+  .comparison-source,.searchline{flex-wrap:wrap}.comparison-source p{width:100%}
+  .matrix-row{grid-template-columns:52px auto 1fr;gap:5px;padding:12px 14px}
+  .matrix-row span{grid-row:2;grid-column:1/-1;font-size:13px}
+  .matrix-row em{font-size:12px}.header-row{display:none}
+  .grid.duo figcaption,.record,.receipts summary{padding:15px}
+  .searchline input{flex:1 0 100%}.searchline select{flex:1}#matches button{grid-template-columns:1fr auto;gap:5px}
+  #matches button b{grid-row:2;grid-column:span 2}.dialog-head{font-size:14px}
+  #preview-info{font-size:12px;padding:10px 12px}.dialog-head b{max-width:81%}
+  #preview-body{max-height:64vh}#preview-body img,#preview-body video{max-height:64vh}
+  #source{font-size:12px;gap:12px}footer{gap:14px}.grid.five figcaption small{font-size:11px}
+}
+.quick-links{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:12px}
+.quick-links a{border-radius:9px;display:flex;align-items:center;gap:9px;padding:9px 13px;background:#e2ede6;font-size:13px}
+.quick-links span{margin-left:auto}
+.counts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px;margin-bottom:22px}
+.counts>*{border:1px solid var(--line);background:white;border-radius:15px;padding:15px 21px}
+.counts button{text-align:left;display:flex;align-items:center;gap:15px}
+.counts strong{font-size:35px;line-height:1;color:#a75010}
+.counts button:nth-child(2) strong{color:#32648a}
+.counts p{font-size:13px}
+.counts button:hover{background:#e6f1e9}
+@media(max-width:760px){
+  .counts{grid-template-columns:1fr 1fr;gap:8px}
+  .counts>*{padding:12px}
+  .counts button{display:grid;gap:5px}
+  .counts>div{grid-column:1/-1}
+}
+.quick-links a:hover{background:#d3e7db;text-decoration:none}
+.milestones,.demo,.planner,.soundtrack{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:24px}
+.milestones{padding:18px 22px 13px}
+.milestones>div{display:flex;margin:0 -20px 12px}
+.milestones button{flex:1;display:grid;text-align:left;gap:4px;align-content:start;border-right:1px solid var(--line);padding:0 22px}
+.milestones button:last-child{border:none}
+.milestones button:hover b{text-decoration:underline}
+.milestones b{font-size:19px}
+.milestones span{font-size:14px;color:var(--sub)}
+.milestones .approval{font-size:13px;font-weight:bold;color:var(--green)}
+.milestones>small{display:block;padding-top:10px;border-top:1px solid var(--line)}
+.soundtrack{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:16px 22px}
+.soundtrack audio{flex:1;min-width:min(220px,100%);height:42px}
+.demo{display:grid;grid-template-columns:1.8fr 1fr;overflow:hidden}
+.demo .frame{height:auto;aspect-ratio:16/9;width:100%}
+.live{align-self:center;background:#edf2ee;min-width:0}
+.live .chapters{padding:8px 12px;justify-content:center;gap:8px}
+.live .chapters button{background:#fff}
+.live .chapters button:hover{background:var(--green);color:white}
+.demo-copy{padding:clamp(17px,2vw,32px);align-self:center;display:grid;gap:14px}
+.demo-copy h2{font-size:26px}
+.demo-copy small:first-child{color:var(--green);font-size:15px;font-weight:650}
+.numbers{display:flex;align-items:center;gap:14px;font-size:24px;color:var(--green)}
+.numbers b{font-size:36px;line-height:1.1}
+.numbers span{font-size:16px}
+.planner{padding:20px 23px}
+.choices,.segments{display:flex;gap:6px}
+.choices button{border-radius:10px;font-size:14px;font-weight:bold;color:var(--green);background:#eaf1ed;padding:6px 18px}
+.choices button[aria-pressed=true]{color:white;background:var(--green)}
+.plan-now p{margin-top:8px;font-size:14px}
+.segments{gap:3px;margin:12px 0}
+.segments span{min-width:0;overflow:hidden;font-size:13px;border-radius:4px;color:white;text-align:center;line-height:32px;font-weight:bold}
+.segments .color-1{background:#237d79}
+.segments .color-2{background:#47749a}
+.segments .color-3{background:#a56421}
+.grid.pair,.grid.showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.quartet{grid-template-columns:repeat(4,minmax(0,1fr))}
+#art .grid.trio .frame{height:auto;aspect-ratio:16/9}
+.grid.showcase figure{display:grid;grid-template-columns:54% 46%}
+.grid.showcase .frame{height:clamp(295px,28vw,390px)}
+.grid.showcase figcaption{padding:16px;justify-content:center}
+.grid.showcase figcaption .links{margin-top:0}
+@media(min-width:981px) and (max-height:780px){
+  .quick-links{margin-top:9px}.quick-links a{padding:6px 11px}
+  .covers{height:clamp(205px,33vh,253px)}.road{margin-top:10px}.step small{font-size:12px}
+  .milestones{padding-top:14px;margin-bottom:18px}
+}
+@media(max-width:1040px){
+  .quick-links a{padding:7px;font-size:12px}.quick-links b{flex-shrink:0}
+  .grid.showcase figure{display:flex}.demo{grid-template-columns:1.4fr 1fr}
+  .grid.quartet{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .milestones button{padding:0 16px}
+}
+@media(max-width:760px){
+  .quick-links,.demo,.grid.pair,.grid.showcase,.grid.quartet{grid-template-columns:1fr}
+  .quick-links{gap:5px}.quick-links a{padding:8px 11px}
+  .milestones{padding:14px}.milestones>div{display:grid;gap:14px 10px;margin:0 0 10px;grid-template-columns:1fr 1fr}
+  .milestones button{border:0;padding:0;gap:2px}
+  .milestones b{font-size:16px}.milestones span,.milestones .approval{font-size:12px}
+  #ua .milestones>div{grid-template-columns:1fr}
+  #ua .milestones button{grid-template-columns:1fr 1fr;align-items:center}
+  #ua .milestones b{grid-column:1;grid-row:1}
+  #ua .milestones .approval{text-align:right}
+  #ua .milestones span:last-child{grid-column:1/-1}
+  .planner,.soundtrack{padding:16px}.planner .row{flex-wrap:wrap}
+  .segments{gap:1px}.segments span{font-size:10px}.live .chapters{gap:5px;padding:5px}
+  .live .chapters button{font-size:12px;padding:6px}
+  .demo-copy{gap:10px}.demo-copy h2{font-size:22px}.numbers b{font-size:29px}
+  .grid.showcase .frame{height:365px}.soundtrack{gap:10px}
+}
+
+.delta-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.delta-head .heading{margin-bottom:0}
+.board-jump{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid #a4c5b0;background:#e4f1df;color:var(--green);font-weight:680;border-radius:12px;font-size:14px}
+.board-jump:hover,.chapters [aria-pressed=true]{background:#155742;color:white}
+.feel{scroll-margin-top:18px}
+.feel>.row{flex-wrap:wrap;margin:14px 0}
+.feel>.row h2{margin:0}
+.feel .grid.duo .frame{aspect-ratio:5/6}
+.feel .grid.duo figure{grid-template-columns:52% 48%}
+.feel .grid.duo figcaption{padding:15px;gap:9px}
+.feel .chapters{flex-wrap:wrap;gap:6px}
+.feel .chapters button{padding:7px 9px}
+#delta .weekly figcaption{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:12px 16px}
+#delta .weekly figcaption small{grid-column:1/-1}
+@media(max-width:1100px){.feel .grid.duo{grid-template-columns:1fr}}
+@media(max-width:720px){
+.delta-head{display:block}.delta-head .board-jump{margin-top:12px}
+#delta .weekly figcaption{display:flex}.feel .grid.duo figure{display:flex}
+.feel .grid.duo .frame{width:100%;height:auto;max-height:62vh}
+}
+
+/* 精选成果与补充资料 */
+.cover-0 .triptych img{object-position:center 47%}
+.cover-1>img{object-position:center 24%}
+.cover-2>img{object-position:center center}
+.cover-copy b{font-size:clamp(15px,1.32vw,22px)}
+.cover-copy small{font-size:13px}
+.cover-control{font-weight:700}
+.scope,.scope span{display:flex;align-items:center;gap:10px}
+.scope{justify-content:space-between;flex-wrap:wrap;margin:-7px 0 19px;font-size:14px;color:#694016}
+.scope i{height:8px;width:8px;border-radius:50%;background:#d37e2a;flex:none}
+.scope .ref{padding:6px 13px;border-radius:8px;background:#e1eee3;text-decoration:none;font-size:14px}
+.scope .ref:hover{background:#cce3d4}
+.receipts{margin-top:22px}
+.receipts>.roles{font-size:14px;padding:4px 22px 16px}
+.supplement{padding:20px;border-top:1px solid var(--line)}
+.supplement .group:first-child{margin-top:0}
+.supplement>h2{margin:4px 0 14px}
+#week>.row:first-child{margin:25px 0 14px}
+#week .group,#feel{margin-top:0}
+#feel .frame{background:#132d2a}
+#feel figcaption small{font-size:12px}
+#feel .chapters button{font-weight:600}
+#feel .chapters button[aria-pressed=true]{color:#fff;background:#146550}
+#art .demo{margin-bottom:26px}
+#art .wipe{max-height:52vh}
+.milestones .approval{font-style:normal}
+.milestones>div{margin-bottom:0}
+.milestones>small{margin-top:12px}
+.milestones b{font-size:16px}
+#qa .grid.trio .frame,#production .grid.trio .frame,#design .grid.trio .frame{height:clamp(310px,46vh,510px)}
+#qa .grid.trio figcaption{gap:3px}
+#qa .grid.trio figcaption strong{font-size:17px}
+#qa .counts{margin-bottom:16px}
+#qa .group h2{font-size:18px}
+#cluster .timeline{margin:20px 0}
+@media(min-width:1050px){#overview .cover-0 .cover-copy b{font-size:clamp(21px,1.75vw,27px)}}
+@media(max-width:760px){
+.supplement{padding:10px}
+.receipts>.roles{padding:6px 13px 12px}
+.scope{font-size:13px}
+.cover-copy b{font-size:14px}.cover-copy small{font-size:11px}
+.cover-0 .cover-copy b{font-size:18px}.cover-0 .cover-copy small{font-size:13px}
+#week .row{justify-content:flex-start}
+#art .wipe{max-height:none}
+}
+
+.grid.one{grid-template-columns:minmax(0,540px);justify-content:center}.grid.one .frame{height:55vh}
+.archive-link{font-size:14px;white-space:nowrap;color:var(--green)}
+@media(max-width:600px){.archive-link{font-size:12px}.topline .identity span{display:none}.topline .controls{gap:6px}.topline .controls button{padding:8px}.topline{gap:6px}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap topline">
+      <a href="#overview" class="identity"><img id="brand" alt=""><b>动物小镇</b><span>项目周报</span></a>
+      <div class="controls">
+        <a href="archive/index.html" class="archive-link">历期</a><button id="lookup">查资料</button>
+        <button id="present" class="primary">开始汇报 <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <nav class="wrap" aria-label="汇报目录"></nav>
+  </header>
+  <main class="wrap"></main>
+  <footer class="wrap">
+    <div id="source"></div>
+    <div class="controls">
+      <button id="prev" aria-label="上一页">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="next-page" aria-label="下一页">→</button>
+    </div>
+  </footer>
+  <dialog id="preview">
+    <div class="dialog-head"><b id="preview-label"></b><button data-close aria-label="关闭预览">×</button></div>
+    <div id="preview-body"></div>
+    <div id="preview-info"></div>
+  </dialog>
+  <dialog id="finder">
+    <div class="dialog-head"><b>查找成果与验收资料</b><button data-close aria-label="关闭查找">×</button></div>
+    <div class="searchline">
+      <input type="search" aria-label="搜索资料" placeholder="搜索包号、工作内容或负责人">
+      <select aria-label="筛选进度">
+        <option value="">全部进度</option>
+        <option value="verified">已有验收</option>
+        <option value="recorded">记录待跟进</option>
+        <option value="candidate">候选或试装</option>
+      </select>
+      <button id="reset">清空</button>
+    </div>
+    <div id="matches"></div>
+  </dialog>
+  <script id="report-data" type="application/json">{"title":"动物小镇 · 项目周报","project":"Tailwood Merge","period":"2026.12.14 — 12.18","cutoff":"截至 12/17 23:00 · 周五早会待补","audience":"executive","lead":"前三章已跑通，25 项问题待处理","summary":"安卓 265 · 模拟器加速 33 个游戏日 · 真机待验","hero":{"label":"首店实录","path":"weekly/20261218/files/town-live-a6d4630fb32f.jpg","url":"weekly/20261218/files/town-live-a6d4630fb32f.jpg"},"source":{"label":"文字周报","path":"weekly/20261218/notes-v2/brief.html","url":"weekly/20261218/notes-v2/brief.html"},"verification":{"label":"验收索引","path":"weekly/20261218/notes-v2/directory.html","url":"weekly/20261218/notes-v2/directory.html"},"kpis":[{"value":"3 章","label":"跑完主线","scope":"265 模拟器加速"},{"value":"25 项","label":"待处理","scope":"15 项开发 · 10 项美术"},{"value":"20 支","label":"英文广告","scope":"已交付 · 待试投"}],"cautions":["265 模拟器加速测试已交，25 项待处理。完整真机试玩另验。","已发 Play 内测链接，新版实际送审包号与审核状态待核对。"],"executive":{"visuals_first":true,"scenes":[{"module":"qa","index":1,"panels":[1,2,3],"title":"3 家店 · 84 项装修","caption":"咖啡馆 · 烧烤屋 · 竹林餐厅","status":"安卓 265","target":"qa"},{"module":"production","index":17,"video":3,"cue":6.47,"title":"轻点 3 次 · 出货 0 → 3 件","caption":"二合操作 · 电脑改前 / 改后","status":"12/17 电脑复验"},{"module":"art","index":15,"video":8,"title":"157 件物品 → 22 组","caption":"一键编排 · 独立工具实录","status":"12/17 电脑实录"}],"readiness":[{"title":"开发测试完成","text":"SDK 联调 · 技术部测试 · 压测","tone":"done","target":"production"},{"title":"前三章测试","text":"265 · 模拟器加速","tone":"done","target":"qa"},{"title":"问题复验","text":"开发 15 项 · 美术 10 项","tone":"active","target":"qa"},{"title":"Google Play","text":"新包送审状态待确认","tone":"pending","target":"qa"},{"title":"上线与试投","text":"时间待定","tone":"pending","target":"next"}],"boundary":"截至 12/17 23:00 · 周五早会待补","quick":[["delta","周增量","二合操作与首店装修"],["review","市场","20 支英文广告 · 审片墙"],["ua","市调","AppsFlyer、Firebase、BI 通过"]]},"nextTitle":"真机复验、换包送审与首轮试投","nextIntro":"12/17 早会安排 · 周五纪要待补","next":[{"title":"真机连玩 30 分钟","owner":"项目统筹 · 开发优先修逻辑问题","when":"换包送审前","text":"正常速度 · 交单、领奖、装修无卡点 · 礼包星级正确","source":{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"}},{"title":"正式服登录","owner":"早会未指定负责人","when":"正式包定版时","text":"新账号登录成功 · 两台服务器版本一致","source":{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"}},{"title":"核对送审包","owner":"早会未指定负责人","when":"新包验收后","text":"包号 · 提交时间 · 审核状态","source":{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"}},{"title":"首轮广告分组","owner":"项目组整理 · 运营确认","when":"素材、文案和链接齐备后","text":"2–3 组 · 片名、文案与投放记录","source":{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"}}],"gaps":[{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"},{"label":"双包指纹","path":"weekly/20261218/notes-v2/packages.html","url":"weekly/20261218/notes-v2/packages.html"}],"modules":[{"id":"design","title":"【AI】设计","intro":"装修开礼包 · 交单做活动","highlights":[{"text":"四叶草 · 计时与领奖待复验","tone":"progress"}],"items":[{"id":"design-activities","title":"三项活动已有规则，四叶草还要修","summary":"礼包重复点击只发一份，星厨领奖后可升级。四叶草在 265 上出现提前计时和领奖后未见宝箱。","status":"recorded","note":"12 月 14 日的电脑测试结果按原版本保留。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/design-activities.html","url":"weekly/20261218/notes-v2/design-activities.html"}],"deliverables":[{"label":"新手礼包","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png","type":"image","status":"12/14 · 电脑实测 · 旧版","caption":"限领一次 · 12/17 换回米洛","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png"},{"label":"四叶草订单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-cc00550a293f.png","type":"image","status":"12/14 画面 · 265 复测异常","caption":"提前计时 · 未见宝箱","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-cc00550a293f.png"},{"label":"星厨狂热","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-b2f5a29a0d21.png","type":"image","status":"12/14 · 电脑实测","caption":"交单攒进度 · 领奖升级","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-b2f5a29a0d21.png"},{"label":"四叶草活动订单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-order-fafefe91e660.png","type":"image","status":"12/14 · 电脑测试","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-order-fafefe91e660.png"},{"label":"星厨进度条","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-board-79a10ffc160b.png","type":"image","status":"12/14 · 电脑测试","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-board-79a10ffc160b.png"}],"badge":"部分待修"},{"id":"design-partners","title":"第一家店和四位伙伴的方向已定","summary":"首店采用 Sammy 咖啡馆，四位伙伴补齐外形、性格和招呼动作。","status":"recorded","note":"第二、三店的大改留到后续评估。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/design-partners.html","url":"weekly/20261218/notes-v2/design-partners.html"}],"deliverables":[],"badge":"早会已确认"}],"media":[{"label":"新手礼包","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png","type":"image","status":"12/14 · 电脑实测 · 旧版","caption":"限领一次 · 12/17 换回米洛","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png"},{"label":"四叶草订单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-cc00550a293f.png","type":"image","status":"12/14 画面 · 265 复测异常","caption":"提前计时 · 未见宝箱","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-cc00550a293f.png"},{"label":"星厨狂热","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-b2f5a29a0d21.png","type":"image","status":"12/14 · 电脑实测","caption":"交单攒进度 · 领奖升级","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-b2f5a29a0d21.png"},{"label":"四叶草活动订单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-order-fafefe91e660.png","type":"image","status":"12/14 · 电脑测试","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clover-order-fafefe91e660.png"},{"label":"星厨进度条","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-board-79a10ffc160b.png","type":"image","status":"12/14 · 电脑测试","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/chef-board-79a10ffc160b.png"}],"visuals":[],"layout":"mosaic","headline":"三项新手活动","roles":"策划定规则 · 测试组核对开启和领奖","origin":"策划交付与测试服记录 · 12 月 14 日","media_groups":[{"title":"","layout":"trio","indices":[1,2,0]},{"title":"棋盘入口","layout":"duo","indices":[3,4],"placement":"evidence"}]},{"id":"production","title":"【AI】制作","intro":"首店装修 · 棋盘操作 · 领奖反馈","highlights":[{"text":"晚间界面调整 · 新安卓包待验","tone":"progress"}],"items":[{"id":"dev-sammy","title":"第一家店的十步装修进了游戏","summary":"现在可以在首店逐步修好店面、添置设备，最后开门营业。","status":"verified","note":"主干 2e3bdcb94 接入，桌面实录使用测试档。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-sammy.html","url":"weekly/20261218/notes-v2/dev-sammy.html"}],"deliverables":[{"label":"首店装修 · 10 步","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/construction-2bbc1ea2514e.mp4","type":"video","status":"12/17 · GitLab 电脑测试档","caption":"预置金币 · 开启第二店","shape":"portrait","chapters":[[3,"修屋顶"],[55,"摆桌椅"],[121,"看完工"]],"seconds":133.6,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/construction-2bbc1ea2514e.mp4","poster_url":"weekly/20261218/files/production2-b5056c3c45da.jpg"}],"badge":"电脑通过"},{"id":"dev-board","title":"出货、合成与接手 · 五项复验","summary":"松手稍有偏差也能合成，连点时生产器少晃动。飞行中的物品能立即拖走。","status":"verified","note":"电脑五项操作已复验。手机振动待确认。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-board.html","url":"weekly/20261218/notes-v2/dev-board.html"}],"deliverables":[{"label":"轻点 3 次 · 出货 0 → 3 件","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-3e988ea037b6.mp4","type":"video","status":"12/17 · 电脑改前 / 改后 · 偏移 5 像素 · 同一生产器","caption":"","shape":"square","seconds":21.2,"aspect":0.8333333333333334,"chapters":[[0,"松手偏一点也能合成"],[6.47,"轻点出货"],[9.92,"连点少晃动"],[13.08,"半空接手"],[15.75,"订单打勾"]],"tag":"12/17 · 同日实录 · 电脑","shortStatus":"同一生产器 · 偏移 5 像素","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-3e988ea037b6.mp4","poster_url":"weekly/20261218/files/production3-db6f8b998768.jpg"},{"label":"第一轮交单前后原声","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/comparison-c7eeab332290.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/comparison-c7eeab332290.mp4"},{"label":"首店交单原帧（桌面）","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/real-1080x1920-payout-6322c4a1db75.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/real-1080x1920-payout-6322c4a1db75.png"}],"badge":"电脑通过"},{"id":"dev-boot","title":"加载卡顿和断网时有提示","summary":"启动前先加载部分资源，等待时让米洛停在第一帧，减少抖动。","status":"recorded","note":"片头修复提交晚于 265 发包，需用新包确认。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/dev-boot.html","url":"weekly/20261218/notes-v2/dev-boot.html"}],"deliverables":[],"badge":"代码已更新"},{"id":"dev-event","title":"把玩家的关键操作记下来","summary":"玩家第一次合成、交单和装修时，游戏会记录进度。断网后可以补传。","status":"verified","note":"市场与运营已确认三个数据平台实测通过。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-event.html","url":"weekly/20261218/notes-v2/dev-event.html"}],"deliverables":[],"badge":"实测通过"},{"id":"dev-six","title":"交单、取菜和满盘提示已调整","summary":"修复交单残影、退料落点和提示重复。满盘时先保留物品，腾出空格再点一次就能领。","badge":"电脑通过","status":"verified","note":"","deliverables":[{"label":"快速交单 · 原格不留残影","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-a2db04218b65.mp4","type":"video","status":"12/17 · 电脑改前 / 改后 · 合成黄瓜 · 只结算一次","caption":"","shape":"square","seconds":29.0,"aspect":0.834319526627219,"chapters":[[0,"快速交单"],[7,"食材补齐"],[9.6,"退回食材"],[14.47,"出餐响铃"],[18.6,"打开气泡"],[22.62,"合成解冻"],[25.3,"满盘腾格再领"]],"tag":"12/17 · 同日实录 · 电脑","shortStatus":"合成黄瓜 · 只结算一次","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-a2db04218b65.mp4","poster_url":"weekly/20261218/files/production4-4a7fa3740c32.jpg"}],"evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-six.html","url":"weekly/20261218/notes-v2/dev-six.html"}]},{"id":"dev-lucky","title":"备齐食材和意外出货时给提示","summary":"只提示刚补齐的食材，出高阶食材时用不同颜色提醒。","badge":"电脑通过","status":"verified","note":"","deliverables":[{"label":"高阶食材 · 彩色提示","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lucky-fd611d69d228.mp4","type":"video","status":"12/17 · 电脑演示","caption":"","shape":"portrait","seconds":6.3,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lucky-fd611d69d228.mp4","poster_url":"weekly/20261218/files/production6-ba86cf1ea5c4.jpg"}],"evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-lucky.html","url":"weekly/20261218/notes-v2/dev-lucky.html"}]},{"id":"dev-audio","title":"三笔奖励金额和声音逐一对上","summary":"连续交单后余额依次变为 4、10、22。单独检查的 27 次金币落点都有对应声音。","badge":"电脑通过","status":"verified","note":"","deliverables":[{"label":"金币到账 · 逐枚升调","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-c31abcbd3a2b.mp4","type":"video","status":"12/17 · 原声对照","caption":"3 枚 / 5 枚原声","shape":"square","seconds":8.8,"aspect":0.75,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-c31abcbd3a2b.mp4","poster_url":"weekly/20261218/files/production5-5ebc6a154c98.jpg"},{"label":"三单余额 · 4 → 10 → 22","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/orders-8149b3eefbf0.mp4","type":"video","status":"12/17 · 新版原声","caption":"","shape":"portrait","seconds":14.0,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/orders-8149b3eefbf0.mp4","poster_url":"weekly/20261218/files/production7-a60bde25014a.jpg"},{"label":"金币还在飞 · 可继续交单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-7ddef2492a42.mp4","type":"video","status":"12/17 · 连续操作","caption":"","shape":"portrait","seconds":12.6,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-7ddef2492a42.mp4","poster_url":"weekly/20261218/files/production8-c2da5864f7fa.jpg"}],"evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-audio.html","url":"weekly/20261218/notes-v2/dev-audio.html"}]},{"id":"week-pair","title":"同一入口看两周变化","summary":"Windows 新档 · 蒂莉 · 首单与首次装修","badge":"电脑实录","status":"verified","note":"","deliverables":[{"label":"棋盘 · 番茄首单","path":"weekly/20261218/files/board-week-2d337d939bde.gif","type":"image","status":"12/10 r906 → 12/17 GitLab 76ac236ac","caption":"合成与交单","time":0,"shape":"square","url":"weekly/20261218/files/board-week-2d337d939bde.gif"},{"label":"首店 · 第一次装修","path":"weekly/20261218/files/town-week-f433ca82e906.gif","type":"image","status":"12/10 r906 → 12/17 GitLab 76ac236ac","caption":"车站餐窗 → 咖啡馆","time":0,"shape":"square","url":"weekly/20261218/files/town-week-f433ca82e906.gif"},{"label":"上周完整录屏","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/r906-station-ec5dc0bde5a5.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/r906-station-ec5dc0bde5a5.mp4"},{"label":"本周完整录屏","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-304693a3c307.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-304693a3c307.mp4"}],"evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/week-pair.html","url":"weekly/20261218/notes-v2/week-pair.html"}]},{"id":"sdk-ready","title":"公司 SDK 接入和联调完成","summary":"游戏启动后能加载 SDK，客户端与服务器已一起调通。","badge":"已完成","note":"","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/sdk-ready.html","url":"weekly/20261218/notes-v2/sdk-ready.html"}],"deliverables":[]},{"id":"dev-load","title":"技术部测试和服务器压测完成","summary":"项目方确认两项测试均已完成，活动玩法和安卓整包另行验收。","badge":"已完成","note":"未取得技术部测试原单和压测报告，暂不列并发人数和性能数据。","status":"recorded","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/dev-load.html","url":"weekly/20261218/notes-v2/dev-load.html"}],"deliverables":[]},{"id":"dev-wave","title":"领奖时看得清，快速点也不会多领","summary":"奖品飞到对应位置才更新余额。升到 4 级时单列 35 份烹饪加速奖励，回到棋盘后新格子依次亮起。","badge":"电脑通过","note":"手机振动和新包仍待实测。","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-wave.html","url":"weekly/20261218/notes-v2/dev-wave.html"}],"deliverables":[{"label":"领奖到账 · 升级奖励单列","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-abc7bf59bb22.mp4","type":"video","shape":"square","status":"12/17 · 左改前 / 右改后","caption":"","seconds":30.5,"aspect":0.8264705882352941,"chapters":[[0.2,"听奖励声"],[11.7,"升到 4 级"],[19.6,"快速跳过"]],"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-abc7bf59bb22.mp4","poster_url":"weekly/20261218/files/upgrade-134b848a0b2f.jpg"},{"label":"跳过动画 · 咖啡杯只发一次","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-after-d74a3ca83526.mp4","type":"video","shape":"portrait","status":"12/17 · 电脑复验","caption":"","seconds":7.5,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-after-d74a3ca83526.mp4","poster_url":"weekly/20261218/files/cup-7a02eb434dc8.jpg"}]},{"id":"dev-story","title":"第二章换了音乐，第三章对话跟着所选伙伴走","summary":"第二章背景音乐已更新。第三章开场先由汉克说话，再轮到玩家选的伙伴，后两句由老派接上。","badge":"工程已合并","note":"四位伙伴分别用独立存档验证。","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-story.html","url":"weekly/20261218/notes-v2/dev-story.html"}],"deliverables":[{"label":"第二章背景音乐 · r26","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/texas-r26-9c82658b0dd7.ogg","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/texas-r26-9c82658b0dd7.ogg"}]},{"id":"dev-ui1080","title":"棋盘、章节与领奖界面复验","summary":"棋盘和地图文字放大，章节返回、破泡按钮、菜品书页已调整。四叶草领奖和棋盘宝箱改用同一外观。","note":"电脑端复验通过。界面调整晚于 265 发包，提前计时和宝箱未到账仍待新版安卓包复验。","badge":"电脑通过","status":"verified","deliverables":[],"evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/dev-ui1080.html","url":"weekly/20261218/notes-v2/dev-ui1080.html"}]}],"media":[{"label":"Sammy 咖啡馆 · 营业中","path":"weekly/20261218/files/town-live-a6d4630fb32f.jpg","type":"image","status":"12/17 · GitLab 电脑实录","caption":"","time":0.7,"shape":"portrait","url":"weekly/20261218/files/town-live-a6d4630fb32f.jpg"},{"label":"新档开局 · 选伙伴到首次装修","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-304693a3c307.mp4","type":"video","status":"12/17 · GitLab 电脑新档","caption":"","shape":"portrait","chapters":[[7,"选伙伴"],[14.7,"交首单"],[35.5,"修店面"]],"seconds":40.2,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-304693a3c307.mp4","poster_url":"weekly/20261218/files/production1-1c74ffa70045.jpg"},{"label":"首店装修 · 10 步","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/construction-2bbc1ea2514e.mp4","type":"video","status":"12/17 · GitLab 电脑测试档","caption":"预置金币 · 开启第二店","shape":"portrait","chapters":[[3,"修屋顶"],[55,"摆桌椅"],[121,"看完工"]],"seconds":133.6,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/construction-2bbc1ea2514e.mp4","poster_url":"weekly/20261218/files/production2-b5056c3c45da.jpg"},{"label":"轻点 3 次 · 出货 0 → 3 件","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-3e988ea037b6.mp4","type":"video","status":"12/17 · 电脑改前 / 改后 · 偏移 5 像素 · 同一生产器","caption":"","shape":"square","seconds":21.2,"aspect":0.8333333333333334,"chapters":[[0,"松手偏一点也能合成"],[6.47,"轻点出货"],[9.92,"连点少晃动"],[13.08,"半空接手"],[15.75,"订单打勾"]],"tag":"12/17 · 同日实录 · 电脑","shortStatus":"同一生产器 · 偏移 5 像素","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-3e988ea037b6.mp4","poster_url":"weekly/20261218/files/production3-db6f8b998768.jpg"},{"label":"快速交单 · 原格不留残影","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-a2db04218b65.mp4","type":"video","status":"12/17 · 电脑改前 / 改后 · 合成黄瓜 · 只结算一次","caption":"","shape":"square","seconds":29.0,"aspect":0.834319526627219,"chapters":[[0,"快速交单"],[7,"食材补齐"],[9.6,"退回食材"],[14.47,"出餐响铃"],[18.6,"打开气泡"],[22.62,"合成解冻"],[25.3,"满盘腾格再领"]],"tag":"12/17 · 同日实录 · 电脑","shortStatus":"合成黄瓜 · 只结算一次","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-a2db04218b65.mp4","poster_url":"weekly/20261218/files/production4-4a7fa3740c32.jpg"},{"label":"金币到账 · 逐枚升调","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-c31abcbd3a2b.mp4","type":"video","status":"12/17 · 原声对照","caption":"3 枚 / 5 枚原声","shape":"square","seconds":8.8,"aspect":0.75,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-c31abcbd3a2b.mp4","poster_url":"weekly/20261218/files/production5-5ebc6a154c98.jpg"},{"label":"高阶食材 · 彩色提示","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lucky-fd611d69d228.mp4","type":"video","status":"12/17 · 电脑演示","caption":"","shape":"portrait","seconds":6.3,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lucky-fd611d69d228.mp4","poster_url":"weekly/20261218/files/production6-ba86cf1ea5c4.jpg"},{"label":"三单余额 · 4 → 10 → 22","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/orders-8149b3eefbf0.mp4","type":"video","status":"12/17 · 新版原声","caption":"","shape":"portrait","seconds":14.0,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/orders-8149b3eefbf0.mp4","poster_url":"weekly/20261218/files/production7-a60bde25014a.jpg"},{"label":"金币还在飞 · 可继续交单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-7ddef2492a42.mp4","type":"video","status":"12/17 · 连续操作","caption":"","shape":"portrait","seconds":12.6,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-7ddef2492a42.mp4","poster_url":"weekly/20261218/files/production8-c2da5864f7fa.jpg"},{"label":"棋盘 · 番茄首单","path":"weekly/20261218/files/board-week-2d337d939bde.gif","type":"image","status":"12/10 r906 → 12/17 GitLab 76ac236ac","caption":"合成与交单","time":0,"shape":"square","url":"weekly/20261218/files/board-week-2d337d939bde.gif"},{"label":"首店 · 第一次装修","path":"weekly/20261218/files/town-week-f433ca82e906.gif","type":"image","status":"12/10 r906 → 12/17 GitLab 76ac236ac","caption":"车站餐窗 → 咖啡馆","time":0,"shape":"square","url":"weekly/20261218/files/town-week-f433ca82e906.gif"},{"label":"首店 · 咖啡馆","path":"weekly/20261218/files/production2-b5056c3c45da.jpg","type":"image","status":"12/17 · GitLab 电脑测试档","caption":"","time":0.7,"shape":"portrait","url":"weekly/20261218/files/production2-b5056c3c45da.jpg"},{"label":"前三单 · 22 枚金币","path":"weekly/20261218/files/production1-1c74ffa70045.jpg","type":"image","status":"12/17 · GitLab 电脑新档","caption":"","time":0.7,"shape":"portrait","url":"weekly/20261218/files/production1-1c74ffa70045.jpg"},{"label":"装修前","type":"image","path":"weekly/20261218/files/before-ba5d20c88f81.jpg","status":"12/17 · 电脑实录","caption":"","url":"weekly/20261218/files/before-ba5d20c88f81.jpg"},{"label":"装修中","type":"image","path":"weekly/20261218/files/half-e1d9bd6036a2.jpg","status":"12/17 · 电脑实录","caption":"","url":"weekly/20261218/files/half-e1d9bd6036a2.jpg"},{"label":"领奖到账 · 升级奖励单列","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-abc7bf59bb22.mp4","type":"video","shape":"square","status":"12/17 · 左改前 / 右改后","caption":"","seconds":30.5,"aspect":0.8264705882352941,"chapters":[[0.2,"听奖励声"],[11.7,"升到 4 级"],[19.6,"快速跳过"]],"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/compare-abc7bf59bb22.mp4","poster_url":"weekly/20261218/files/upgrade-134b848a0b2f.jpg"},{"label":"跳过动画 · 咖啡杯只发一次","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-after-d74a3ca83526.mp4","type":"video","shape":"portrait","status":"12/17 · 电脑复验","caption":"","seconds":7.5,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/quick-after-d74a3ca83526.mp4","poster_url":"weekly/20261218/files/cup-7a02eb434dc8.jpg"},{"path":"weekly/20261218/files/production3-db6f8b998768.jpg","type":"image","label":"轻点 3 次 · 出货 0 → 3 件","status":"12/17 电脑复验","shape":"square","url":"weekly/20261218/files/production3-db6f8b998768.jpg"}],"visuals":[],"layout":"mosaic","headline":"开发联调、测试和压测完成","roles":"开发联调 · 技术部测试 · Codex 用 animaltown-client-code-review 复核","origin":"操作反馈与主干复验 · 12 月 17 日","media_groups":[{"title":"","layout":"trio","indices":[2,15,8]},{"title":"二合对照","layout":"duo","indices":[3,4]},{"title":"上周和本周","layout":"weekly","indices":[9,10]},{"title":"开局与首店","layout":"duo","indices":[1,0],"placement":"evidence"},{"title":"领奖、连单与音效","layout":"quartet","indices":[16,7,5,6],"placement":"evidence","showSound":true},{"title":"封面","layout":"cover","indices":[11,12,13,14]},{"title":"首页实录封面","indices":[17],"layout":"cover"}],"milestones":[["SDK 接入","公司服务","sdk-ready"],["联调","客户端与服务器","sdk-ready"],["技术部测试","技术部复核","dev-load"],["服务器压测","集中访问测试","dev-load"]],"milestoneNote":"项目方确认 · 压测数据待补","soundtrack":{"record":"dev-story","title":"第二章 · 烧烤屋配乐","note":"r26 · 原声"}},{"id":"art","title":"【AI】美术工作流","intro":"首店 10 步装修 · 3 家店 36 组座位","highlights":[{"text":"工具样例未进关卡 · 汉克动作待验包","tone":"progress"}],"items":[{"id":"art-sammy","title":"第一家店从破损到营业","summary":"开局和完工两套布局、116 个可复用部件、十段装修动画已签收。","status":"verified","note":"电脑游戏里的效果见制作页。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/art-sammy.html","url":"weekly/20261218/notes-v2/art-sammy.html"}],"deliverables":[{"label":"装修前","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-7436da1b34f6.png","type":"image","status":"12/17 · 场景签收稿","caption":"","time":0,"shape":"wide","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-7436da1b34f6.png"},{"label":"营业后","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/finish-0ada852c26fa.png","type":"image","status":"12/17 · 场景签收稿","caption":"","time":0,"shape":"wide","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/finish-0ada852c26fa.png"},{"label":"十步装修","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Sammy-01-10-a69887e3ddfc.mp4","type":"video","status":"12/17 · 动画已签收","caption":"91 秒 · 原速合片","shape":"portrait","seconds":91.3,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Sammy-01-10-a69887e3ddfc.mp4","poster_url":"weekly/20261218/files/art2-86ce872ea5d6.jpg"},{"label":"场景交付原图","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/mounted-faecac0e853c.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/mounted-faecac0e853c.png"}],"badge":"已签收"},{"id":"art-guests","title":"三家店复查 36 组座位","summary":"订单栏另验了 8 位顾客和 6 位厨师，覆盖两种顾客卡宽度。","status":"verified","note":"主美通过本批动作，手机性能待测。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/art-guests.html","url":"weekly/20261218/notes-v2/art-guests.html"}],"deliverables":[{"label":"米洛烘焙","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/oven-6db6c3cc982b.mp4","type":"video","status":"12/17 · 复审通过","caption":"微笑到吐舌","shape":"square","seconds":5.8,"aspect":1.9565217391304348,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/oven-6db6c3cc982b.mp4","poster_url":"weekly/20261218/files/art3-c56ba74bf1a8.jpg"},{"label":"顾客订单卡","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/1-10102-25621f520439.mp4","type":"video","status":"12/17 · 实际订单卡","caption":"入场 · 等待 · 备齐","shape":"square","seconds":21.2,"aspect":1.627659574468085,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/1-10102-25621f520439.mp4","poster_url":"weekly/20261218/files/art4-a912bc92dae9.jpg"},{"label":"米洛动作原图","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/oven-turn-37fb9d5d780b.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/oven-turn-37fb9d5d780b.png"},{"label":"座位修前修后","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/before-after-9e9e287a3e87.jpg","type":"image","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/before-after-9e9e287a3e87.jpg"},{"label":"同桌画面","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/groups-2557f3c17d65.jpg","type":"image","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/groups-2557f3c17d65.jpg"}],"badge":"复审通过"},{"id":"art-partners","title":"四位伙伴的动作放进同一画面检查","summary":"对照角色站位、招呼和完成动作，蒂莉重新调整后复看。","status":"candidate","note":"正式客户端上的效果待确认。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/art-partners.html","url":"weekly/20261218/notes-v2/art-partners.html"}],"deliverables":[{"label":"四位伙伴","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/partners-94031b1b5258.mp4","type":"video","status":"12/16 · 试装","caption":"招呼 · 等待 · 完成","shape":"wide","seconds":17.6,"aspect":3.2094395280235988,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/partners-94031b1b5258.mp4","poster_url":"weekly/20261218/files/art5-bc36be004c3a.jpg"},{"label":"四位伙伴同屏","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/host-partners-c25a3496fee8.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/host-partners-c25a3496fee8.png"}],"badge":"试装"},{"id":"art-candidate","title":"第二家店的新镜头还在评审","summary":"试了从街上走近餐厅、逐步看到店里的镜头。","badge":"候选","status":"candidate","note":"","deliverables":[{"label":"第二家店 · 从街景到店内","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-02-213f73010996.mp4","type":"video","status":"12/17 · 镜头候选","caption":"屋顶与前墙渐隐","shape":"portrait","seconds":16.0,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-02-213f73010996.mp4","poster_url":"weekly/20261218/files/art6-29ced77a5ef9.jpg"}],"evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/art-candidate.html","url":"weekly/20261218/notes-v2/art-candidate.html"}]},{"id":"art-hank","title":"汉克掌火动作已进工程","summary":"肩膀不再挡住下巴，主美复查通过。普通、接力和缺少素材时的备用表现都在电脑上测过。","badge":"电脑通过","note":"","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/art-hank.html","url":"weekly/20261218/notes-v2/art-hank.html"}],"deliverables":[{"label":"汉克掌火","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/main-9156d69caa73.mp4","type":"video","shape":"portrait","status":"12/17 · 主美复审通过","caption":"普通模式 · 已进工程","seconds":3.6,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/main-9156d69caa73.mp4","poster_url":"weekly/20261218/files/hank-f7f86f13d0da.jpg"},{"label":"动作修改前后","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/side-by-side-ce6dd82e69e6.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/side-by-side-ce6dd82e69e6.mp4"},{"label":"早期试装录像","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Hank-Fever-1b9bc893a15d.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Hank-Fever-1b9bc893a15d.mp4"},{"label":"早期试装画面","path":"weekly/20261218/files/art7-b2fb00c57240.jpg","url":"weekly/20261218/files/art7-b2fb00c57240.jpg"}]},{"id":"art-builder","title":"自动地编工具「场景搭建师」已跑通","summary":"灯塔海阁的 157 件物品自动排成 22 组，建造播放 83.26 秒，最后显示 22/22 组完成。","badge":"工具实测通过","note":"独立 Win64 工具样例，未计入游戏关卡。","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/art-builder.html","url":"weekly/20261218/notes-v2/art-builder.html"}],"deliverables":[{"label":"一键编排 · 完整建造","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lighthouse-1d6d7fd8694a.mp4","type":"video","shape":"wide","status":"12/17 · Windows 工具实录 · 无声","caption":"","seconds":89.0,"aspect":1.7777777777777777,"chapters":[[1.65,"看分组"],[4.3,"看清场"],[40,"看一楼"],[75,"看二楼"],[87.6,"看完成"]],"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lighthouse-1d6d7fd8694a.mp4","poster_url":"weekly/20261218/files/built-0f1975cfc877.jpg"},{"label":"摆好餐厅","path":"weekly/20261218/files/start-465aeed74c1a.jpg","type":"image","shape":"wide","status":"灯塔海阁 · 编辑界面","caption":"","url":"weekly/20261218/files/start-465aeed74c1a.jpg"},{"label":"一键分成 22 组","path":"weekly/20261218/files/arrange-f6f864114f75.jpg","type":"image","shape":"wide","status":"灯塔海阁 · 编排结果","caption":"","url":"weekly/20261218/files/arrange-f6f864114f75.jpg"},{"label":"逐层回放","path":"weekly/20261218/files/lower-2bfb812364a5.jpg","type":"image","shape":"wide","status":"灯塔海阁 · 播放中","caption":"","url":"weekly/20261218/files/lower-2bfb812364a5.jpg"},{"label":"完成画面","path":"weekly/20261218/files/built-0f1975cfc877.jpg","url":"weekly/20261218/files/built-0f1975cfc877.jpg"}]},{"id":"art-plans","title":"同一间餐厅可以换三种建造节奏","summary":"潮汐盛宴的三份场景文件各有 143 件物品。按 5 组、18 组和 20 组核对，均无遗漏或重复。","badge":"文件已核对","note":"","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/art-plans.html","url":"weekly/20261218/notes-v2/art-plans.html"}],"deliverables":[]},{"id":"art-export","title":"出图台导出了圆桌和四向组件","summary":"浏览器中选取并旋转家具，导出透明图片和可供场景工具读取的家具文件。","badge":"导出通过","note":"","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/art-export.html","url":"weekly/20261218/notes-v2/art-export.html"}],"deliverables":[{"label":"海港出图台 · 34 类组件","path":"weekly/20261218/files/shore-workshop-ce67fb81bdfc.jpg","type":"image","shape":"wide","status":"12/17 · 浏览器实测","caption":"珍珠圆桌 · 旋转 90°","url":"weekly/20261218/files/shore-workshop-ce67fb81bdfc.jpg"},{"label":"导出图片和家具","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/round-table-2cf6c0bf6eee.png","type":"image","shape":"square","status":"12/17 · 本次导出","caption":"2 × 2 格 · 4 个朝向","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/round-table-2cf6c0bf6eee.png"}]},{"id":"art-265","title":"10 项问题还要等美术资源","summary":"例如第二章门面预览是烧烤招牌，装好后却变成三盘食物。","note":"这批问题按 265 归档，后续工程修改的效果要随新包复验。","status":"recorded","badge":"待处理","deliverables":[{"label":"10 项等美术","path":"weekly/20261218/notes-v2/waiting.html","url":"weekly/20261218/notes-v2/waiting.html"}],"evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/art-265.html","url":"weekly/20261218/notes-v2/art-265.html"}]}],"media":[{"label":"装修前","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-7436da1b34f6.png","type":"image","status":"12/17 · 场景签收稿","caption":"","time":0,"shape":"wide","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/opening-7436da1b34f6.png"},{"label":"营业后","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/finish-0ada852c26fa.png","type":"image","status":"12/17 · 场景签收稿","caption":"","time":0,"shape":"wide","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/finish-0ada852c26fa.png"},{"label":"十步装修","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Sammy-01-10-a69887e3ddfc.mp4","type":"video","status":"12/17 · 动画已签收","caption":"91 秒 · 原速合片","shape":"portrait","seconds":91.3,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Sammy-01-10-a69887e3ddfc.mp4","poster_url":"weekly/20261218/files/art2-86ce872ea5d6.jpg"},{"label":"米洛烘焙","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/oven-6db6c3cc982b.mp4","type":"video","status":"12/17 · 复审通过","caption":"微笑到吐舌","shape":"square","seconds":5.8,"aspect":1.9565217391304348,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/oven-6db6c3cc982b.mp4","poster_url":"weekly/20261218/files/art3-c56ba74bf1a8.jpg"},{"label":"顾客订单卡","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/1-10102-25621f520439.mp4","type":"video","status":"12/17 · 实际订单卡","caption":"入场 · 等待 · 备齐","shape":"square","seconds":21.2,"aspect":1.627659574468085,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/1-10102-25621f520439.mp4","poster_url":"weekly/20261218/files/art4-a912bc92dae9.jpg"},{"label":"四位伙伴","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/partners-94031b1b5258.mp4","type":"video","status":"12/16 · 试装","caption":"招呼 · 等待 · 完成","shape":"wide","seconds":17.6,"aspect":3.2094395280235988,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/partners-94031b1b5258.mp4","poster_url":"weekly/20261218/files/art5-bc36be004c3a.jpg"},{"label":"第二家店 · 从街景到店内","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-02-213f73010996.mp4","type":"video","status":"12/17 · 镜头候选","caption":"屋顶与前墙渐隐","shape":"portrait","seconds":16.0,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-02-213f73010996.mp4","poster_url":"weekly/20261218/files/art6-29ced77a5ef9.jpg"},{"label":"汉克掌火","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/main-9156d69caa73.mp4","type":"video","shape":"portrait","status":"12/17 · 主美复审通过","caption":"普通模式 · 已进工程","seconds":3.6,"aspect":0.46153846153846156,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/main-9156d69caa73.mp4","poster_url":"weekly/20261218/files/hank-f7f86f13d0da.jpg"},{"label":"一键编排 · 完整建造","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lighthouse-1d6d7fd8694a.mp4","type":"video","shape":"wide","status":"12/17 · Windows 工具实录 · 无声","caption":"","seconds":89.0,"aspect":1.7777777777777777,"chapters":[[1.65,"看分组"],[4.3,"看清场"],[40,"看一楼"],[75,"看二楼"],[87.6,"看完成"]],"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/lighthouse-1d6d7fd8694a.mp4","poster_url":"weekly/20261218/files/built-0f1975cfc877.jpg"},{"label":"摆好餐厅","path":"weekly/20261218/files/start-465aeed74c1a.jpg","type":"image","shape":"wide","status":"灯塔海阁 · 编辑界面","caption":"","url":"weekly/20261218/files/start-465aeed74c1a.jpg"},{"label":"一键分成 22 组","path":"weekly/20261218/files/arrange-f6f864114f75.jpg","type":"image","shape":"wide","status":"灯塔海阁 · 编排结果","caption":"","url":"weekly/20261218/files/arrange-f6f864114f75.jpg"},{"label":"逐层回放","path":"weekly/20261218/files/lower-2bfb812364a5.jpg","type":"image","shape":"wide","status":"灯塔海阁 · 播放中","caption":"","url":"weekly/20261218/files/lower-2bfb812364a5.jpg"},{"label":"海港出图台 · 34 类组件","path":"weekly/20261218/files/shore-workshop-ce67fb81bdfc.jpg","type":"image","shape":"wide","status":"12/17 · 浏览器实测","caption":"珍珠圆桌 · 旋转 90°","url":"weekly/20261218/files/shore-workshop-ce67fb81bdfc.jpg"},{"label":"导出图片和家具","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/round-table-2cf6c0bf6eee.png","type":"image","shape":"square","status":"12/17 · 本次导出","caption":"2 × 2 格 · 4 个朝向","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/round-table-2cf6c0bf6eee.png"},{"label":"条纹阳伞 · 落地撑开","path":"weekly/20261218/files/preview-df2be2a5f453.gif","type":"image","shape":"square","status":"12/17 · 工具自带测试动图","caption":"","url":"weekly/20261218/files/preview-df2be2a5f453.gif"},{"path":"weekly/20261218/files/built-0f1975cfc877.jpg","type":"image","label":"157 件家具与摆设 → 22 组","status":"12/17 电脑实录","shape":"square","url":"weekly/20261218/files/built-0f1975cfc877.jpg"}],"visuals":[],"layout":"mosaic","headline":"一键编排餐厅装修","roles":"场景组摆放 · 工具编排 · 主美复审角色 · Codex 复查","origin":"主美签收与退修记录 · 12 月 16–17 日","media_groups":[{"title":"灯塔海阁","layout":"demo","indices":[8]},{"title":"首店装修 · 拖动看前后","layout":"wipe","indices":[0,1]},{"title":"角色动作 · 已复审","layout":"duo","indices":[7,3]},{"title":"编排过程","layout":"trio","indices":[9,10,11],"placement":"evidence"},{"title":"家具与动画","layout":"trio","indices":[12,13,14],"placement":"evidence"},{"title":"装修与顾客","layout":"duo","indices":[2,4],"placement":"evidence","showBars":true},{"title":"试装与候选","layout":"pair","indices":[5,6],"placement":"evidence"},{"title":"首页实录封面","indices":[15],"layout":"cover"}],"bars":[["首店",7],["第二店",13],["第三店",16]],"planner":[{"n":5,"note":"多区合建 · 首组 33 件","parts":[["门厅等",33],["餐桌3等",26],["餐桌4等",32],["花园2等",25],["餐桌8等",27]]},{"n":18,"note":"逐区建造 · 门厅到灯塔","parts":[["门厅",6],["餐桌1",15],["餐桌2",12],["餐桌3",12],["商铺",6],["花园1",3],["厨房",5],["餐桌4",10],["餐桌5",11],["餐桌6",11],["花园2",4],["鱼市1",6],["餐桌7",9],["鱼市2",6],["餐桌8",12],["吧台",7],["楼梯",1],["灯塔",7]]},{"n":20,"note":"前两套餐桌 · 各拆两步","parts":[["门厅",6],["餐桌1-1",11],["餐桌1-2",4],["餐桌2-1",8],["餐桌2-2",4],["餐桌3",12],["商铺",6],["花园1",3],["厨房",5],["餐桌4",10],["餐桌5",11],["餐桌6",11],["花园2",4],["鱼市1",6],["餐桌7",9],["鱼市2",6],["餐桌8",12],["吧台",7],["楼梯",1],["灯塔",7]]}]},{"id":"qa","title":"【AI】测试与迭代","intro":"241 断网恢复 · 263 分包 · 265 章节","highlights":[{"text":"真机完整试玩 · 新版送审状态待确认","tone":"progress"}],"items":[{"id":"qa-265-checks","title":"前三章跑完，15 项交开发、10 项等美术","badge":"已交问题单","summary":"33 个游戏日、84 项装修有记录。另有 20 条待人工判断和 1 条体验建议，未计入已确认问题。","status":"recorded","note":"测试用加速存档，不能推算新玩家的真实耗时。","deliverables":[{"label":"15 项待修","path":"weekly/20261218/notes-v2/repairs.html","url":"weekly/20261218/notes-v2/repairs.html"},{"label":"10 项等美术","path":"weekly/20261218/notes-v2/waiting.html","url":"weekly/20261218/notes-v2/waiting.html"},{"label":"问题全表","path":"weekly/20261218/notes-v2/issues.html","url":"weekly/20261218/notes-v2/issues.html"},{"label":"第一章 · 咖啡馆","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/first-9eae5e6922d2.png","type":"image","status":"7 个游戏日 · 10 项装修","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/first-9eae5e6922d2.png"},{"label":"第二章 · 烧烤屋","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/second-b9f75e6533b5.png","type":"image","status":"11 个游戏日 · 30 项装修","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/second-b9f75e6533b5.png"},{"label":"第三章 · 竹林餐厅","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/third-958e5897386c.png","type":"image","status":"15 个游戏日 · 44 项装修","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/third-958e5897386c.png"},{"label":"未点开始 · 倒计时已启动","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clock-d2038605382d.png","type":"image","status":"265 · 第 12 天","caption":"首次弹出剩 29 分 42 秒","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clock-d2038605382d.png"},{"label":"交完三单 · 宝箱可领","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/740-a291087d42a8.png","type":"image","status":"265 · 三单已交","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/740-a291087d42a8.png"},{"label":"领取后 · 等待同步","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/742-b565dfe83de0.png","type":"image","status":"265 · 已列入修复清单","caption":"重启至第 13 天仍未到账","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/742-b565dfe83de0.png"},{"label":"第三章完成","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/completion-64432f10a2f7.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/completion-64432f10a2f7.png"},{"label":"下一家店预告","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/nextshop-a9fdc4bd948c.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/nextshop-a9fdc4bd948c.png"},{"label":"逐日画面","path":"weekly/20261218/files/days-1d6d4d2cda4e.jpg","url":"weekly/20261218/files/days-1d6d4d2cda4e.jpg"}],"evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/qa-265-checks.html","url":"weekly/20261218/notes-v2/qa-265-checks.html"}]},{"id":"qa-265-signature","title":"265 原包和两次测试安装记录一致","summary":"12 月 17 日 18:49 发出 0.7.68（265）安卓安装包，群里已有人开始试玩。","status":"verified","badge":"包号已核对","note":"两份模拟器记录的文件指纹与原包一致。仍需手机正常速度试玩和正式服连接回执。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/qa-265-signature.html","url":"weekly/20261218/notes-v2/qa-265-signature.html"}],"deliverables":[{"label":"双包指纹","path":"weekly/20261218/notes-v2/packages.html","url":"weekly/20261218/notes-v2/packages.html"}]},{"id":"qa-241","title":"断网两次操作，恢复后全部补传","summary":"OPPO Find X8 Ultra 关闭移动数据约 12 秒，棋盘两次换格都生效。","status":"verified","note":"241 独立调试包。操作看录像，补传看队列日志。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/qa-241.html","url":"weekly/20261218/notes-v2/qa-241.html"}],"deliverables":[{"label":"断网实录","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/android-241-disconnect-848315bd993b.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/android-241-disconnect-848315bd993b.mp4"}],"badge":"专项通过"},{"id":"qa-263","title":"15 个分包都能读取和加载","summary":"263 测试包连到 测试服，完成 60 次读取和 30 次加载。","status":"verified","note":"本次用的是带测试工具的安装包。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/qa-263.html","url":"weekly/20261218/notes-v2/qa-263.html"}],"deliverables":[],"badge":"专项通过"},{"id":"qa-255","title":"上一轮问题逐项修复","summary":"两批问题合并去重后共跟踪 70 项。12 月 17 日提交了金币显示、缺钻提示等 5 项修复。","status":"recorded","note":"第二章另校正 4 张装修预览。完整复验数待回执。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/qa-255.html","url":"weekly/20261218/notes-v2/qa-255.html"}],"deliverables":[],"badge":"持续复查"},{"id":"qa-kit","title":"测试工具可以对照画面找问题","summary":"Merge QA Kit 0.1.208 已进工程，能把画面变化和回执放在一起查。","status":"recorded","note":"265 的逐项结论以实测为准。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/qa-kit.html","url":"weekly/20261218/notes-v2/qa-kit.html"}],"deliverables":[],"badge":"工具已更新"},{"id":"qa-253-aab","title":"253 商店上传包已交付","summary":"15 日收到 0.7.68（253），文件签名与 265 的上传证书一致。","status":"verified","badge":"签名已核对","note":"还要从 Google Play 后台确认正式送审用的包号。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/qa-253-aab.html","url":"weekly/20261218/notes-v2/qa-253-aab.html"}],"deliverables":[{"label":"双包指纹","path":"weekly/20261218/notes-v2/packages.html","url":"weekly/20261218/notes-v2/packages.html"}]},{"id":"qa-play-review","title":"内部测试入口已发","summary":"16 日早会提到先前送审的版本已通过。17 日早会安排用新包替换。","status":"recorded","badge":"待确认","note":"旧包号未写入纪要，最新送审结果待后台确认。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/qa-play-review.html","url":"weekly/20261218/notes-v2/qa-play-review.html"}],"deliverables":[{"label":"双包指纹","path":"weekly/20261218/notes-v2/packages.html","url":"weekly/20261218/notes-v2/packages.html"},{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"}]}],"media":[{"label":"断网 12 秒 · 两次换格","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/android-241-disconnect-848315bd993b.mp4","type":"video","status":"12/14 · OPPO 真机 · 241","caption":"恢复联网 · 两次补传","shape":"portrait","seconds":36.0,"aspect":0.45454545454545453,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/android-241-disconnect-848315bd993b.mp4","poster_url":"weekly/20261218/files/qa0-b31b40c8dcc2.jpg"},{"label":"第一章 · 咖啡馆","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/first-9eae5e6922d2.png","type":"image","status":"7 个游戏日 · 10 项装修","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/first-9eae5e6922d2.png"},{"label":"第二章 · 烧烤屋","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/second-b9f75e6533b5.png","type":"image","status":"11 个游戏日 · 30 项装修","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/second-b9f75e6533b5.png"},{"label":"第三章 · 竹林餐厅","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/third-958e5897386c.png","type":"image","status":"15 个游戏日 · 44 项装修","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/third-958e5897386c.png"},{"label":"未点开始 · 倒计时已启动","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clock-d2038605382d.png","type":"image","status":"265 · 第 12 天","caption":"首次弹出剩 29 分 42 秒","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/clock-d2038605382d.png"},{"label":"交完三单 · 宝箱可领","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/740-a291087d42a8.png","type":"image","status":"265 · 三单已交","caption":"","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/740-a291087d42a8.png"},{"label":"领取后 · 等待同步","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/742-b565dfe83de0.png","type":"image","status":"265 · 已列入修复清单","caption":"重启至第 13 天仍未到账","shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/742-b565dfe83de0.png"}],"visuals":[],"layout":"phone","media_groups":[{"title":"前三章实测","layout":"trio","indices":[1,2,3]},{"title":"四叶草 · 提前计时、宝箱未到账","layout":"trio","indices":[4,5,6]},{"title":"241 · 断网与恢复","layout":"one","indices":[0],"placement":"evidence"}],"headline":"安卓 265 · 25 项待处理","roles":"测试组分包核对 · Merge QA Kit 辅助复查","origin":"安卓实测、签名与发包记录","matrix":[["265","0.7.68 安卓安装包","模拟器加速 3 章 · 确认 25 项问题","待修复复验","active","qa-265-signature"],["253","商店上传包","签名通过 · 送审包号待查","已交付","done","qa-253-aab"],["263","安卓测试包","15 个分包 · 30 次加载","通过","done","qa-263"],["241","安卓调试包","断网换格 2 次 · 补传 2 次","通过","done","qa-241"],["255","问题复查","跟踪 70 项 · 已提交 5 项修复","逐项复验","active","qa-255"]],"play":[["12/15","发出内测链接","包号不可见","qa-253-aab"],["12/16","早会说旧版已过审","包号未注明 · 尚未发布","qa-play-review"],["12/17","计划换包送审","新版包号与审核状态待查","qa-play-review"]],"metrics":[["15","交开发修复","四叶草计时与领奖等"],["10","等美术资源","装修预览与实景不符等"]]},{"id":"ua","title":"【AI】UA 与商店","intro":"玩家来源 · 首次合成、交单、装修","highlights":[{"text":"待试投 · 暂无获客成本和留存数据","tone":"progress"}],"items":[{"id":"ua-shapes","title":"20 支英文广告，每支 4 种尺寸","summary":"研发 14 支、成都 3 支、福州 3 支。全部 80 个文件完成规格和播放检查。","status":"verified","note":"运营首测建议来自 17 日对这 20 支片的复评。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/ua-shapes.html","url":"weekly/20261218/notes-v2/ua-shapes.html"}],"deliverables":[{"label":"20 支审片墙","path":"weekly/20261218/notes-v2/review.html","url":"weekly/20261218/notes-v2/review.html"},{"label":"39 支初评","path":"weekly/20261218/notes-v2/review39.html","url":"weekly/20261218/notes-v2/review39.html"},{"label":"小猫的咖啡馆","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0001-75ab7a9879ee.mp4","type":"video","status":"12/17 · 待试投","caption":"交单赚金币 · 重新开店","shape":"portrait","seconds":20.6,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0001-75ab7a9879ee.mp4","poster_url":"weekly/20261218/files/ua0-7728ce3ec177.jpg"},{"label":"整理棋盘","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0005-2ef59484bef9.mp4","type":"video","status":"12/17 · 待试投","caption":"5.9–8.1 秒 · 整理、合成、交单","shape":"portrait","seconds":30.0,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0005-2ef59484bef9.mp4","poster_url":"weekly/20261218/files/ua1-7f6db4680351.jpg"}],"badge":"检查通过"},{"id":"ua-aim07","title":"《别烤错了！》完成声音返修","summary":"英语 30 秒版和四种尺寸已签收。","status":"verified","note":"正式投放结果待回收。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/ua-aim07.html","url":"weekly/20261218/notes-v2/ua-aim07.html"}],"deliverables":[{"label":"竖屏实录","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/TW-AIM07-R26-EN-1080x1920-fd2ec7180335.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/TW-AIM07-R26-EN-1080x1920-fd2ec7180335.mp4"}],"badge":"已签收"},{"id":"ua-store","title":"Google Play 英文商店页已交","summary":"图标、商店文案、五张截图、置顶图和预告片已交。","status":"recorded","note":"实际发布以 Google Play 展示为准。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/ua-store.html","url":"weekly/20261218/notes-v2/ua-store.html"}],"deliverables":[{"label":"商店页预览","path":"weekly/20261218/notes-v2/store.html","url":"weekly/20261218/notes-v2/store.html"},{"label":"英文商店预告片","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-Merge-V18-2-5478b7f48fa4.mp4","type":"video","status":"12/17 · 已交付","caption":"","shape":"portrait","seconds":30.0,"aspect":1.7777777777777777,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-Merge-V18-2-5478b7f48fa4.mp4","poster_url":"weekly/20261218/files/ua2-ae3261e4899e.jpg"},{"label":"商店页 · 手机预览","path":"weekly/20261218/files/mobile-360-43f2c98a323f.jpg","type":"image","status":"12/17 · 评审预览","caption":"","time":0.7,"shape":"portrait","url":"weekly/20261218/files/mobile-360-43f2c98a323f.jpg"},{"label":"合成","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/01-merge-16d5b59f7e55.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/01-merge-16d5b59f7e55.jpg"},{"label":"交单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/02-order-ae758947cdeb.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/02-order-ae758947cdeb.jpg"},{"label":"星厨","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/03-fever-2a10ba6456fd.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/03-fever-2a10ba6456fd.jpg"},{"label":"装修","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/04-renovation-5f4172f8ceb5.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/04-renovation-5f4172f8ceb5.jpg"},{"label":"开新店","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/05-next-shop-248981f878d5.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/05-next-shop-248981f878d5.jpg"},{"label":"应用图标","path":"weekly/20261218/files/I7-ba7a29d03f1b.png","type":"image","status":"I7 · 已接入安卓工程","caption":"","time":0,"shape":"square","url":"weekly/20261218/files/I7-ba7a29d03f1b.png"},{"label":"商店置顶图","path":"weekly/20261218/files/FG8A-747a5dbbc0ad.jpg","type":"image","status":"FG8A · 已交付","caption":"","time":0,"shape":"wide","url":"weekly/20261218/files/FG8A-747a5dbbc0ad.jpg"}],"badge":"已交付"},{"id":"ua-data","title":"游戏市调数据接入和埋点完成","summary":"AppsFlyer、Firebase 和 BI 后台均已接入，实测通过。","badge":"三端通过","note":"结论按本周项目方实测反馈登记，未取得各平台原始截图。","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/ua-data.html","url":"weekly/20261218/notes-v2/ua-data.html"}],"deliverables":[]}],"media":[{"label":"小猫的咖啡馆","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0001-75ab7a9879ee.mp4","type":"video","status":"12/17 · 待试投","caption":"交单赚金币 · 重新开店","shape":"portrait","seconds":20.6,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0001-75ab7a9879ee.mp4","poster_url":"weekly/20261218/files/ua0-7728ce3ec177.jpg"},{"label":"整理棋盘","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0005-2ef59484bef9.mp4","type":"video","status":"12/17 · 待试投","caption":"5.9–8.1 秒 · 整理、合成、交单","shape":"portrait","seconds":30.0,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/dev0005-2ef59484bef9.mp4","poster_url":"weekly/20261218/files/ua1-7f6db4680351.jpg"},{"label":"英文商店预告片","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-Merge-V18-2-5478b7f48fa4.mp4","type":"video","status":"12/17 · 已交付","caption":"","shape":"portrait","seconds":30.0,"aspect":1.7777777777777777,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/Tailwood-Merge-V18-2-5478b7f48fa4.mp4","poster_url":"weekly/20261218/files/ua2-ae3261e4899e.jpg"},{"label":"商店页 · 手机预览","path":"weekly/20261218/files/mobile-360-43f2c98a323f.jpg","type":"image","status":"12/17 · 评审预览","caption":"","time":0.7,"shape":"portrait","url":"weekly/20261218/files/mobile-360-43f2c98a323f.jpg"},{"label":"别烤错了！","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/TW-AIM07-R26-EN-1080x1920-fd2ec7180335.mp4","type":"video","status":"12/16 · 成片已签收","caption":"英文版 · 烧烤音效更新","shape":"portrait","seconds":30.0,"aspect":0.5625,"url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/TW-AIM07-R26-EN-1080x1920-fd2ec7180335.mp4","poster_url":"weekly/20261218/files/ua4-c150c2274be2.jpg"},{"label":"合成","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/01-merge-16d5b59f7e55.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/01-merge-16d5b59f7e55.jpg"},{"label":"交单","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/02-order-ae758947cdeb.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/02-order-ae758947cdeb.jpg"},{"label":"星厨","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/03-fever-2a10ba6456fd.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/03-fever-2a10ba6456fd.jpg"},{"label":"装修","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/04-renovation-5f4172f8ceb5.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/04-renovation-5f4172f8ceb5.jpg"},{"label":"开新店","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/05-next-shop-248981f878d5.jpg","type":"image","status":"V23 · 已交付","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/05-next-shop-248981f878d5.jpg"},{"label":"应用图标","path":"weekly/20261218/files/I7-ba7a29d03f1b.png","type":"image","status":"I7 · 已接入安卓工程","caption":"","time":0,"shape":"square","url":"weekly/20261218/files/I7-ba7a29d03f1b.png"},{"label":"商店置顶图","path":"weekly/20261218/files/FG8A-747a5dbbc0ad.jpg","type":"image","status":"FG8A · 已交付","caption":"","time":0,"shape":"wide","url":"weekly/20261218/files/FG8A-747a5dbbc0ad.jpg"},{"label":"20 支英文广告已交付","path":"weekly/20261218/files/ua0-7728ce3ec177.jpg","type":"image","status":"12/17 · 优先试投","caption":"","time":0.7,"shape":"portrait","url":"weekly/20261218/files/ua0-7728ce3ec177.jpg"}],"visuals":[],"layout":"mosaic","headline":"市调接入通过 · 20 支英文广告交付","roles":"运营接入数据 · 小云用 merge-ua-creative 审片 · 素材组交片","origin":"素材交件与运营复评 · 12 月 17 日","media_groups":[{"title":"首轮推荐 · 待试投","layout":"duo","indices":[0,1],"showBars":true},{"title":"英文商店页 · 已交付","layout":"duo","indices":[2,3]},{"title":"其他成片","layout":"one","indices":[4],"placement":"evidence"},{"title":"商店截图","layout":"five","indices":[5,6,7,8,9],"placement":"evidence"},{"title":"图标与置顶图","layout":"brand","indices":[10,11],"placement":"evidence"},{"title":"封面","layout":"cover","indices":[12]}],"bars":[["先试投",2],["优先修改",4],["改后备选",8],["重做主要内容",3],["暂缓",3]],"milestones":[["AppsFlyer","看玩家从哪条广告来","ua-data"],["Firebase","看玩家玩到了哪一步","ua-data"],["BI 后台","汇总查看市调数据","ua-data"]],"milestoneNote":"首次合成 · 交单 · 装修"},{"id":"cluster","title":"集群工作流","intro":"试玩反馈 · 礼包换图 · 7 处英文修正","highlights":[{"text":"电脑复验通过 · 安卓包待验","tone":"progress"}],"items":[{"id":"gitlab-read","title":"工程和早会记录可以按日期追溯","summary":"本周核对了 14–17 日的早会、工程提交、断网原片和分包结果。","status":"verified","note":"12/17 23:00 · 197 条提交，含 26 条合并。含配套工具与资料，不能据此推算功能数量。","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/gitlab-read.html","url":"weekly/20261218/notes-v2/gitlab-read.html"}],"deliverables":[{"label":"12/17 早会摘录","path":"weekly/20261218/notes-v2/decisions.html","url":"weekly/20261218/notes-v2/decisions.html"}],"badge":"来源已核"},{"id":"review-relay","title":"版本交接可以追到发包原文","summary":"群内收到 253 上传包和 265 安装包。对照文件和签名，分别登记每次验收范围。","status":"recorded","note":"Worker 平台连接失败，其他任务历史暂缺。","evidence":[{"label":"进度记录","path":"weekly/20261218/notes-v2/review-relay.html","url":"weekly/20261218/notes-v2/review-relay.html"}],"deliverables":[{"label":"双包指纹","path":"weekly/20261218/notes-v2/packages.html","url":"weekly/20261218/notes-v2/packages.html"}],"badge":"已核实部分交接"},{"id":"relay-milo","title":"礼包换回米洛，四叶草活动改正蒂莉的英文名","summary":"工作站 用旧图和旧文案重测，检查能发现错误。换成新版本后，离线领取、保存和重试都通过。","badge":"电脑已验","status":"verified","note":"这条改动仅进了工程。安卓分包、线上支付和服务器发奖仍需实测。","deliverables":[{"label":"改前 · 小狗","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png","type":"image","status":"12/14 · 电脑实测","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png"},{"label":"改后 · 米洛","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/milo-offer-04b03874886f.png","type":"image","status":"12/17 · 更新后底图","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/milo-offer-04b03874886f.png"}],"evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/relay-milo.html","url":"weekly/20261218/notes-v2/relay-milo.html"}]},{"id":"cluster-grove","title":"两台工作站把角色和音乐改动合到一起","summary":"角色组 核对汉克掌火、伙伴姓名和领奖。整合组 合并第二章音乐和第三章出场顺序，用四个存档逐句核对。","badge":"工程通过","note":"复核使用 animaltown-client-code-review，尚无包含全部修改的新安卓包回执。","status":"verified","evidence":[{"label":"验收记录","path":"weekly/20261218/notes-v2/cluster-grove.html","url":"weekly/20261218/notes-v2/cluster-grove.html"}],"deliverables":[]}],"media":[{"label":"改后 · 米洛","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/milo-offer-04b03874886f.png","type":"image","status":"12/17 · 更新后底图","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/milo-offer-04b03874886f.png"},{"label":"改前 · 小狗","path":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png","type":"image","status":"12/14 · 电脑实测","caption":"","time":0.7,"shape":"portrait","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/44f96ad71f41a45109694f0b67163891b7868794/weekly/20261218/files/offer-608761451c1a.png"}],"visuals":[],"layout":"mosaic","headline":"新手礼包 · 当晚换回米洛","roles":"Codex 用 animaltown-client-code-review 复查文案和重复领奖","origin":"GitLab、项目群与原包核对","media_groups":[{"title":"新手礼包 · 角色修改前后","layout":"duo","indices":[1,0]}],"relay":[["18:49","发出 265","18:51 接手试玩","review-relay"],["19:52 后","群里发来截图","礼包角色与活动文字","review-relay"],["20:24","修改已进工程","换图与 7 处英文复查","relay-milo"],["待验","手机上再看一次","新包号与画面","relay-milo"]]}],"days":[["周一","12.14","核对三项活动","开启 · 计时 · 领奖","design"],["周二","12.15","交商店上传包","253 · 内测链接","cluster"],["周三","12.16","复查问题和广告","255 问题单 · 39 支复评","ua"],["周四","12.17","团队试玩新包","265 加速测试 · 25 项问题","qa"],["周五","12.18","等早会纪要","待归档","next"]]}</script>
+  <script id="report-docs" type="application/json">{}</script>
+  <script>'use strict';
+const $ = selector => document.querySelector(selector);
+const data = JSON.parse($('#report-data').textContent);
+const texts = JSON.parse($('#report-docs').textContent);
+const modules = Object.fromEntries(data.modules.map(m => [m.id, m]));
+const pages = [['overview','本周概览'], ['delta','周增量对比'], ...['qa','production','art','ua','design','cluster'].map(id=>[id,modules[id].title]), ['next','下一步']];
+const refs = new Map();
+const entries = data.modules.flatMap(m => m.items.map(item => ({module:m, item})));
+const escapeText = text => String(text ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const preview = $('#preview');
+const finder = $('#finder');
+let active = 0;
+let playing;
+function register(ref) {
+  if (!ref.url) throw Error('缺少资料地址 ' + ref.path);
+  const key = String(refs.size);
+  refs.set(key,ref);
+  return key;
+}
+function refLink(ref) {
+  const inline = texts[ref.path] || /\.(mp4|jpg|gif|png|webp|jpeg)$/i.test(ref.path);
+  const action = inline ? `data-open="${register(ref)}"` : '';
+  return `<a class="ref" href="${escapeText(ref.url)}" ${action} target="_blank" rel="noopener">${escapeText(ref.label)} ↗</a>`;
+}
+function original(ref, label='打开文件') {
+  return `<a href="${escapeText(ref.url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+}
+function record(item) {
+  const links = [...item.deliverables, ...item.evidence];
+  return `<article id="item-${item.id}" class="record">
+    <div><small class="status ${item.status}">${escapeText(item.badge)}</small><b>${escapeText(item.title)}</b></div>
+    <p>${escapeText(item.summary)} ${escapeText(item.note)}</p>
+    <div class="links">${links.map(refLink).join('')}</div></article>`;
+}
+function receipts(items,m,extra='') {
+  const who=m?`<p class="roles"><b>分工</b> · ${escapeText(m.roles)}</p>`:'';
+  return `<details class="receipts"><summary>交付物与验收记录 <span>${items.length} 项</span></summary>
+    ${who}${items.map(record).join('')}${extra?`<div class="supplement">${extra}</div>`:''}</details>`;
+}
+function cover(scene, index) {
+  const asset = modules[scene.module].media[scene.video ?? scene.index];
+  const coverImage = scene.panels ? '<span class="triptych">'+scene.panels.map(i=>`<img alt="" src="${modules[scene.module].media[i].url}">`).join('')+'</span>' :
+    `<img src="${asset.poster_url || asset.url}" alt="${escapeText(scene.title)}">`;
+  const action=scene.target?`data-target="${scene.target}"`:`data-open="${register({...asset,initial:scene.cue})}"`;
+  return `<button class="cover cover-${index}" ${action} aria-label="查看${escapeText(scene.title)}">
+    ${coverImage}
+    <span class="cover-control" aria-hidden="true">${asset.type==='video'?'▶':'↗'}</span>
+    <span class="cover-copy"><b>${escapeText(scene.title)}</b><small>${escapeText(scene.caption)}</small></span>
+  </button>`;
+}
+function overview() {
+  const steps = data.executive.readiness.map(step => `<a class="step ${step.tone}" href="#${step.target}">
+    <span class="dot">${step.tone==='done'?'✓':''}</span><strong>${escapeText(step.title)}</strong><small>${escapeText(step.text)}</small></a>`).join('');
+  return `<div class="headline">
+      <div><h1>${escapeText(data.lead)}</h1><p>${escapeText(data.summary)}</p></div>
+      <div class="edition"><b>${escapeText(data.period)}</b><small>${escapeText(data.cutoff)}</small></div>
+    </div>
+    <div class="covers">${data.executive.scenes.map(cover).join('')}</div>
+    <div class="quick-links">${data.executive.quick.map(([id,topic,value])=>`<a href="${id==='review'?escapeText(modules.ua.items.find(i=>i.id==='ua-shapes').deliverables[0].url):'#'+id}" ${id==='review'?'target="_blank" rel="noopener"':''}><b>${escapeText(topic)}</b>${escapeText(value)} <span>→</span></a>`).join('')}</div>
+    <section class="road"><div class="row"><h2>上线进度</h2><a href="#qa">查看测试结果 →</a></div>
+      <div class="steps">${steps}</div>
+    </section>`;
+}
+function heading(title,kicker) {
+  return `<div class="heading"><span>${escapeText(kicker)}</span><h1>${escapeText(title)}</h1></div>`;
+}
+function film(asset) {
+  return `<video src="${asset.url}" ${asset.poster_url?`poster="${asset.poster_url}"`:''} controls playsinline preload="none" aria-label="${escapeText(asset.label)}"></video>`;
+}
+function card(asset) {
+  const key = register(asset);
+  const type = asset.type;
+  const label = escapeText(asset.label);
+  const inside = type==='image'
+    ? `<button class="zoom" data-open="${key}" aria-label="放大${label}"><img loading="lazy" src="${asset.url}" alt="${label}"><span>↗</span></button>`
+    : film(asset);
+  return `<figure class="${asset.shape}">
+      <div class="frame">${inside}</div>
+      <figcaption><small>${escapeText(asset.shortStatus || asset.status)}${type==='video'?` · ${asset.seconds} 秒`:''}</small>
+        <strong>${label}</strong>
+        ${asset.caption?`<p>${escapeText(asset.caption)}</p>`:''}
+        ${chapters(asset)}
+        ${type==='video'?`<div class="links"><button data-open="${key}" class="ref">放大播放</button>${original(asset,'影片')}</div>`:''}
+      </figcaption></figure>`;
+}
+function chapters(asset) {
+  if(!asset.chapters)return '';
+  return '<div class="chapters">'+asset.chapters.map(([time,caption])=>`<button data-cue="${time}">${escapeText(caption)}</button>`).join('')+'</div>';
+}
+function comparison(before,after) {
+  return `<div class="wipe">
+      <img src="${after.url}" alt="Sammy 营业后">
+      <img class="left-frame" src="${before.url}" alt="Sammy 装修前">
+      <div class="line"><span>↔</span></div>
+      <input type="range" min="0" max="100" value="45" aria-label="调整装修前后比例"></div>
+      <div class="row split-labels">${refLink(before)}<span>12/17 · 场景签收稿</span>${refLink(after)}</div>`;
+}
+function groupView(m,group) {
+  const assets = group.indices.map(i=>m.media[i]);
+  if(group.layout==='demo')return demo(m,assets[0]);
+  const body = group.layout==='wipe' ? comparison(...assets) :
+    `<div class="grid ${group.layout}">${assets.map(card).join('')}</div>`;
+  return `<section class="group">${group.title?`<h2>${escapeText(group.title)}</h2>`:''}${body}</section>`;
+}
+function demo(m,asset) {
+  const key=register(asset);
+  const receipt=m.items.find(i=>i.id==='art-builder');
+  const desk=m.items.find(i=>i.id==='art-export');
+  return `<section class="demo">
+    <div class="live"><div class="frame">${film(asset)}</div>${chapters(asset)}</div>
+    <div class="demo-copy"><small>场景搭建师 · 自动地编</small>
+      <h2>灯塔海阁</h2><div class="numbers"><b>157 <span>件</span></b>→<b>22 <span>组</span></b></div>
+      <p>清场 → 摆桌椅 → 搭二楼</p>
+      <small>${escapeText(asset.status)}<br>独立工具样例 · 未进关卡</small>
+      <div class="links"><button data-open="${key}" class="ref">放大播放</button>${original(asset,'影片')}${refLink(desk.deliverables[0])}${refLink(receipt.evidence[0])}</div>
+    </div></section>`;
+}
+function plans(m) {
+  return `<section class="planner"><div class="row"><h2>潮汐盛宴 · 143 件物品，三种分组</h2>
+    <div class="choices">${m.planner.map(plan=>`<button data-plan="${plan.n}" aria-pressed="${plan.n===18}">${plan.n} 组</button>`).join('')}</div></div>
+    <div class="plan-now" aria-live="polite">${planView(m,18)}</div>
+    <div class="row"><small>每段一组 · 宽度代表件数 · 无遗漏或重复</small>
+    <button class="ref" data-record="art-plans">查看分组验收 ↗</button></div></section>`;
+}
+function planView(m,number) {
+  const plan=m.planner.find(p=>p.n===number);
+  const segments=plan.parts.map(([title,count],i)=>`<span class="color-${i%4}" style="flex:${count}" title="${escapeText(title)} · ${count} 件">${count>=5?count:''}</span>`).join('');
+  return `<p>${escapeText(plan.note)}</p><div class="segments">${segments}</div>`;
+}
+function milestones(m) {
+  const badges=m.milestones.map(([title,note,id])=>`<button data-record="${id}">
+    <b><i class="approval">✓</i> ${escapeText(title)}</b><span>${escapeText(note)} ↗</span></button>`).join('');
+  return `<section class="milestones"><div>${badges}</div><small>${escapeText(m.milestoneNote)}</small></section>`;
+}
+function soundtrack(m) {
+  const record=m.items.find(i=>i.id===m.soundtrack.record);
+  const clip=record.deliverables[0];
+  return `<section class="soundtrack"><div><h2>${escapeText(m.soundtrack.title)}</h2><small>${escapeText(m.soundtrack.note)}</small></div>
+    <audio controls preload="none" aria-label="${escapeText(clip.label)}" src="${clip.url}"></audio>
+    <div class="links">${original(clip,'原曲')}<button class="ref" data-record="${record.id}">看更新记录 ↗</button></div></section>`;
+}
+function board(m) {
+  return `<div class="matrix"><div class="matrix-row header-row"><span>包号</span><span>用途</span><span>这次核实了什么</span><span>现在的进度</span></div>
+    ${m.matrix.map(([number,kind,description,result,tone,id])=>`<button class="matrix-row" data-record="${id}">
+      <strong>${number}</strong><b>${escapeText(kind)}</b><span>${escapeText(description)}</span><em class="${tone}">${escapeText(result)} ↗</em>
+    </button>`).join('')}</div>`;
+}
+function tally(m) {
+  const total = m.bars.reduce((n,entry)=>n+entry[1],0);
+  const description = m.id==='art'?'3 家店 · 36 组座位复查':'20 支广告 · 评审建议';
+  const label = m.id==='art'?'组':'支';
+  const links = m.id==='ua'?'<small>首测名单待定</small>':'';
+  return `<section class="tally"><div class="row"><h2>${description}</h2>${links}</div>
+    <div aria-hidden="true" class="bar">${m.bars.map(([,n],i)=>`<span class="color-${i}" style="width:${100*n/total}%"></span>`).join('')}</div>
+    <div class="legend">${m.bars.map(([title,n],i)=>`<span><i class="color-${i}"></i>${escapeText(title)} <b>${n} ${label}</b></span>`).join('')}</div>
+  </section>`;
+}
+function timeline(days) {
+  return `<ol class="timeline">${days.map(([time,title,action,record])=>`<li><small>${escapeText(time)}</small><b>${escapeText(title)}</b><p>${escapeText(action)}</p>${record?`<button class="ref" data-record="${record}">看记录 ↗</button>`:''}</li>`).join('')}</ol>`;
+}
+function workflow(m) {
+  const groups=m.media_groups.filter(g=>!['weekly','cover'].includes(g.layout)&&!(m.id==='production'&&g.indices.includes(3)));
+  const render=g=>groupView(m,g)+(g.showBars?tally(m):'')+(g.showSound?soundtrack(m):'');
+  const feature=groups.filter(g=>g.placement!=='evidence').map(render).join('');
+  const more=groups.filter(g=>g.placement==='evidence').map(render).join('');
+  const qa=m.id==='qa', ua=m.id==='ua';
+  const results=qa?`<section class="counts">${m.metrics.map(([num,title,note])=>`<button data-record="qa-265-checks"><strong>${num}</strong><div><b>${title} ↗</b><p>${note}</p></div></button>`).join('')}
+    <div><b>模拟器加速测试</b><p>33 个游戏日 · 84 项装修</p></div></section>`:'';
+  const actions=ua?refLink(m.items.find(r=>r.id==='ua-shapes').deliverables[0]):
+    qa?'<button class="ref" data-record="qa-play-review">Google Play 进度 ↗</button>':
+    m.id==='production'?'<a class="ref" href="#delta">二合操作对照 →</a>':'';
+  const summary=`<div class="scope"><span><i></i>${escapeText(m.highlights[0].text)}</span>${actions}</div>`;
+  const records=m.items.filter(i=>!['week-pair','dev-board','dev-six'].includes(i.id));
+  const supporting=(qa?'<h2>各版本测试范围</h2>'+board(m)+'<h2 class="play-label">Google Play 送审进度</h2>'+timeline(m.play):'')+
+      (m.id==='art'?plans(m):'')+more;
+  return heading(m.headline,m.title)+summary+results+feature+(m.milestones?milestones(m):'')+
+    (m.relay?timeline(m.relay):'')+receipts(records,m,supporting);
+}
+function delta() {
+  const prod=modules.production;
+  const group=prod.media_groups.find(g=>g.layout==='weekly');
+  const find=id=>prod.items.find(i=>i.id===id);
+  const pair=find('week-pair');
+  return '<div class="delta-head">'+heading('二合操作 · 改前与改后','周增量对比 · 12/17 同日电脑实录 · 左改前 / 右改后')+
+    '<button class="board-jump" id="jump-week">两周棋盘与餐厅 ↓</button></div>'+
+    `<section class="group feel" id="feel"><div class="grid duo">${[3,4].map(i=>card(prod.media[i])).join('')}</div></section>
+    <section id="week"><div class="row"><h2>上周与本周</h2><small>同一入口 · 左上周 / 右本周</small></div>
+    ${groupView(prod,{...group,title:''})}
+    <div class="row comparison-source"><p>${escapeText(pair.summary)}</p><div class="links">${pair.deliverables.map(refLink).join('')}</div></div></section>`+
+    receipts([find('dev-board'),find('dev-six'),pair],{roles:'开发调整棋盘操作 · Codex 按 animaltown-client-code-review 复查。电脑实录，手机包另验。'});
+}
+function next() {
+  return heading(data.nextTitle,'下一步 · 12/17 早会') +
+    `<div class="goals">${data.next.map(step=>`<article><small>${escapeText(step.when)}</small>
+      <h2>${escapeText(step.title)}</h2><b>${escapeText(step.owner)}</b><p>${escapeText(step.text)}</p>${refLink(step.source)}</article>`).join('')}</div>
+      <details class="receipts"><summary>本周时间轴</summary>${timeline(data.days.map(([weekday,date,title,action])=>[date+' '+weekday,title,action]))}</details>
+      <p class="footnote">${escapeText(data.nextIntro)}</p>`;
+}
+function stopVideos(container=document) {
+  container.querySelectorAll('video,audio').forEach(v=>v.pause());
+}
+function renderPage() {
+  stopVideos();
+  refs.clear();
+  const id=location.hash.slice(1);
+  active=Math.max(0,pages.findIndex(page=>page[0]===id));
+  const current=pages[active][0];
+  $('main').id=current;
+  $('main').innerHTML=current==='overview'?overview():current==='delta'?delta():current==='next'?next():workflow(modules[current]);
+  $('nav').innerHTML=pages.map(([id,label],index)=>`<a href="#${id}" ${index===active?'aria-current="page"':''}>${escapeText(label)}</a>`).join('');
+  const link=$('nav [aria-current]');
+  $('nav').scrollLeft=link.offsetLeft-$('nav').offsetLeft-20;
+  $('#counter').textContent=`${active+1} / ${pages.length}`;
+  $('#prev').disabled=active===0;
+  $('#next-page').disabled=active===pages.length-1;
+  $('#source').innerHTML=refLink(data.source)+refLink(data.verification);
+  window.scrollTo(0,0);
+}
+function navigate(direction) {
+  const page=pages[active+direction];
+  if(page)location.hash=page[0];
+}
+function reveal(id) {
+  const entry=entries.find(e=>e.item.id===id);
+  if (!entry) return;
+  const target=['week-pair','dev-board','dev-six'].includes(id)?'delta':entry.module.id;
+  function scroll() {
+    const record=$('#item-'+id);
+    record.closest('details').open=true;
+    record.scrollIntoView({block:'center'});
+    record.classList.add('selected');
+    setTimeout(()=>record.classList.remove('selected'),1800);
+  }
+  if($('main').id===target)scroll();
+  else {
+    window.addEventListener('hashchange',scroll,{once:true});
+    location.hash=target;
+  }
+}
+function documentPreview(ref) {
+  const pre=document.createElement('pre');
+  const text=texts[ref.path];
+  const pattern=/\[([^\]\n]+)\]\(([^)\n]+)\)/g;
+  let pos=0;
+  for(const match of text.matchAll(pattern)) {
+    const [,title,path]=match;
+    if(!/^(?:https?:\/\/[^\s]+|[^:#/\\][^:\\]*)$/i.test(path))continue;
+    const url=new URL(path,new URL(ref.url,location.href));
+    if(!['https:','http:','file:'].includes(url.protocol))continue;
+    pre.append(text.slice(pos,match.index));
+    const a=document.createElement('a');
+    a.textContent=title+' ↗';
+    a.target='_blank';
+    a.rel='noopener';
+    a.href=url;
+    pre.append(a);
+    pos=match.index+match[0].length;
+  }
+  pre.append(text.slice(pos));
+  return pre;
+}
+function display(ref) {
+  stopVideos();
+  $('#preview-label').textContent=ref.label;
+  const isFilm=ref.path.endsWith('.mp4');
+  const isText=typeof texts[ref.path]==='string';
+  const body=$('#preview-body');
+  if(isText) {
+    body.replaceChildren(documentPreview(ref));
+  } else {
+    body.innerHTML=isFilm?film(ref):`<img alt="${escapeText(ref.label)}" src="${ref.url}">`;
+  }
+  $('#preview-info').innerHTML=`<span>${escapeText([ref.status,ref.caption].filter(Boolean).join(' · '))}</span>${chapters(ref)}
+    <div class="links">${original(ref)}<a href="${ref.url}" download>下载</a></div>`;
+  preview.showModal();
+  body.scrollTop=0;
+  if(isFilm){const v=body.querySelector('video');if(ref.initial)v.currentTime=ref.initial;v.play().catch(()=>{});}
+}
+function search() {
+  const query=$('input[type=search]').value.trim().toLowerCase();
+  const status=$('select').value;
+  const found=entries.filter(({module:m,item:i})=>(!status||i.status===status)&&
+    [m.title,m.roles,i.title,i.badge,i.summary,i.note,...i.evidence.map(r=>r.label)].join(' ').toLowerCase().includes(query));
+  $('#matches').innerHTML=found.map(({module:m,item:i})=>`<button data-record="${i.id}"><small>${escapeText(m.title)}</small><b>${escapeText(i.title)}</b><span>${escapeText(i.badge)} ↗</span></button>`).join('')||'<p>没有匹配的记录，换个关键词试试。</p>';
+}
+function present(enable) {
+  document.body.classList.toggle('presenting',enable);
+  $('#present').textContent=enable?'退出汇报':'开始汇报 ↗';
+  window.scrollTo(0,0);
+}
+document.addEventListener('input',event=>{
+  if(event.target.type==='range')event.target.closest('.wipe').style.setProperty('--cut',event.target.value+'%');
+  if(finder.contains(event.target))search();
+});
+document.addEventListener('click',event=>{
+  const el=event.target.closest('button,a');
+  if(!el) return;
+  if(el.dataset.target){location.hash=el.dataset.target;return;}
+  if(el.hasAttribute('data-open')) {
+    event.preventDefault();
+    display(refs.get(el.dataset.open));
+  } else if(el.id==='jump-week') {
+    $('#week').scrollIntoView({block:'start'});
+    $('#week button').focus({preventScroll:true});
+  } else if(el.hasAttribute('data-cue')) {
+    el.closest('.chapters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    const video=el.closest('figure,dialog,.demo').querySelector('video');
+    video.currentTime=Number(el.dataset.cue);
+    video.play().catch(()=>{});
+  } else if(el.hasAttribute('data-plan')) {
+    document.querySelectorAll('[data-plan]').forEach(button=>button.setAttribute('aria-pressed',String(el===button)));
+    $('.plan-now').innerHTML=planView(modules.art,Number(el.dataset.plan));
+  } else if(el.hasAttribute('data-record')) {
+    if(finder.open)finder.close();
+    reveal(el.dataset.record);
+  } else if(el.hasAttribute('data-close'))el.closest('dialog').close();
+  else if(el.id==='prev')navigate(-1);
+  else if(el.id==='next-page')navigate(1);
+  else if(el.id==='lookup') {
+    stopVideos();
+    search();
+    finder.showModal();
+    $('input[type=search]').focus();
+  } else if(el.id==='reset') {
+    $('input[type=search]').value='';
+    $('select').value='';
+    search();
+  } else if(el.id==='present')present(!document.body.classList.contains('presenting'));
+});
+document.addEventListener('toggle',e=>{if(e.target.matches('details.receipts')&&!e.target.open)stopVideos(e.target);},true);
+document.addEventListener('play',e=>{
+  if(playing && playing!==e.target)playing.pause();
+  playing=e.target;
+},true);
+document.addEventListener('error',e=>{
+  if(e.target.tagName!=='VIDEO'||!e.target.isConnected)return;
+  const holder=e.target.parentElement;
+  if(holder.querySelector('.retry'))return;
+  const retry=document.createElement('button');
+  retry.className='retry';
+  retry.textContent='视频加载失败，点击重试';
+  retry.onclick=()=>{retry.remove();e.target.load();e.target.play().catch(()=>{});};
+  holder.append(retry);
+},true);
+preview.addEventListener('close',()=>{
+  stopVideos(preview);
+  $('#preview-body').replaceChildren();
+});
+document.addEventListener('keydown',event=>{
+  if(preview.open||finder.open||event.target.matches('input,select,textarea,video,audio')||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowRight')navigate(1);
+  if(event.key==='ArrowLeft')navigate(-1);
+  if(event.key==='Escape')present(false);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVideos();});
+window.addEventListener('hashchange',renderPage);
+$('#brand').src=modules.ua.media.find(asset=>asset.path.endsWith('/I7.png')||asset.label==='应用图标').url;
+renderPage();
+</script>
+</body>
+</html>

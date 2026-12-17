@@ -386,6 +386,14 @@ body:has(dialog[open]){overflow:hidden}
 #art .wipe{max-height:none}
 }
 
+#handoff,#plan{margin-top:24px;scroll-margin-top:106px}
+#handoff{border-top:1px solid var(--line);padding-top:20px}
+#plan .heading{margin-top:0}
+@media(max-width:660px){
+  nav.wrap{justify-content:space-between;gap:6px}
+  nav a{font-size:clamp(12px,3.35vw,14px)}
+}
+
 .grid.one{grid-template-columns:minmax(0,540px);justify-content:center}.grid.one .frame{height:55vh}
 .archive-link{font-size:14px;white-space:nowrap;color:var(--green)}
 @media(max-width:600px){.archive-link{font-size:12px}.topline .identity span{display:none}.topline .controls{gap:6px}.topline .controls button{padding:8px}.topline{gap:6px}}
@@ -437,7 +445,10 @@ const $ = selector => document.querySelector(selector);
 const data = JSON.parse($('#report-data').textContent);
 const texts = JSON.parse($('#report-docs').textContent);
 const modules = Object.fromEntries(data.modules.map(m => [m.id, m]));
-const pages = [['overview','本周概览'], ['delta','周增量对比'], ...['qa','production','art','ua','design','cluster'].map(id=>[id,modules[id].title]), ['next','下一步']];
+const pages = [
+  ['overview','概览'], ['delta','增量对比'], ['design','设计'], ['art','美术'],
+  ['production','制作'], ['qa','QA'], ['ua','UA运营']
+];
 const refs = new Map();
 const entries = data.modules.flatMap(m => m.items.map(item => ({module:m, item})));
 const escapeText = text => String(text ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -466,9 +477,9 @@ function record(item) {
     <p>${escapeText(item.summary)} ${escapeText(item.note)}</p>
     <div class="links">${links.map(refLink).join('')}</div></article>`;
 }
-function receipts(items,m,extra='') {
+function receipts(items,m,extra='',additional=0) {
   const who=m?`<p class="roles"><b>分工</b> · ${escapeText(m.roles)}</p>`:'';
-  return `<details class="receipts"><summary>交付物与验收记录 <span>${items.length} 项</span></summary>
+  return `<details class="receipts"><summary>交付物与验收记录 <span>${items.length+additional} 项</span></summary>
     ${who}${items.map(record).join('')}${extra?`<div class="supplement">${extra}</div>`:''}</details>`;
 }
 function cover(scene, index) {
@@ -491,7 +502,7 @@ function overview() {
     </div>
     <div class="covers">${data.executive.scenes.map(cover).join('')}</div>
     <div class="quick-links">${data.executive.quick.map(([id,topic,value])=>`<a href="${id==='review'?escapeText(modules.ua.items.find(i=>i.id==='ua-shapes').deliverables[0].url):'#'+id}" ${id==='review'?'target="_blank" rel="noopener"':''}><b>${escapeText(topic)}</b>${escapeText(value)} <span>→</span></a>`).join('')}</div>
-    <section class="road"><div class="row"><h2>上线进度</h2><a href="#qa">查看测试结果 →</a></div>
+    <section class="road"><div class="row"><h2>上线进度</h2><div class="links"><a href="#qa">测试结果 →</a><a id="plan-link" href="${location.hash==='#next'?'#overview':'#next'}" aria-expanded="${location.hash==='#next'}">${location.hash==='#next'?'收起计划 ↑':'下一步 ↓'}</a></div></div>
       <div class="steps">${steps}</div>
     </section>`;
 }
@@ -592,6 +603,13 @@ function tally(m) {
 function timeline(days) {
   return `<ol class="timeline">${days.map(([time,title,action,record])=>`<li><small>${escapeText(time)}</small><b>${escapeText(title)}</b><p>${escapeText(action)}</p>${record?`<button class="ref" data-record="${record}">看记录 ↗</button>`:''}</li>`).join('')}</ol>`;
 }
+function handoff() {
+  const m=modules.cluster;
+  if (!m) return '';
+  return `<section id="handoff"><h2>跨工作站交付记录</h2>
+    <p class="roles">${escapeText(m.roles)}</p>${m.items.map(record).join('')}
+    ${m.media_groups.map(g=>groupView(m,g)).join('')}${m.relay?timeline(m.relay):''}</section>`;
+}
 function workflow(m) {
   const groups=m.media_groups.filter(g=>!['weekly','cover'].includes(g.layout)&&!(m.id==='production'&&g.indices.includes(3)));
   const render=g=>groupView(m,g)+(g.showBars?tally(m):'')+(g.showSound?soundtrack(m):'');
@@ -606,9 +624,9 @@ function workflow(m) {
   const summary=`<div class="scope"><span><i></i>${escapeText(m.highlights[0].text)}</span>${actions}</div>`;
   const records=m.items.filter(i=>!['week-pair','dev-board','dev-six'].includes(i.id));
   const supporting=(qa?'<h2>各版本测试范围</h2>'+board(m)+'<h2 class="play-label">Google Play 送审进度</h2>'+timeline(m.play):'')+
-      (m.id==='art'?plans(m):'')+more;
+      (m.id==='art'?plans(m):'')+more+(m.id==='production'?handoff():'');
   return heading(m.headline,m.title)+summary+results+feature+(m.milestones?milestones(m):'')+
-    (m.relay?timeline(m.relay):'')+receipts(records,m,supporting);
+    (m.relay?timeline(m.relay):'')+receipts(records,m,supporting,m.id==='production'?(modules.cluster?.items.length || 0):0);
 }
 function delta() {
   const prod=modules.production;
@@ -637,10 +655,11 @@ function renderPage() {
   stopVideos();
   refs.clear();
   const id=location.hash.slice(1);
-  active=Math.max(0,pages.findIndex(page=>page[0]===id));
+  const tab=id==='cluster'?'production':id==='next'?'overview':id;
+  active=Math.max(0,pages.findIndex(page=>page[0]===tab));
   const current=pages[active][0];
   $('main').id=current;
-  $('main').innerHTML=current==='overview'?overview():current==='delta'?delta():current==='next'?next():workflow(modules[current]);
+  $('main').innerHTML=current==='overview'?overview()+(id==='next'?`<section id="plan">${next()}</section>`:''):current==='delta'?delta():workflow(modules[current]);
   $('nav').innerHTML=pages.map(([id,label],index)=>`<a href="#${id}" ${index===active?'aria-current="page"':''}>${escapeText(label)}</a>`).join('');
   const link=$('nav [aria-current]');
   $('nav').scrollLeft=link.offsetLeft-$('nav').offsetLeft-20;
@@ -648,7 +667,12 @@ function renderPage() {
   $('#prev').disabled=active===0;
   $('#next-page').disabled=active===pages.length-1;
   $('#source').innerHTML=refLink(data.source)+refLink(data.verification);
-  window.scrollTo(0,0);
+  const section=id==='cluster'?$('#handoff'):id==='next'?$('#plan'):null;
+  if(section){
+    const container=section.closest('details');
+    if(container)container.open=true;
+    section.scrollIntoView({block:'start'});
+  }else window.scrollTo(0,0);
 }
 function navigate(direction) {
   const page=pages[active+direction];
@@ -657,7 +681,7 @@ function navigate(direction) {
 function reveal(id) {
   const entry=entries.find(e=>e.item.id===id);
   if (!entry) return;
-  const target=['week-pair','dev-board','dev-six'].includes(id)?'delta':entry.module.id;
+  const target=['week-pair','dev-board','dev-six'].includes(id)?'delta':entry.module.id==='cluster'?'production':entry.module.id;
   function scroll() {
     const record=$('#item-'+id);
     record.closest('details').open=true;
