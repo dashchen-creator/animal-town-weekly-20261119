@@ -6,6 +6,10 @@
       "versions": [
         {
           "file": "week-2026-12-21.html",
+          "sha256": "eb7fc8021db437316f8eb58c1616e32a5fddc1e67cb8beac7c87867d8383a2eb"
+        },
+        {
+          "file": "week-2026-12-21-2b2071dc17b5.html",
           "sha256": "2b2071dc17b5057d1d2ec7461f12bb0f54f1820a6e91f530001b6d962cf60e03"
         },
         {
