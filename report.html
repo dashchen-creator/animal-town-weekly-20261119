@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动物美食城 · 项目周报 | 12.28 — 12.31</title>
+  <style>:root{--paper:#f6f7f3;--ink:#152f2e;--sub:#526862;--green:#126953;--line:#dce4dc;--amber:#a75010;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,figure,ol{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;transition:background .16s,color .16s}
+button{border:0;background:none;padding:0}
+button:disabled{opacity:.4;cursor:default}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8826;outline-offset:3px}
+button:hover:not(:disabled){color:var(--green)}
+.wrap{width:min(1380px,91vw);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.topline,.identity,.controls,.row,footer,.links,.legend,.dialog-head,#preview-info,.searchline,.comparison-source{display:flex;align-items:center;gap:12px}
+.topline,.row,footer,.dialog-head,#preview-info,.comparison-source{justify-content:space-between}
+.topline{height:68px}
+.identity{letter-spacing:.01em;color:var(--ink);font-size:19px}
+.identity:hover,nav a:hover,.step:hover{text-decoration:none}
+.identity img{width:40px;height:40px;border-radius:11px}
+.identity span{border-left:1px solid #ccd7cf;padding-left:14px;font-size:14px;color:var(--sub)}
+.controls button,.searchline button{background:white;padding:8px 17px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.controls .primary{color:white;border-color:#135f50;background:#135f50}
+.controls button:hover:not(:disabled),.searchline button:hover{background:#e5f2e9}
+.controls .primary:hover:not(:disabled){background:#084439;color:white}
+nav{display:flex;gap:clamp(14px,2.1vw,40px);overflow:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;position:relative;font-size:14px;line-height:44px;color:var(--sub);font-weight:550;border-bottom:3px solid transparent}
+nav a[aria-current],nav a:hover{color:var(--green);border-color:var(--green)}
+main{padding-top:clamp(20px,3vh,36px)}
+h1{font-size:clamp(27px,2.55vw,40px);letter-spacing:-.035em;line-height:1.28;font-weight:750;text-wrap:balance}
+h2{font-size:20px;line-height:1.45;letter-spacing:-.02em}
+p{color:var(--sub);line-height:1.75}
+.headline{display:flex;justify-content:space-between;align-items:center;gap:32px;margin:0 0 clamp(16px,2.6vh,26px)}
+.headline p{margin-top:9px;font-size:clamp(14px,1.05vw,16px)}
+.edition{display:grid;gap:5px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.edition b{font-size:16px}
+small{font-size:13px;color:var(--sub)}
+.covers{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:16px;height:clamp(248px,35vh,410px)}
+.cover{position:relative;isolation:isolate;border-radius:var(--radius);overflow:hidden;background:#1e5144;text-align:left;box-shadow:0 4px 10px #24352e0b}
+.cover img,.cover::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.triptych{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2px;background:#fff9}
+.triptych img{position:static;min-width:0;min-height:0;object-position:50% 66%}
+.cover-1 img{object-position:50% 13%}
+.cover-2 img{object-position:50% 85%}
+.cover::after{content:"";z-index:-1;background:linear-gradient(0deg,rgba(9,32,27,.97),rgba(9,32,27,.78) 12%,transparent 49%)}
+.cover:hover>img{transform:scale(1.04)}
+.cover-control{display:grid;place-items:center;position:absolute;top:14px;right:14px;background:#0c241eaa;border:1px solid #fff7;color:white;border-radius:50%;width:39px;height:39px;font-size:16px;backdrop-filter:blur(5px)}
+.cover-copy{display:grid;gap:2px;position:absolute;inset:auto 21px 17px;color:white}
+.cover-copy b{font-size:clamp(17px,1.42vw,22px);letter-spacing:-.015em}
+.cover-copy small{font-size:14px;color:#ebf4f0}
+.road,.tally,.receipts,.matrix,.explain,.goals article,.timeline,.comparison-source{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.road{margin-top:18px;padding:19px 26px 23px}
+.road h2{font-size:18px}
+.row a,.links,.links button,.ref,#source{font-size:13px;color:var(--green);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:16px}
+.step{position:relative;display:grid;justify-items:start;align-items:start;align-content:start;gap:4px;color:var(--ink);padding-right:10px}
+.step:not(:last-child)::before{content:"";position:absolute;left:12px;top:11px;width:100%;height:3px;background:#dfe6e1}
+.step.done::before{background:#419a79}
+.dot{display:grid;place-items:center;position:relative;width:24px;height:24px;color:white;border:3px solid #cdd8d1;background:white;border-radius:50%;margin-bottom:3px;box-shadow:0 0 0 4px white;font:bold 15px/1 Arial}
+.step.done .dot{background:var(--green);border-color:var(--green)}
+.step.active .dot{background:#db7a28;border:5px solid #ffe5c1;outline:1px solid #e5802e}
+.step.active strong,.active em,em.active{color:var(--amber)}
+.step:hover strong{text-decoration:underline}
+.step small{font-size:13px;line-height:1.5}
+.step.pending{color:#50635e}
+footer{padding:22px 0 30px;flex-wrap:wrap}
+footer .controls button{padding:5px 15px;font-size:17px}
+#counter{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+#source{display:flex;gap:20px;flex-wrap:wrap}
+.heading{margin-bottom:23px}
+.heading>span{display:block;font-weight:650;font-size:14px;color:var(--green);margin-bottom:8px}
+.heading h1{font-size:clamp(27px,2.3vw,36px)}
+.group{margin:0 0 26px}
+.group h2{margin-bottom:12px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.duo,.grid.weekly,.grid.brand,.goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.grid.brand{grid-template-columns:1fr 2fr}
+figure{overflow:hidden;display:flex;flex-direction:column;min-width:0;border-radius:var(--radius);background:white;border:1px solid var(--line)}
+.frame{background:#ebefea;display:grid;position:relative;place-items:center;height:clamp(260px,41vh,450px);overflow:hidden}
+.frame video,.zoom,.zoom img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}
+.frame video{position:absolute;inset:0;background:#162b28}
+.zoom{position:absolute;inset:0;border:0}
+.zoom span{display:grid;place-items:center;position:absolute;top:12px;right:12px;font-size:16px;border-radius:50%;width:32px;height:32px;background:#fff;color:#145749;box-shadow:0 1px 6px #263e331c}
+.zoom:hover span{background:var(--green);color:white}
+.frame:has(.retry){display:flex;align-items:center;justify-content:center}
+.retry{z-index:1;background:#fff;padding:8px 12px;border-radius:8px}
+figcaption{padding:15px 19px 18px;display:flex;flex-direction:column;flex:1;align-items:start;gap:5px}
+figcaption strong{font-size:18px;line-height:1.45}
+figcaption p,.explain p,.goals p,.record p,.comparison-source p,.timeline p,.footnote{font-size:14px}
+figcaption small{color:var(--green);font-weight:600}
+figcaption .links{margin-top:auto;padding-top:8px}
+.links{gap:8px 18px;flex-wrap:wrap}
+.links button:hover{text-decoration:underline}
+.grid.five .frame{height:auto;aspect-ratio:9/16}
+.grid.five figcaption{padding:12px 14px}
+.grid.five small{font-size:12px}
+.grid.five strong{font-size:16px}
+.grid.brand .frame{height:clamp(210px,22vw,360px)}
+.grid.brand .frame img{padding:12px}
+.grid.weekly .frame{height:clamp(330px,51vh,560px);background:#e3eae5}
+.grid.duo figure{display:grid;grid-template-columns:46% 54%;align-items:center}
+.grid.duo .frame{height:auto;aspect-ratio:9/16}
+.grid.duo figcaption{padding:20px;gap:14px}
+.wipe{--cut:45%;position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:18px;max-width:900px;margin:auto}
+.wipe img,.wipe input,.line{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0}
+.wipe input{opacity:0;cursor:ew-resize}
+.wipe:focus-within{outline:3px solid #de8629}
+.wipe .left-frame{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.line{display:grid;place-items:center;left:var(--cut);width:3px;box-shadow:0 0 6px #152f2e77;background:white}
+.line span{display:grid;position:absolute;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px;background:#fff;box-shadow:0 3px 12px #0c261833}
+.split-labels{max-width:900px;margin:10px auto;font-size:14px}
+.split-labels span{color:var(--sub);font-size:13px}
+.tally,.comparison-source{padding:22px 26px;margin:20px 0}
+.bar,.legend{display:flex;gap:4px}
+.bar{height:15px;border-radius:5px;overflow:hidden;margin:18px 0 14px}
+.legend{gap:24px;flex-wrap:wrap;font-size:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.color-0{background:#13795c}.color-1{background:#56a999}.color-2{background:#6a90ac}.color-3{background:#db9950}.color-4{background:#a9b1b1}
+.explain,.goals{display:grid;gap:24px}
+.explain{grid-template-columns:repeat(3,1fr);padding:22px 26px;margin:24px 0}
+.explain h2{font-size:16px;margin-bottom:6px}
+.explain div:last-child h2{color:var(--amber)}
+.goals{gap:15px}
+.goals article{padding:24px}
+.goals h2{margin:6px 0}
+.goals b{font-size:14px;color:var(--green)}
+.goals p{margin:7px 0 10px}
+.footnote{margin-top:18px}
+.receipts summary{padding:17px 23px;font-weight:650;cursor:pointer}
+.receipts summary span{font-weight:normal;color:var(--sub);margin-left:6px;font-size:13px}
+.record{border-top:1px solid var(--line);padding:20px 23px}
+.record p{margin:8px 0}
+.record.selected{background:#fff5df}
+.status{display:inline-block;font-weight:600;background:#edf1f8;color:#455c83;margin-right:12px;padding:3px 9px;border-radius:6px}
+.verified{background:#e4f5eb;color:var(--green)}
+.candidate{background:#fff1d9;color:var(--amber)}
+.matrix{margin-bottom:25px;overflow:hidden}
+.matrix-row{display:grid;grid-template-columns:10% 21% 51% 18%;padding:14px 24px;width:100%;align-items:center;text-align:left;border-top:1px solid #e9eee8}
+.matrix-row strong{font-size:19px;font-variant-numeric:tabular-nums}
+.matrix-row span{color:var(--sub);padding-right:8px}
+.matrix-row em{font-size:14px;font-weight:650;font-style:normal;text-align:right}
+.matrix-row em.done{color:var(--green)}
+.matrix-row:hover:not(.header-row){background:#e9f3ee}
+.header-row{background:#edf2ee;border:0;font-size:13px}
+.header-row span:last-child{text-align:right}
+.timeline{display:flex;list-style:none;padding:22px 24px;gap:22px;margin:0 0 23px}
+.timeline li{flex:1;position:relative;padding-top:14px;border-top:3px solid #78ad92}
+.timeline li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;background:var(--green);border-radius:50%}
+.timeline b{display:block;margin:3px 0}
+.timeline small{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+.timeline li:last-child{border-color:#dba55b}
+.timeline li:last-child::before{background:#db8226}
+.play-label{margin-bottom:12px}
+.timeline button{margin-top:6px}
+.chapters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chapters button{background:#e3f2eb;color:#145749;border-radius:16px;padding:5px 10px;font-size:13px}
+.chapters button:hover{background:#cce6dc}
+.record{scroll-margin:115px}
+dialog{border:0;border-radius:18px;padding:0;max-width:94vw;width:fit-content;max-height:94vh;color:var(--ink);background:#fff;box-shadow:0 16px 80px #0718125c}
+dialog::backdrop{background:rgba(8,27,24,.77);backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head,#preview-info{padding:12px 18px;flex-wrap:wrap}
+.dialog-head button{font-size:24px;width:32px;line-height:32px;border-radius:50%;background:#edf3ee}
+#preview-info{font-size:13px;color:var(--sub);border-top:1px solid var(--line);max-width:min(90vw,1050px)}
+#preview-body{max-height:72vh;overflow:auto;background:#f4f6f2;min-width:min(470px,90vw);position:relative}
+#preview-body img,#preview-body video{display:block;max-width:100%;margin:auto;max-height:72vh;object-fit:contain}
+#preview-body pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.9 'Microsoft YaHei',sans-serif;padding:20px;width:min(900px,91vw);margin:0}
+#preview-body pre a{font-weight:bold;text-decoration:underline}
+#finder{width:min(790px,94vw)}
+.searchline{padding:4px 18px 15px;gap:8px}
+.searchline input,.searchline select{border:1px solid #c9d9cd;border-radius:8px;padding:9px;min-width:0}
+.searchline input{flex:1}
+#matches{max-height:60vh;overflow:auto}
+#matches button{display:grid;grid-template-columns:24% 1fr 22%;text-align:left;width:100%;align-items:center;border-top:1px solid var(--line);padding:16px}
+#matches span{font-size:13px;color:var(--green);text-align:right}
+#matches button:hover{background:#edf6ef}
+#matches p{padding:26px}
+.presenting nav,.presenting #source{display:none}
+.presenting header{position:sticky;top:0;z-index:5}
+.presenting footer{position:fixed;right:18px;bottom:15px;z-index:4;background:#fff;border-radius:14px;width:auto;padding:6px 9px;box-shadow:0 2px 20px #1a433b22}
+.presenting main{padding-bottom:85px}
+@media(min-width:981px) and (max-height:780px){
+  .topline{height:56px}.identity img{width:34px;height:34px}nav a{line-height:37px}
+  main{padding-top:17px}.headline{margin-bottom:15px}.headline p{margin-top:6px;line-height:1.55}
+  .covers{height:clamp(222px,35vh,272px)}.road{padding:13px 20px 16px;margin-top:14px}.steps{margin-top:12px}
+  .dot{margin-bottom:0}.step{gap:3px}footer{padding:13px 0}.heading{margin-bottom:15px}
+}
+@media(max-width:1040px){
+  .wrap{width:94vw}.headline{gap:16px}.edition{font-size:13px}
+  .cover-copy{inset:auto 14px 14px}.covers{gap:10px;grid-template-columns:1.4fr 1fr 1fr}
+  .timeline{gap:14px}.explain{gap:16px}.step small{font-size:12px}.step strong{font-size:14px}
+  .grid.duo figure{display:flex;align-items:stretch}.grid.duo .frame{height:350px;aspect-ratio:auto}.grid.duo figcaption{gap:5px}
+}
+@media(max-width:760px){
+  .wrap{width:92vw}.topline{height:60px}.identity{font-size:17px;gap:7px}.identity img{width:34px;height:34px}.identity span{display:none}
+  nav{gap:16px}nav a{line-height:38px;font-size:13px}
+  .controls{gap:7px}.controls button,.searchline button{font-size:13px;padding:7px 10px}
+  .headline{display:flex;flex-direction:column-reverse;align-items:start;gap:9px}
+  .edition{display:flex;align-items:center;gap:9px;flex-wrap:wrap;text-align:left}
+  .edition b,.edition small{font-size:12px}.headline h1,.heading h1{font-size:25px}.headline p{font-size:14px}
+  .covers{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:225px 193px}
+  .cover-0{grid-column:span 2}.cover-copy{inset:auto 10px 12px}.cover-copy b{font-size:15px}.cover-copy small{font-size:12px}
+  .cover-control{width:32px;height:32px;right:8px;top:8px;font-size:14px}
+  .road{padding:16px}.row{gap:8px;flex-wrap:wrap}.row h2{font-size:16px}
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:27px 1fr;gap:0 12px;padding:0 0 17px}
+  .step .dot{grid-row:span 2}.step small{grid-column:2;font-size:13px}
+  .step:not(:last-child)::before{width:3px;height:100%;left:11px}.step:last-child{padding-bottom:0}
+  .grid,.grid.duo,.grid.weekly,.grid.brand,.goals,.explain{grid-template-columns:1fr;gap:14px}
+  .grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.five figcaption{padding:8px 10px}
+  .frame,.grid.duo .frame,.grid.weekly .frame{height:clamp(295px,54vh,510px)}
+  .square .frame,.wide .frame,.paper .frame{height:min(85vw,370px)}
+  .grid.weekly .frame{height:101vw}
+  .group h2,h2{font-size:18px}
+  .timeline{display:grid;grid-template-columns:1fr 1fr;padding:20px 15px;gap:19px 12px}
+  .legend{gap:9px 16px;font-size:13px}.tally,.explain,.goals article,.comparison-source{padding:17px}
+  .comparison-source,.searchline{flex-wrap:wrap}.comparison-source p{width:100%}
+  .matrix-row{grid-template-columns:52px auto 1fr;gap:5px;padding:12px 14px}
+  .matrix-row span{grid-row:2;grid-column:1/-1;font-size:13px}
+  .matrix-row em{font-size:12px}.header-row{display:none}
+  .grid.duo figcaption,.record,.receipts summary{padding:15px}
+  .searchline input{flex:1 0 100%}.searchline select{flex:1}#matches button{grid-template-columns:1fr auto;gap:5px}
+  #matches button b{grid-row:2;grid-column:span 2}.dialog-head{font-size:14px}
+  #preview-info{font-size:12px;padding:10px 12px}.dialog-head b{max-width:81%}
+  #preview-body{max-height:64vh}#preview-body img,#preview-body video{max-height:64vh}
+  #source{font-size:12px;gap:12px}footer{gap:14px}.grid.five figcaption small{font-size:11px}
+}
+.quick-links{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:12px}
+.quick-links a{border-radius:9px;display:flex;align-items:center;gap:9px;padding:9px 13px;background:#e2ede6;font-size:13px}
+.quick-links span{margin-left:auto}
+.counts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px;margin-bottom:22px}
+.counts>*{border:1px solid var(--line);background:white;border-radius:15px;padding:15px 21px}
+.counts button{text-align:left;display:flex;align-items:center;gap:15px}
+.counts strong{font-size:35px;line-height:1;color:#a75010}
+.counts button:nth-child(2) strong{color:#32648a}
+.counts p{font-size:13px}
+.counts button:hover{background:#e6f1e9}
+@media(max-width:760px){
+  .counts{grid-template-columns:1fr 1fr;gap:8px}
+  .counts>*{padding:12px}
+  .counts button{display:grid;gap:5px}
+  .counts>div{grid-column:1/-1}
+}
+.quick-links a:hover{background:#d3e7db;text-decoration:none}
+.milestones,.demo,.planner,.soundtrack{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:24px}
+.milestones{padding:18px 22px 13px}
+.milestones>div{display:flex;margin:0 -20px 12px}
+.milestones button{flex:1;display:grid;text-align:left;gap:4px;align-content:start;border-right:1px solid var(--line);padding:0 22px}
+.milestones button:last-child{border:none}
+.milestones button:hover b{text-decoration:underline}
+.milestones b{font-size:19px}
+.milestones span{font-size:14px;color:var(--sub)}
+.milestones .approval{font-size:13px;font-weight:bold;color:var(--green)}
+.milestones>small{display:block;padding-top:10px;border-top:1px solid var(--line)}
+.soundtrack{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:16px 22px}
+.soundtrack audio{flex:1;min-width:min(220px,100%);height:42px}
+.demo{display:grid;grid-template-columns:1.8fr 1fr;overflow:hidden}
+.demo .frame{height:auto;aspect-ratio:16/9;width:100%}
+.live{align-self:center;background:#edf2ee;min-width:0}
+.live .chapters{padding:8px 12px;justify-content:center;gap:8px}
+.live .chapters button{background:#fff}
+.live .chapters button:hover{background:var(--green);color:white}
+.demo-copy{padding:clamp(17px,2vw,32px);align-self:center;display:grid;gap:14px}
+.demo-copy h2{font-size:26px}
+.demo-copy small:first-child{color:var(--green);font-size:15px;font-weight:650}
+.numbers{display:flex;align-items:center;gap:14px;font-size:24px;color:var(--green)}
+.numbers b{font-size:36px;line-height:1.1}
+.numbers span{font-size:16px}
+.planner{padding:20px 23px}
+.choices,.segments{display:flex;gap:6px}
+.choices button{border-radius:10px;font-size:14px;font-weight:bold;color:var(--green);background:#eaf1ed;padding:6px 18px}
+.choices button[aria-pressed=true]{color:white;background:var(--green)}
+.plan-now p{margin-top:8px;font-size:14px}
+.segments{gap:3px;margin:12px 0}
+.segments span{min-width:0;overflow:hidden;font-size:13px;border-radius:4px;color:white;text-align:center;line-height:32px;font-weight:bold}
+.segments .color-1{background:#237d79}
+.segments .color-2{background:#47749a}
+.segments .color-3{background:#a56421}
+.grid.pair,.grid.showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.quartet{grid-template-columns:repeat(4,minmax(0,1fr))}
+#art .grid.trio .frame{height:auto;aspect-ratio:16/9}
+.grid.showcase figure{display:grid;grid-template-columns:54% 46%}
+.grid.showcase .frame{height:clamp(295px,28vw,390px)}
+.grid.showcase figcaption{padding:16px;justify-content:center}
+.grid.showcase figcaption .links{margin-top:0}
+@media(min-width:981px) and (max-height:780px){
+  .quick-links{margin-top:9px}.quick-links a{padding:6px 11px}
+  .covers{height:clamp(205px,33vh,253px)}.road{margin-top:10px}.step small{font-size:12px}
+  .milestones{padding-top:14px;margin-bottom:18px}
+}
+@media(max-width:1040px){
+  .quick-links a{padding:7px;font-size:12px}.quick-links b{flex-shrink:0}
+  .grid.showcase figure{display:flex}.demo{grid-template-columns:1.4fr 1fr}
+  .grid.quartet{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .milestones button{padding:0 16px}
+}
+@media(max-width:760px){
+  .quick-links,.demo,.grid.pair,.grid.showcase,.grid.quartet{grid-template-columns:1fr}
+  .quick-links{gap:5px}.quick-links a{padding:8px 11px}
+  .milestones{padding:14px}.milestones>div{display:grid;gap:14px 10px;margin:0 0 10px;grid-template-columns:1fr 1fr}
+  .milestones button{border:0;padding:0;gap:2px}
+  .milestones b{font-size:16px}.milestones span,.milestones .approval{font-size:12px}
+  #ua .milestones>div{grid-template-columns:1fr}
+  #ua .milestones button{grid-template-columns:1fr 1fr;align-items:center}
+  #ua .milestones b{grid-column:1;grid-row:1}
+  #ua .milestones .approval{text-align:right}
+  #ua .milestones span:last-child{grid-column:1/-1}
+  .planner,.soundtrack{padding:16px}.planner .row{flex-wrap:wrap}
+  .segments{gap:1px}.segments span{font-size:10px}.live .chapters{gap:5px;padding:5px}
+  .live .chapters button{font-size:12px;padding:6px}
+  .demo-copy{gap:10px}.demo-copy h2{font-size:22px}.numbers b{font-size:29px}
+  .grid.showcase .frame{height:365px}.soundtrack{gap:10px}
+}
+
+.delta-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.delta-head .heading{margin-bottom:0}
+.board-jump{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid #a4c5b0;background:#e4f1df;color:var(--green);font-weight:680;border-radius:12px;font-size:14px}
+.board-jump:hover,.chapters [aria-pressed=true]{background:#155742;color:white}
+.feel{scroll-margin-top:18px}
+.feel>.row{flex-wrap:wrap;margin:14px 0}
+.feel>.row h2{margin:0}
+.feel .grid.duo .frame{aspect-ratio:5/6}
+.feel .grid.duo figure{grid-template-columns:52% 48%}
+.feel .grid.duo figcaption{padding:15px;gap:9px}
+.feel .chapters{flex-wrap:wrap;gap:6px}
+.feel .chapters button{padding:7px 9px}
+#delta .weekly figcaption{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:12px 16px}
+#delta .weekly figcaption small{grid-column:1/-1}
+@media(max-width:1100px){.feel .grid.duo{grid-template-columns:1fr}}
+@media(max-width:720px){
+.delta-head{display:block}.delta-head .board-jump{margin-top:12px}
+#delta .weekly figcaption{display:flex}.feel .grid.duo figure{display:flex}
+.feel .grid.duo .frame{width:100%;height:auto;max-height:62vh}
+}
+
+/* 精选成果与补充资料 */
+.cover-0 .triptych img{object-position:center 47%}
+.cover-1>img{object-position:center 24%}
+.cover-2>img{object-position:center center}
+.cover-copy b{font-size:clamp(15px,1.32vw,22px)}
+.cover-copy small{font-size:13px}
+.cover-control{font-weight:700}
+.scope,.scope span{display:flex;align-items:center;gap:10px}
+.scope{justify-content:space-between;flex-wrap:wrap;margin:-7px 0 19px;font-size:14px;color:#694016}
+.scope i{height:8px;width:8px;border-radius:50%;background:#d37e2a;flex:none}
+.scope .ref{padding:6px 13px;border-radius:8px;background:#e1eee3;text-decoration:none;font-size:14px}
+.scope .ref:hover{background:#cce3d4}
+.receipts{margin-top:22px}
+.receipts>.roles{font-size:14px;padding:4px 22px 16px}
+.supplement{padding:20px;border-top:1px solid var(--line)}
+.supplement .group:first-child{margin-top:0}
+.supplement>h2{margin:4px 0 14px}
+#week>.row:first-child{margin:25px 0 14px}
+#week .group,#feel{margin-top:0}
+#feel .frame{background:#132d2a}
+#feel figcaption small{font-size:12px}
+#feel .chapters button{font-weight:600}
+#feel .chapters button[aria-pressed=true]{color:#fff;background:#146550}
+#art .demo{margin-bottom:26px}
+#art .wipe{max-height:52vh}
+.milestones .approval{font-style:normal}
+.milestones>div{margin-bottom:0}
+.milestones>small{margin-top:12px}
+.milestones b{font-size:16px}
+#qa .grid.trio .frame,#production .grid.trio .frame,#design .grid.trio .frame{height:clamp(310px,46vh,510px)}
+#qa .grid.trio figcaption{gap:3px}
+#qa .grid.trio figcaption strong{font-size:17px}
+#qa .counts{margin-bottom:16px}
+#qa .group h2{font-size:18px}
+#cluster .timeline{margin:20px 0}
+@media(min-width:1050px){#overview .cover-0 .cover-copy b{font-size:clamp(21px,1.75vw,27px)}}
+@media(max-width:760px){
+.supplement{padding:10px}
+.receipts>.roles{padding:6px 13px 12px}
+.scope{font-size:13px}
+.cover-copy b{font-size:14px}.cover-copy small{font-size:11px}
+.cover-0 .cover-copy b{font-size:18px}.cover-0 .cover-copy small{font-size:13px}
+#week .row{justify-content:flex-start}
+#art .wipe{max-height:none}
+}
+
+#handoff,#plan{margin-top:24px;scroll-margin-top:106px}
+#handoff{border-top:1px solid var(--line);padding-top:20px}
+#plan .heading{margin-top:0}
+@media(max-width:660px){
+  nav.wrap{justify-content:space-between;gap:6px}
+  nav a{font-size:clamp(12px,3.35vw,14px)}
+}
+
+.art-flow{counter-reset:stage}
+.art-flow .frame{height:clamp(160px,24vh,265px)}
+.art-flow .grid:last-child .frame{height:clamp(260px,37vh,395px)}
+.art-flow .frame img{object-fit:contain}
+.art-flow .flow-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:19px 0 10px}
+.art-flow .flow-label strong{font-size:17px;color:var(--green)}
+.art-flow .flow-label span{font-size:13px;color:var(--sub)}
+.art-flow figcaption{padding:12px 15px;gap:5px}
+.art-flow figcaption strong{font-size:17px}
+.art-flow figure{counter-increment:stage;position:relative}
+.art-flow figure:before{content:counter(stage,decimal-leading-zero);position:absolute;left:10px;top:10px;font-weight:700;font-size:13px;line-height:26px;padding:0 9px;border-radius:9px;color:white;background:rgba(10,67,57,.86);z-index:1;pointer-events:none}
+#design video[loop]{background:#edf2e9}
+@media(max-width:680px){.art-flow .frame{height:260px}.art-flow .grid:last-child .frame{height:360px}.art-flow .flow-label span{flex-basis:100%}}
+
+#delta .grid.weekly{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,22px)}
+#delta .weekly .frame{height:auto;aspect-ratio:456/530;max-height:54vh;background:#e0ede6}
+#delta .weekly figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 16px}
+#delta .weekly strong{font-size:clamp(16px,1.35vw,21px)}
+#delta .weekly p{font-size:14px;margin:0}
+#delta #week .comparison-source{justify-content:space-between;flex-wrap:wrap;gap:4px 20px;margin:8px 0 24px}
+#delta #feel{border-top:1px solid var(--line);padding-top:6px}
+#freeze[aria-pressed=true]{background:#155742;color:white}
+@media(max-width:760px){
+  #delta .grid.weekly{grid-template-columns:1fr;gap:18px}
+  #delta .weekly .frame{max-height:none}
+  #delta .delta-head{display:flex;flex-wrap:wrap}
+  #delta #freeze{margin:0}
+}
+
+#week .zoom span{top:auto;bottom:12px}
+#ua .tally{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:7px 28px;align-items:center;padding:12px 20px;margin:16px 0}
+#ua .tally h2{font-size:16px;margin:0}
+#ua .tally .row{justify-content:space-between}
+#ua .tally .bar{margin:0;height:10px;gap:0}
+#ua .tally .legend{grid-area:1/2/3/3;font-size:16px}
+#ua .tally .legend b{font-size:19px}
+@media(max-width:850px){
+  #ua .tally{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px 12px}
+  #ua .tally .legend{font-size:14px;justify-content:space-between;gap:4px}
+  #ua .tally .legend b{font-size:15px}
+  #ua .tally .row{flex-wrap:wrap;gap:2px}
+}
+
+#ua .samples{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1vw,16px)}
+#ua .samples .frame{height:auto;aspect-ratio:9/16;background:#12332d}
+#ua .samples .frame video{height:100%;width:100%;object-fit:contain}
+#ua .samples figure{border-radius:14px}
+#ua .samples figcaption{padding:12px;gap:4px;flex:1}
+#ua .samples figcaption strong{font-size:clamp(16px,1.2vw,19px);line-height:1.35}
+#ua .samples figcaption p{font-size:13px}
+#ua .samples figcaption small{font-size:13px}
+#ua .samples .links{gap:5px 13px;font-size:13px;padding-top:6px}
+#ua .samples .links .ref{font-size:13px}
+@media(max-width:1180px){#ua .samples{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:720px){#ua .samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#ua .samples figcaption{padding:10px 9px}#ua .samples figcaption .links{gap:5px 10px}}
+@media(max-width:350px){#ua .samples{grid-template-columns:1fr}}
+
+#qa .grid.screens{grid-template-columns:repeat(4,minmax(0,1fr))}
+#qa .grid.screens .frame{height:clamp(290px,45vh,500px)}
+@media(max-width:820px){#qa .grid.screens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){#qa .grid.screens{grid-template-columns:1fr}}
+
+.display31.layout31{grid-template-columns:repeat(2,minmax(0,1fr))}.display31.layout31 .frame{aspect-ratio:auto}.display31 .frame:has(.zoom) .zoom{position:absolute;inset:0}.display31.sheets .frame .zoom,.display31.wide .frame .zoom{position:relative}.banner,.under{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.banner{margin-bottom:15px}.banner small,.notes small,.picks small{color:#286553;font-size:13px;font-weight:bold}.banner h1{font-size:clamp(25px,2.45vw,40px);margin:4px 0}.banner a{font-weight:bold;background:#13634e;color:white;padding:9px 16px;border-radius:30px}.picks{display:grid;grid-template-columns:25fr 25fr 50fr;gap:16px}.tile{width:100%;display:block;background:#203e35;height:clamp(180px,31vh,380px);position:relative}.tile img{width:100%;height:100%;object-fit:contain}.tile span{position:absolute;right:9px;bottom:8px;font-size:12px;border-radius:20px;background:#103a32eb;color:white;padding:4px 12px}.picks figcaption{padding:10px 16px}.picks a{display:block;font-size:17px;font-weight:bold;color:#18392e}.leadlist,.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}.leadlist button,.notes button{display:grid;align-content:start;gap:5px;padding:14px 18px;background:#e5eee7;text-align:left;border-radius:15px;font-size:14px;line-height:1.6}.notes button{background:white;border:1px solid var(--line)}.notes b,.leadlist b{font-size:17px;color:#174d3f}.leadlist button:hover,.notes button:hover{background:#d8eade}.under{justify-content:flex-start;gap:16px;font-size:14px;color:var(--green);margin:12px 0}.display31.pair{max-width:800px;margin:auto}.display31.pair .frame{height:clamp(360px,57vh,610px)}.display31.four{grid-template-columns:repeat(4,minmax(0,1fr))}.display31.four .frame{height:clamp(300px,51vh,550px)}.display31.sheets,.display31.wide{grid-template-columns:1fr}.display31.sheets .frame,.display31.wide .frame,.display31.sheets .zoom,.display31.wide .zoom,.display31.sheets img,.display31.wide img{height:auto}.display31.wide img{max-height:560px}.display31.sheets figure{padding:10px}.display31 .frame img{object-fit:contain}.notice{padding:12px 16px;background:#ffefce;border-radius:12px;margin-bottom:18px}.bars{margin:16px 0;max-width:840px}.bars>div{display:grid;grid-template-columns:100px 1fr 65px;align-items:center;gap:12px;padding:8px 0}.bars em,.bars i{display:block;height:23px;border-radius:6px;background:#e2ebe6}.bars i{background:#29836b}.bars>div:last-child i{background:#d1a161}#plan,#handoff{scroll-margin-top:150px}#plan{margin-top:36px}#preview-body:has(.sheet31){display:block;overflow:auto}#preview-body img.sheet31{width:auto;max-width:none;max-height:none}.zoom{cursor:zoom-in}
+@media(max-width:820px){.picks{grid-template-columns:1fr 1fr;gap:10px}.picks figure:last-child{grid-column:1/-1}.tile{height:228px}.picks figure:last-child .tile{height:185px}.picks figcaption{padding:8px}.picks small{font-size:11px}.picks a{font-size:15px}.notes,.leadlist,.display31.layout31{grid-template-columns:1fr}.display31.four,.display31.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.display31.four .frame,.display31.pair .frame{height:calc(86vw - 22px)}.display31.pair figcaption,.display31.four figcaption{padding:8px}.display31.pair figcaption strong,.display31.four figcaption strong{font-size:14px}.display31.sheets figure{padding:4px}.display31 .links{flex-wrap:wrap}.bars>div{grid-template-columns:92px 1fr 50px;font-size:13px}.banner{gap:0}.banner a{font-size:13px;padding:6px 12px}.group h2{font-size:19px}}
+
+.display31.sheets .zoom span{display:none}.display31.sheets figcaption small:after{content:"　·　点击原图放大 ↗"}.display31.sheets .frame{min-height:0}.display31.sheets figcaption{padding:10px}.display31 .frame:has(video){background:#162b28}
+
+.display31.trio31{grid-template-columns:repeat(3,minmax(0,1fr))}.display31.trio31 .frame{height:clamp(355px,53vh,600px)}@media(max-width:740px){.display31.trio31{grid-template-columns:1fr}.display31.trio31 .frame{height:440px}}</style>
+</head>
+<body>
+  <header>
+    <div class="wrap topline">
+      <a href="#overview" class="identity"><img id="brand" alt=""><b>动物美食城</b><span>项目周报</span></a>
+      <div class="controls">
+        <button id="lookup">查资料</button>
+        <button id="present" class="primary">开始汇报 <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <nav class="wrap" aria-label="汇报目录"></nav>
+  </header>
+  <main class="wrap"></main>
+  <footer class="wrap">
+    <div id="source"></div>
+    <div class="controls">
+      <button id="prev" aria-label="上一页">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="next-page" aria-label="下一页">→</button>
+    </div>
+  </footer>
+  <dialog id="preview">
+    <div class="dialog-head"><b id="preview-label"></b><button data-close aria-label="关闭预览">×</button></div>
+    <div id="preview-body"></div>
+    <div id="preview-info"></div>
+  </dialog>
+  <dialog id="finder">
+    <div class="dialog-head"><b>查找成果与验收资料</b><button data-close aria-label="关闭查找">×</button></div>
+    <div class="searchline">
+      <input type="search" aria-label="搜索资料" placeholder="搜索包号、工作内容或负责人">
+      <select aria-label="筛选进度">
+        <option value="">全部进度</option>
+        <option value="verified">已有验收</option>
+        <option value="recorded">记录待跟进</option>
+        <option value="candidate">候选或试装</option>
+      </select>
+      <button id="reset">清空</button>
+    </div>
+    <div id="matches"></div>
+  </dialog>
+  <script id="report-data" type="application/json">{"modules":[{"id":"delta","title":"增量对比","headline":"同一笔首单，同一次修店","roles":"首局录制与中央车站剪辑组 · 保留不同画幅和原速","items":[{"id":"order","title":"首单交付","badge":"跨周实录","short":"看订单栏后方的街景换成站厅，以及菜篮、番茄和交单按钮的表现。","summary":"左为 12 月 23 日工程实录 15.20–19.20 秒，右为 12 月 30 日内部广告取景工程 9.20–13.20 秒。两段均为 30 帧素材，保留原画幅。仅对照可见变化，不能据此推断正式版已换景或操作耗时变化。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-order.txt","url":"#"},{"label":"上周完整预览","path":"media/3a5ab6e42618.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/3a5ab6e42618.mp4"},{"label":"本周完整预览","path":"media/f3f1f9c1ceda.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/f3f1f9c1ceda.mp4"}]},{"id":"shop","title":"首次装修","badge":"跨周实录","short":"同一间破窗旧店换上青瓦。上周镜头贴近门面，本周镜头保留车站双耳钟和站前广场。","summary":"左为 12 月 23 日工程实录 36.50–40.15 秒，右为 12 月 30 日内部广告取景工程 37.50–42.50 秒。两段均为 30 帧素材，保留原画幅。仅对照可见变化，不能据此推断正式版已换景或操作耗时变化。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-shop.txt","url":"#"},{"label":"上周完整预览","path":"media/3a5ab6e42618.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/3a5ab6e42618.mp4"},{"label":"本周完整预览","path":"media/f3f1f9c1ceda.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/f3f1f9c1ceda.mp4"}]},{"id":"skin","title":"订单 10102 的两套棋盘","badge":"同档试装","short":"同一进度查看棋子、底格与订单栏。","summary":"12 月 30 日同档对比，未用于跨周统计。首拖时机另有日志，尚缺同版修复前后的连续录像。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-skin.txt","url":"#"}]}],"groups":[{"title":"首单交付","media":[{"label":"上周 · 桌面首局","path":"media/6517e46a2c3e.gif","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/6517e46a2c3e.gif","type":"image","status":"12.23 · 540 × 1170","caption":"15.20–19.20 秒","shape":"full"},{"label":"本周 · 中央车站版","path":"media/de5424a3fadd.gif","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/de5424a3fadd.gif","type":"image","status":"12.30 · UA 隔离工程","caption":"9.20–13.20 秒","shape":"full"}],"layout":"pair"},{"title":"首次装修","media":[{"label":"上周 · 桌面首局","path":"media/42475796fed2.gif","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/42475796fed2.gif","type":"image","status":"12.23 · 540 × 1170","caption":"36.50–40.15 秒","shape":"full"},{"label":"本周 · 中央车站版","path":"media/979e260d7dfb.gif","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/979e260d7dfb.gif","type":"image","status":"12.30 · UA 隔离工程","caption":"37.50–42.50 秒","shape":"full"}],"layout":"pair"},{"title":"同日对照 · 美术中心 Windows 试玩副本","media":[{"label":"原工程","path":"media/56d922cfada8.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/56d922cfada8.png","type":"image","status":"12.30 · 相同进度","caption":"","shape":"full"},{"label":"清新版","path":"media/2bfe4c13a2ec.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/2bfe4c13a2ec.png","type":"image","status":"12.30 · 独立试装","caption":"","shape":"full"}],"layout":"pair"}]},{"id":"design","title":"【AI】设计","headline":"从车站进城，到第一家店学厨","roles":"叙事与系统策划 · 第一季定稿、活动规则及验收交接","items":[{"id":"season","title":"第一季《今天跟谁坐一桌？》","badge":"初版确认","short":"35 集主线、22 个番外，四位学徒走进 35 间餐厅。","summary":"围绕四位伙伴到大城市学厨，把七区店铺、六位主厨带教关系和分集对白整理在一起。选角前的进城短片仍属候选，逐集触发与演出另验。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-season.txt","url":"#"}]},{"id":"rules","title":"甜点屋与三档宝箱","badge":"双端已实现","short":"个人开放 168 小时，分五天解锁免费礼，开箱可三选一。","summary":"普通、稀有、史诗宝箱按实例保存选项。新手优惠 20030 统一为不限时。首日实领和跨日隔离测试分开记录。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-rules.txt","url":"#"}]},{"id":"prep","title":"卷卷备餐三关重制","badge":"桌面通过","short":"早餐、午茶、烧烤共 80 件食材，三关均三星回到主游。","summary":"订单与奖励规则保持不变。测试含扩格、满盘救援、回主游与 128 项恢复检查。手机实测待补。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-prep.txt","url":"#"}]}],"groups":[{"title":"五日赠礼与开箱选择","media":[{"label":"首日礼物","path":"media/f32830fe625c.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/f32830fe625c.png","type":"image","status":"Windows · 甜点屋","caption":"","shape":"full"},{"label":"史诗箱三选一","path":"media/04f4f005ae94.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/04f4f005ae94.png","type":"image","status":"桌面隔离用例","caption":"","shape":"full"}],"layout":""},{"title":"卷卷备餐 · 三关设计","media":[{"label":"不同店面的备餐操作区","path":"media/30f7ec81f565.jpg","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/30f7ec81f565.jpg","type":"image","status":"12.29 · Windows 对照","caption":"","shape":"full"}],"layout":"wide"}]},{"id":"art","title":"【AI】美术","headline":"统一角色和店景，再看角色能否演起来","roles":"美术设定、场景与角色组 · 角色 Spine、实时 3D 独立审看","items":[{"id":"artbook","title":"136 页美术手册与角色名册","badge":"初版确认","short":"统一角色造型、店景和色彩，整理 4 位学徒、6 位主厨与 10 位顾客。","summary":"美术手册与剧本同批交付。美术分支整理了 20 位角色的已有骨架及用途，未计作 20 套新动画。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-artbook.txt","url":"#"}]},{"id":"acting","title":"12 位角色按动作逐条审看","badge":"拆件返修中","short":"113 条动作设计进入审看清单，其中 65 条对应原版动作，48 条为扩展设计。","summary":"从选角亮相、订单等待到交单反馈逐项核对。独审发现抬手时衣袖遮挡、腕部断口等问题。当前可按角色切换原速参考、拆件和试演，尚未整体验收，未替换正式版。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-acting.txt","url":"#"}]},{"id":"anim","title":"汉克掌火与海湾三人同镜","badge":"分版本审看","short":"汉克 R8D 已接入。海湾样片中，河狸招手、乌栗展开地图、蝙蝠落下合照。","summary":"D09 掌火试演单列，未替代主干验收。乌栗主干记录到 L64，本地 L85 修正口鼻和牙端环，整装及真实蒙皮仍待验。节前优先使用成熟 Spine，3D 继续试制。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-anim.txt","url":"#"}]},{"id":"scene","title":"章节场景与机具动画","badge":"分批交接","short":"首店旧街、花窗换入，二店地砖与桌椅阴影调整。","summary":"第四章和果子店更新 KinuSweep，法餐 Motion227 移至第五章 48 步归档。两者为素材交接，前三章机具的运行验证见制作页。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-scene.txt","url":"#"}]}],"groups":[{"title":"角色表演","media":[{"label":"听潮晴岸 · 三人合照","path":"media/fa80f8870a61.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/fa80f8870a61.mp4","type":"video","status":"3D 演示 · 非游戏包","caption":"","shape":"full","seconds":10.0,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/7135f59b9049.png","chapters":[[0,"海湾"],[2.8,"展开地图"],[8.8,"合照"]]},{"label":"汉克掌火 · D09","path":"media/eb86b73cac06.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/eb86b73cac06.mp4","type":"video","status":"V49 试演 · 独立评审待核","caption":"","shape":"full","seconds":10.73,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/c2fe631b1be2.jpg","chapters":null}],"layout":""},{"title":"风格设定","media":[{"label":"海湾晴日 · 美术手册图版","path":"media/41e2920af9fa.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/41e2920af9fa.png","type":"image","status":"12.29 · 设定资料","caption":"","shape":"full"}],"layout":"wide"},{"title":"角色拆件与动作审看","media":[{"label":"狐狸亮相 · 起步、抬手、停稳","path":"media/2a31382c7eee.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/513771bd8dd48f6ffa7430766e872f2730c9726f/2a31382c7eee.png","type":"image","status":"选角动作静态参考 · 拆件返修中","caption":"关键姿势供审看，未作为实机演出验收。","shape":"full"}],"layout":"wide"}]},{"id":"production","title":"【AI】制作","headline":"从欢迎页、汉克对白到选角确认","roles":"客户端、服务端与工程验收 · 主干和试装分开","items":[{"id":"open","title":"开场从独立背景转到首店实景","badge":"主干已接入","short":"新年乌妮图覆盖启动、登录与欢迎页。汉克在首店说三段对白，选角确认后出现伙伴纪念照。","summary":"名牌改为 Hank，镜头拉远。点选只预览，确认后进餐厅，点纪念照可触发第二句。正式工作副本已对齐新年加载改动，9 项文件与主干一致。启动、加载、登录及欢迎页四处引用已核，节前整包真机回执待补。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-open.txt","url":"#"}]},{"id":"kitchen","title":"手绘棋子与机具工作动画","badge":"主干已接入","short":"401 张棋子、269 项订单裁切，前三章 11 件机具换入 14 段工作动画。","summary":"棋子原位更新 397 张，新增四档烤架。Godot 隔离棋盘核对工作、加速、领取和烤架投料，未据此推断渠道版本状态。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-kitchen.txt","url":"#"}]},{"id":"sweet","title":"甜点屋接通客户端与服务端","badge":"测试服与模拟器","short":"从地图和棋盘打开同一活动。首日领奖、三选一落子、跨店和新手礼包有回归。","summary":"桌面 169 项逻辑、35 项鼠标操作通过。测试服验证首日，MuMu 覆盖安装与回归。后续日礼和争抢使用隔离用例，未在真实手机上完成五天完整实领。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-sweet.txt","url":"#"}]},{"id":"handoff","title":"分支与打包规则","badge":"待交包","short":"维护分支补旧版兼容，M3 对齐 275 内置 r17，正式 APK 和 AAB 的构建检查统一。","summary":"主干 49 笔含 1 次合并。按主干、两条维护线、美术分支依次去重后，分别有 49、5、5、1 笔。275 已补回退保护，新包仍待设备验证。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-handoff.txt","url":"#"}]}],"groups":[{"title":"从新年欢迎页到首店选角","media":[{"label":"乌妮新年图","path":"media/a353e2eceed2.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/513771bd8dd48f6ffa7430766e872f2730c9726f/a353e2eceed2.png","type":"image","status":"12.31 · 工程底图，非设备截图","caption":"","shape":"full"},{"label":"汉克在首店迎接学徒","path":"media/a910987c8ec3.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/a910987c8ec3.png","type":"image","status":"12.30 · 桌面实录帧","caption":"","shape":"full"},{"label":"选中伙伴进入聚光舞台","path":"media/981da51b3441.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/981da51b3441.png","type":"image","status":"12.30 · 桌面实录帧","caption":"","shape":"full"}],"layout":"trio31"},{"title":"选角改版前后","media":[{"label":"四位伙伴与互动纪念照","path":"media/e5a270fe5256.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/e5a270fe5256.png","type":"image","status":"W03 · 游戏内对照","caption":"","shape":"full"}],"layout":"wide"},{"title":"活动实录","media":[{"label":"首日领取","path":"media/144aa8566455.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/144aa8566455.mp4","type":"video","status":"MuMu · 测试服","caption":"","shape":"full","seconds":9.0,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/cb147d84551d.jpg","chapters":null},{"label":"选完奖励落到棋盘","path":"media/9c6f5aefe631.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/9c6f5aefe631.mp4","type":"video","status":"MuMu · 模拟器","caption":"","shape":"full","seconds":6.0,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/c9f0b7e19efb.jpg","chapters":null}],"layout":""}]},{"id":"qa","title":"【AI】测试与迭代","headline":"274 登录热更修复，首单排查细化到手势","roles":"线上问题复盘、行为建模与离线输入复现 · 各自记录验证环境","items":[{"id":"patch","title":"274 无法进入游戏，r17 已切换","badge":"12.28 公网复核","short":"补齐棋盘脚本依赖。上架版 274 在隔离模拟器经公网更新到达启动入口。","summary":"换证后的登录中断与共享补丁不兼容分开追踪。r15、r16 用旧脚本覆盖了 274 所需的接口，r17 修复。270、271、272、274 共 8 组离线探针通过，46 项自动测试通过。r18 仅作救援预留。覆盖范围不含全部地区、手机和玩家档案。","status":"verified","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-patch.txt","url":"#"}]},{"id":"first","title":"62 人半小时内未见首单，分段复查","badge":"12.28 · UTC−5","short":"267 人中，237 人进盘、205 人交首单。20 人登录后未见小镇主界面，18 人触发首拖后未见完成。","summary":"两组互不重叠。首登记录无法区分遮罩、欢迎页、剧情和选角，需逐步补事件。正式服日常跟踪已保存至 31 日，接收截止北京时间 09:48。未把缺少事件当作玩家退出。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-first.txt","url":"#"}]},{"id":"touch","title":"首拖过早按下可复现，重拖后恢复","badge":"桌面归档复核","short":"同一落点，放行前按下、放行后松开未推进，松手重新拖动即可合成。","summary":"4 个隔离新档均可交前两单。归档输入日志 157 项复核通过，当前脚本已有变化，需随新包重验。未据此判断线上用户退出原因。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-touch.txt","url":"#"}]},{"id":"guards","title":"新年加载资源通过专项复核","badge":"完整检查待补","short":"正式工作副本的底图与四处入口引用匹配。全套 UI 资源检查有 3 项通过，另 4 项缺旧交付文件。","summary":"四项检查共缺三份历史交付文件。相同检查在主干对照副本 7 项通过，正式工作副本的完整检查仍待补。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-guards.txt","url":"#"}]}],"groups":[]},{"id":"ua","title":"【AI】UA 运营","headline":"多轮海投测试与新一轮风格验证","roles":"运营与素材组 · 市调数据按原表展示，评审片和实际投放分列","items":[{"id":"test","title":"三套风格从广告延伸至首场景","badge":"早会安排","short":"清新二维、动物城及第三套风格分别准备广告、店页和首包。","summary":"优先核对商店到安装及首次有效合成。分组、版本与归因待运营确认。完整风格组合与包内单变量测试分开记录。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-test.txt","url":"#"}]},{"id":"raw","title":"市调素材原始数据","badge":"13 条素材","short":"媒体记录覆盖 12 月 28–30 日，玩家行为记录覆盖 28–29 日。分日与分素材汇总各按原表展示。","summary":"12 月 31 日补齐逐条素材记录。原表分日页年份与正式起量页不同，原样保留。","status":"recorded","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-raw.txt","url":"#"},{"label":"素材原图","path":"media/creative.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/creative.png"}]},{"id":"station","title":"中央车站区四支广告与英文店页","badge":"内部评审","short":"4 支竖版片、4 支对照、1 支商店预告、1 段首局录像。","summary":"对照片不重复计入创意数。配套五张商店图。沿用新版选角，早期停用方案不列入本轮。已按交付表重新计算 10 个视频的 SHA-256。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-station.txt","url":"#"},{"label":"完整首局","path":"media/f3f1f9c1ceda.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/f3f1f9c1ceda.mp4"}]},{"id":"seek","title":"卷卷打烊后 · 两屏寻物","badge":"UA 专用","short":"甜点房与烧烤房两条创意，有原声和英语吐槽版。","summary":"烧烤房另有方版，创意数与画幅数分开。UA 取景工程未接入正式版。","status":"candidate","note":"","deliverables":[],"evidence":[{"label":"验收摘要","path":"note-seek.txt","url":"#"}]}],"groups":[{"title":"Facebook Ads · Google 原表截图","media":[{"label":"分素材 · 13 条","path":"media/creative.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/creative.png","type":"image","status":"12.28 页签 · 第 11–26 行","caption":"","shape":"full"},{"label":"分日数据","path":"media/daily.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/daily.png","type":"image","status":"原表日期栏为 2025 年","caption":"","shape":"full"},{"label":"Android · ENT1 非欧盟","path":"media/formal.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/formal.png","type":"image","status":"正式起量页签 · 原表日期栏为 2026 年","caption":"","shape":"full"}],"layout":"sheets"},{"title":"中央车站区 · 4 支竖版评审片","media":[{"label":"再开这扇窗","path":"media/10dd40a07aa1.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/10dd40a07aa1.mp4","type":"video","status":"内部评审 · 未投放","caption":"接单后修复店面","shape":"full","seconds":30.0,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/ac4e5ba37dfb.jpg","chapters":null},{"label":"三位客人，三笔进账","path":"media/152b6ca5a664.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/152b6ca5a664.mp4","type":"video","status":"内部评审 · 未投放","caption":"连续交单收款","shape":"full","seconds":27.33,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/1ac8f6ec4092.jpg","chapters":null},{"label":"第一单，交给谁？","path":"media/cae306165b57.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/cae306165b57.mp4","type":"video","status":"内部评审 · 未投放","caption":"从合菜篮到第四单","shape":"full","seconds":29.9,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/6b724fbf069c.jpg","chapters":null},{"label":"赶车前的蛋卷","path":"media/ecd9ae749105.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/ecd9ae749105.mp4","type":"video","status":"内部评审 · 未投放","caption":"站前修店，再回柜台","shape":"full","seconds":20.6,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/b4dea11a3b52.jpg","chapters":null}],"layout":"four"},{"title":"商店预告与首局录像","media":[{"label":"商店预告","path":"media/1cfe95f977a6.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/1cfe95f977a6.mp4","type":"video","status":"英语 · 内部评审","caption":"","shape":"full","seconds":29.9,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/541f4b281195.jpg","chapters":null},{"label":"首局连续录像","path":"media/f3f1f9c1ceda.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/f3f1f9c1ceda.mp4","type":"video","status":"隔离取景 · 无声","caption":"","shape":"full","seconds":61.67,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/8384a4c141d2.png","chapters":[[4.4,"首合"],[11.8,"交单"],[37.43,"修店"]]}],"layout":""},{"title":"两屏寻物 · 12 月 28 日","media":[{"label":"烧烤房","path":"media/0aa7344ca758.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/0aa7344ca758.mp4","type":"video","status":"英语版 · UA 专用","caption":"","shape":"full","seconds":26.8,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/4a26f2c04585.jpg","chapters":null},{"label":"甜点房","path":"media/9cf7ef1fc869.mp4","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/9cf7ef1fc869.mp4","type":"video","status":"英语版 · UA 专用","caption":"","shape":"full","seconds":25.9,"poster_url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/4846e2f66c3e.jpg","chapters":null}],"layout":""}]}],"source":{"label":"文字简报","path":"note-brief.txt","url":"#"},"verification":{"label":"核验记录","path":"note-scope.txt","url":"#"},"branch":{"label":"60 笔提交 · 4 条活跃分支","path":"note-commits.txt","url":"#"},"next":[{"when":"节前争取交付","title":"至少一个团队可玩包","owner":"研发与资产负责人","text":"锁定分支和版本，真机新档重走开场、选角、首拖到首单。假期预留约两天整合与 QA。","source":{"label":"早会安排摘要","path":"note-plan0.txt","url":"#"}},{"when":"开测前","title":"三套风格逐套对齐","owner":"美术与运营","text":"逐套核对广告、店页、包和安装归因，记录商店到安装及首次有效合成。","source":{"label":"早会安排摘要","path":"note-plan1.txt","url":"#"}},{"when":"入包前","title":"四位伙伴为什么进城","owner":"叙事与美术","text":"确认剧情与选角顺序。短片允许跳过，审看通过再放入。","source":{"label":"早会安排摘要","path":"note-plan2.txt","url":"#"}},{"when":"下一轮测试前","title":"分清未操作与漏报","owner":"策划、开发与数据","text":"从注册、欢迎到选角、可交互棋盘与首合，核对成功、拒绝、超时和缺失。","source":{"label":"早会安排摘要","path":"note-plan3.txt","url":"#"}},{"when":"每次验包","title":"按版本关闭反馈","owner":"研发、运营与音频","text":"建立音效缺口表，逐项记录负责人、验收条件、包号和实测。重现问题重新打开。","source":{"label":"早会安排摘要","path":"note-plan4.txt","url":"#"}},{"when":"等待对方回执","title":"交叉验证测试包","owner":"研发与 QA","text":"核实中台制品和结果，补充本地 QA。","source":{"label":"早会安排摘要","path":"note-plan5.txt","url":"#"}},{"when":"V1 方案待确认","title":"Dot 协作试点","owner":"项目组","text":"协作管理 V1 方案待确认。选取一个真实需求，记录分工、入包、验收和退修，跨成员调度尚未启用。","source":{"label":"协作方案摘要","path":"note-plan6.txt","url":"#"}}],"sheet":[],"icon":{"label":"图标","path":"media/f9b43f2a0168.png","url":"https://raw.githubusercontent.com/dashchen-creator/animal-town-weekly-20261119/47482b336127369c4b8d08f1dc6791153e2758cf/f9b43f2a0168.png"}}</script>
+  <script id="report-docs" type="application/json">{"note-commits.txt":"本周 38 条远端分支中 4 条有新提交。按提交标识去重后共 60 笔，其中 3 次合并。按主干、两条版本线、美术分支依次去重。\n\n主干 49 笔，其中 1 次合并。开场、甜点屋、手绘棋子、角色及店景更新。\n维护线一另有 5 笔，覆盖登录、选档和棋盘兼容。\n维护线二另增 5 笔，含分支整合和 275 版本保护。\n美术分支另增 1 笔，整理 20 位角色的骨架和用途。\n\n分支移植不按独立成果重复计算。","note-scope.txt":"12 月 28–31 日四次早会、项目交付、远端工程分支及验收记录交叉核对。\n\n已上线的修复为 274 登录问题的 r17 热更。主干改动、桌面实录、模拟器检查、测试服首日和三套风格候选分别注明。首拖复现为归档记录，当前整包需重验。\n\n首单和装修的右图为广告取景工程。原表两页日期年份不一致，保留原值。素材表的 13 条和中央车站版内部评审片分开。预览视频保留全部帧和原音轨，网页采用压缩版本。","note-plan0.txt":"12 月 31 日早会 · 至少一个团队可玩包\n\n研发与资产负责人　·　节前争取交付\n锁定分支和版本，真机新档重走开场、选角、首拖到首单。假期预留约两天整合与 QA。","note-plan1.txt":"12 月 31 日早会 · 三套风格逐套对齐\n\n美术与运营　·　开测前\n逐套核对广告、店页、包和安装归因，记录商店到安装及首次有效合成。","note-plan2.txt":"12 月 31 日早会 · 四位伙伴为什么进城\n\n叙事与美术　·　入包前\n确认剧情与选角顺序。短片允许跳过，审看通过再放入。","note-plan3.txt":"12 月 31 日早会 · 分清未操作与漏报\n\n策划、开发与数据　·　下一轮测试前\n从注册、欢迎到选角、可交互棋盘与首合，核对成功、拒绝、超时和缺失。","note-plan4.txt":"12 月 31 日早会 · 按版本关闭反馈\n\n研发、运营与音频　·　每次验包\n建立音效缺口表，逐项记录负责人、验收条件、包号和实测。重现问题重新打开。","note-plan5.txt":"12 月 31 日早会 · 交叉验证测试包\n\n研发与 QA　·　等待对方回执\n核实中台制品和结果，补充本地 QA。","note-plan6.txt":"12 月 31 日早会 · Dot 协作试点\n\n项目组　·　V1 方案待确认\n协作管理 V1 方案待确认。选取一个真实需求，记录分工、入包、验收和退修，跨成员调度尚未启用。","note-order.txt":"首单交付　·　跨周实录\n\n看订单栏后方的街景换成站厅，以及菜篮、番茄和交单按钮的表现。\n左为 12 月 23 日工程实录 15.20–19.20 秒，右为 12 月 30 日内部广告取景工程 9.20–13.20 秒。两段均为 30 帧素材，保留原画幅。仅对照可见变化，不能据此推断正式版已换景或操作耗时变化。","note-shop.txt":"首次装修　·　跨周实录\n\n同一间破窗旧店换上青瓦。上周镜头贴近门面，本周镜头保留车站双耳钟和站前广场。\n左为 12 月 23 日工程实录 36.50–40.15 秒，右为 12 月 30 日内部广告取景工程 37.50–42.50 秒。两段均为 30 帧素材，保留原画幅。仅对照可见变化，不能据此推断正式版已换景或操作耗时变化。","note-skin.txt":"订单 10102 的两套棋盘　·　同档试装\n\n同一进度查看棋子、底格与订单栏。\n12 月 30 日同档对比，未用于跨周统计。首拖时机另有日志，尚缺同版修复前后的连续录像。","note-season.txt":"第一季《今天跟谁坐一桌？》　·　初版确认\n\n35 集主线、22 个番外，四位学徒走进 35 间餐厅。\n围绕四位伙伴到大城市学厨，把七区店铺、六位主厨带教关系和分集对白整理在一起。选角前的进城短片仍属候选，逐集触发与演出另验。","note-rules.txt":"甜点屋与三档宝箱　·　双端已实现\n\n个人开放 168 小时，分五天解锁免费礼，开箱可三选一。\n普通、稀有、史诗宝箱按实例保存选项。新手优惠 20030 统一为不限时。首日实领和跨日隔离测试分开记录。","note-prep.txt":"卷卷备餐三关重制　·　桌面通过\n\n早餐、午茶、烧烤共 80 件食材，三关均三星回到主游。\n订单与奖励规则保持不变。测试含扩格、满盘救援、回主游与 128 项恢复检查。手机实测待补。","note-artbook.txt":"136 页美术手册与角色名册　·　初版确认\n\n统一角色造型、店景和色彩，整理 4 位学徒、6 位主厨与 10 位顾客。\n美术手册与剧本同批交付。美术分支整理了 20 位角色的已有骨架及用途，未计作 20 套新动画。","note-acting.txt":"12 位角色按动作逐条审看　·　拆件返修中\n\n113 条动作设计进入审看清单，其中 65 条对应原版动作，48 条为扩展设计。\n从选角亮相、订单等待到交单反馈逐项核对。独审发现抬手时衣袖遮挡、腕部断口等问题。当前可按角色切换原速参考、拆件和试演，尚未整体验收，未替换正式版。","note-anim.txt":"汉克掌火与海湾三人同镜　·　分版本审看\n\n汉克 R8D 已接入。海湾样片中，河狸招手、乌栗展开地图、蝙蝠落下合照。\nD09 掌火试演单列，未替代主干验收。乌栗主干记录到 L64，本地 L85 修正口鼻和牙端环，整装及真实蒙皮仍待验。节前优先使用成熟 Spine，3D 继续试制。","note-scene.txt":"章节场景与机具动画　·　分批交接\n\n首店旧街、花窗换入，二店地砖与桌椅阴影调整。\n第四章和果子店更新 KinuSweep，法餐 Motion227 移至第五章 48 步归档。两者为素材交接，前三章机具的运行验证见制作页。","note-open.txt":"开场从独立背景转到首店实景　·　主干已接入\n\n新年乌妮图覆盖启动、登录与欢迎页。汉克在首店说三段对白，选角确认后出现伙伴纪念照。\n名牌改为 Hank，镜头拉远。点选只预览，确认后进餐厅，点纪念照可触发第二句。正式工作副本已对齐新年加载改动，9 项文件与主干一致。启动、加载、登录及欢迎页四处引用已核，节前整包真机回执待补。","note-kitchen.txt":"手绘棋子与机具工作动画　·　主干已接入\n\n401 张棋子、269 项订单裁切，前三章 11 件机具换入 14 段工作动画。\n棋子原位更新 397 张，新增四档烤架。Godot 隔离棋盘核对工作、加速、领取和烤架投料，未据此推断渠道版本状态。","note-sweet.txt":"甜点屋接通客户端与服务端　·　测试服与模拟器\n\n从地图和棋盘打开同一活动。首日领奖、三选一落子、跨店和新手礼包有回归。\n桌面 169 项逻辑、35 项鼠标操作通过。测试服验证首日，MuMu 覆盖安装与回归。后续日礼和争抢使用隔离用例，未在真实手机上完成五天完整实领。","note-handoff.txt":"分支与打包规则　·　待交包\n\n维护分支补旧版兼容，M3 对齐 275 内置 r17，正式 APK 和 AAB 的构建检查统一。\n主干 49 笔含 1 次合并。按主干、两条维护线、美术分支依次去重后，分别有 49、5、5、1 笔。275 已补回退保护，新包仍待设备验证。","note-patch.txt":"274 无法进入游戏，r17 已切换　·　12.28 公网复核\n\n补齐棋盘脚本依赖。上架版 274 在隔离模拟器经公网更新到达启动入口。\n换证后的登录中断与共享补丁不兼容分开追踪。r15、r16 用旧脚本覆盖了 274 所需的接口，r17 修复。270、271、272、274 共 8 组离线探针通过，46 项自动测试通过。r18 仅作救援预留。覆盖范围不含全部地区、手机和玩家档案。","note-first.txt":"62 人半小时内未见首单，分段复查　·　12.28 · UTC−5\n\n267 人中，237 人进盘、205 人交首单。20 人登录后未见小镇主界面，18 人触发首拖后未见完成。\n两组互不重叠。首登记录无法区分遮罩、欢迎页、剧情和选角，需逐步补事件。正式服日常跟踪已保存至 31 日，接收截止北京时间 09:48。未把缺少事件当作玩家退出。","note-touch.txt":"首拖过早按下可复现，重拖后恢复　·　桌面归档复核\n\n同一落点，放行前按下、放行后松开未推进，松手重新拖动即可合成。\n4 个隔离新档均可交前两单。归档输入日志 157 项复核通过，当前脚本已有变化，需随新包重验。未据此判断线上用户退出原因。","note-guards.txt":"新年加载资源通过专项复核　·　完整检查待补\n\n正式工作副本的底图与四处入口引用匹配。全套 UI 资源检查有 3 项通过，另 4 项缺旧交付文件。\n四项检查共缺三份历史交付文件。相同检查在主干对照副本 7 项通过，正式工作副本的完整检查仍待补。","note-test.txt":"三套风格从广告延伸至首场景　·　早会安排\n\n清新二维、动物城及第三套风格分别准备广告、店页和首包。\n优先核对商店到安装及首次有效合成。分组、版本与归因待运营确认。完整风格组合与包内单变量测试分开记录。","note-raw.txt":"市调素材原始数据　·　13 条素材\n\n媒体记录覆盖 12 月 28–30 日，玩家行为记录覆盖 28–29 日。分日与分素材汇总各按原表展示。\n12 月 31 日补齐逐条素材记录。原表分日页年份与正式起量页不同，原样保留。","note-station.txt":"中央车站区四支广告与英文店页　·　内部评审\n\n4 支竖版片、4 支对照、1 支商店预告、1 段首局录像。\n对照片不重复计入创意数。配套五张商店图。沿用新版选角，早期停用方案不列入本轮。已按交付表重新计算 10 个视频的 SHA-256。","note-seek.txt":"卷卷打烊后 · 两屏寻物　·　UA 专用\n\n甜点房与烧烤房两条创意，有原声和英语吐槽版。\n烧烤房另有方版，创意数与画幅数分开。UA 取景工程未接入正式版。","note-brief.txt":"动物美食城　｜　12 月 28–31 日周报\n截至 12 月 31 日北京时间 12:48。\n开场换入首店实景，甜点屋完成测试服首日验证，274 登录问题通过 r17 修复。节前团队试玩包待整体验收。\n\n增量对比\n· 首单交付　看订单栏后方的街景换成站厅，以及菜篮、番茄和交单按钮的表现。\n· 首次装修　同一间破窗旧店换上青瓦。上周镜头贴近门面，本周镜头保留车站双耳钟和站前广场。\n· 订单 10102 的两套棋盘　同一进度查看棋子、底格与订单栏。\n\n【AI】设计\n· 第一季《今天跟谁坐一桌？》　35 集主线、22 个番外，四位学徒走进 35 间餐厅。\n· 甜点屋与三档宝箱　个人开放 168 小时，分五天解锁免费礼，开箱可三选一。\n· 卷卷备餐三关重制　早餐、午茶、烧烤共 80 件食材，三关均三星回到主游。\n\n【AI】美术\n· 136 页美术手册与角色名册　统一角色造型、店景和色彩，整理 4 位学徒、6 位主厨与 10 位顾客。\n· 12 位角色按动作逐条审看　113 条动作设计进入审看清单，其中 65 条对应原版动作，48 条为扩展设计。\n· 汉克掌火与海湾三人同镜　汉克 R8D 已接入。海湾样片中，河狸招手、乌栗展开地图、蝙蝠落下合照。\n· 章节场景与机具动画　首店旧街、花窗换入，二店地砖与桌椅阴影调整。\n\n【AI】制作\n· 开场从独立背景转到首店实景　新年乌妮图覆盖启动、登录与欢迎页。汉克在首店说三段对白，选角确认后出现伙伴纪念照。\n· 手绘棋子与机具工作动画　401 张棋子、269 项订单裁切，前三章 11 件机具换入 14 段工作动画。\n· 甜点屋接通客户端与服务端　从地图和棋盘打开同一活动。首日领奖、三选一落子、跨店和新手礼包有回归。\n· 分支与打包规则　维护分支补旧版兼容，M3 对齐 275 内置 r17，正式 APK 和 AAB 的构建检查统一。\n\n【AI】测试与迭代\n· 274 无法进入游戏，r17 已切换　补齐棋盘脚本依赖。上架版 274 在隔离模拟器经公网更新到达启动入口。\n· 62 人半小时内未见首单，分段复查　267 人中，237 人进盘、205 人交首单。20 人登录后未见小镇主界面，18 人触发首拖后未见完成。\n· 首拖过早按下可复现，重拖后恢复　同一落点，放行前按下、放行后松开未推进，松手重新拖动即可合成。\n· 新年加载资源通过专项复核　正式工作副本的底图与四处入口引用匹配。全套 UI 资源检查有 3 项通过，另 4 项缺旧交付文件。\n\n【AI】UA 运营\n· 三套风格从广告延伸至首场景　清新二维、动物城及第三套风格分别准备广告、店页和首包。\n· 市调素材原始数据　媒体记录覆盖 12 月 28–30 日，玩家行为记录覆盖 28–29 日。分日与分素材汇总各按原表展示。\n· 中央车站区四支广告与英文店页　4 支竖版片、4 支对照、1 支商店预告、1 段首局录像。\n· 卷卷打烊后 · 两屏寻物　甜点房与烧烤房两条创意，有原声和英语吐槽版。"}</script>
+  <script>'use strict';
+const $ = selector => document.querySelector(selector);
+const data = JSON.parse($('#report-data').textContent);
+const texts = JSON.parse($('#report-docs').textContent);
+const links={};
+for(const ref of [data.source,data.branch,data.verification,...data.next.map(n=>n.source),...data.modules.flatMap(m=>m.items.flatMap(i=>i.evidence))]){
+ if(texts[ref.path])ref.url=links[ref.path]??=URL.createObjectURL(new Blob([texts[ref.path]],{type:'text/plain;charset=utf-8'}));
+}
+const modules = Object.fromEntries(data.modules.map(m => [m.id, m]));
+const pages = [
+  ['overview','概览'], ['delta','增量对比'], ['design','设计'], ['art','美术'],
+  ['production','制作'], ['qa','QA'], ['ua','UA运营']
+];
+const refs = new Map();
+const entries = data.modules.flatMap(m => m.items.map(item => ({module:m, item})));
+const escapeText = text => String(text ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const preview = $('#preview');
+const finder = $('#finder');
+let active = 0;
+let playing;
+function register(ref) {
+  if (!ref.url) throw Error('缺少资料地址 ' + ref.path);
+  const key = String(refs.size);
+  refs.set(key,ref);
+  return key;
+}
+function refLink(ref) {
+  const inline = texts[ref.path] || /\.(mp4|jpg|gif|png|webp|jpeg)$/i.test(ref.path);
+  const action = inline ? `data-open="${register(ref)}"` : '';
+  return `<a class="ref" href="${escapeText(ref.url)}" ${action} target="_blank" rel="noopener">${escapeText(ref.label)} ↗</a>`;
+}
+function original(ref, label='打开原文件') {
+  return `<a href="${escapeText(ref.url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+}
+function record(item) {
+  const links = [...item.deliverables, ...item.evidence];
+  return `<article id="item-${item.id}" class="record">
+    <div><small class="status ${item.status}">${escapeText(item.badge)}</small><b>${escapeText(item.title)}</b></div>
+    <p>${escapeText(item.summary)} ${escapeText(item.note)}</p>
+    <div class="links">${links.map(refLink).join('')}</div></article>`;
+}
+function receipts(items,m,extra='',additional=0) {
+  const who=m?`<p class="roles"><b>分工</b> · ${escapeText(m.roles)}</p>`:'';
+  return `<details class="receipts"><summary>交付物与验收记录 <span>${items.length+additional} 项</span></summary>
+    ${who}${items.map(record).join('')}${extra?`<div class="supplement">${extra}</div>`:''}</details>`;
+}
+function heading(title,kicker) {
+  return `<div class="heading"><span>${escapeText(kicker)}</span><h1>${escapeText(title)}</h1></div>`;
+}
+function film(asset) {
+  return `<video src="${asset.url}" ${asset.poster_url?`poster="${asset.poster_url}"`:''} controls playsinline ${asset.autoloop?'autoplay loop muted preload="auto"':'preload="none"'} aria-label="${escapeText(asset.label)}"></video>`;
+}
+function card(asset) {
+  const key = register(asset);
+  const type = asset.type;
+  const label = escapeText(asset.label);
+  const inside = type==='image'
+    ? `<button class="zoom" data-open="${key}" aria-label="放大${label}"><img loading="lazy" src="${asset.url}" alt="${label}"><span>↗</span></button>`
+    : film(asset);
+  return `<figure class="${asset.shape}">
+      <div class="frame">${inside}</div>
+      <figcaption><small>${escapeText(asset.shortStatus || asset.status)}${type==='video'?` · ${asset.seconds} 秒`:''}</small>
+        <strong>${label}</strong>
+        ${asset.caption?`<p>${escapeText(asset.caption)}</p>`:''}
+        ${chapters(asset)}
+        ${type==='video'?`<div class="links"><button data-open="${key}" class="ref">放大播放</button>${original(asset,asset.path.includes('/ua-six/')?'单独播放':'完整预览')}</div>`:''}
+      </figcaption></figure>`;
+}
+function chapters(asset) {
+  if(!asset.chapters)return '';
+  return '<div class="chapters">'+asset.chapters.map(([time,caption])=>`<button data-cue="${time}">${escapeText(caption)}</button>`).join('')+'</div>';
+}
+
+function overview(){
+ const top=[['production','open',modules.production.groups[0].media[2],'首店对白与选角改版','主干接入 · 真机整包待验'],['production','sweet',modules.production.groups[2].media[1],'甜点屋开箱奖励落盘','三选一 · MuMu 实录'],['art','anim',modules.art.groups[0].media[0],'三位伙伴在海湾合照','3D 样片 · 未进正式包']];
+ return '<div class="banner"><div><small>2026.12.28 — 12.31　·　北京 12:48　·　周内快照</small><h1>从欢迎页走到第一单</h1></div><a href="#next">节前安排 ↓</a></div>'+
+ '<div class="picks">'+top.map(([m,id,x,t,b])=>'<figure><button class="tile" data-open="'+register(x)+'"><img src="'+(x.poster_url||x.url)+'" alt="'+t+'"><span>'+(x.poster_url?'▶ 播放':'放大 ↗')+'</span></button><figcaption><small>'+b+'</small><a href="#'+m+'">'+t+' ↗</a></figcaption></figure>').join('')+'</div>'+
+ '<div class="leadlist">'+[['patch','线上修复','274 收到不兼容的共享补丁后无法启动。r17 已切换，隔离模拟器从公网更新后恢复到启动入口。'],['first','首单排查','12 月 28 日的 267 人中，62 人半小时内未见首单。已拆到登录后未见主界面、首拖未完成等步骤。'],['test','节前交付','三套风格分别准备广告、店页与首包。节前争取先交一个可试玩包，尚待真机验收与中台回执。']].map(([id,h,t])=>'<button data-record="'+id+'"><b>'+h+' ↗</b><span>'+t+'</span></button>').join('')+'</div>'+
+ '<div class="under">'+refLink(data.branch)+'<a class="ref" href="archive/index.html">历期归档 ↗</a></div>';
+}
+function next(){return heading('节前先验一个可玩包','12 月 31 日早会 · 第五节')+'<div class="goals">'+data.next.map(i=>'<article><small>'+i.when+'</small><h2>'+i.title+'</h2><b>'+i.owner+'</b><p>'+i.text+'</p>'+refLink(i.source)+'</article>').join('')+'</div>'}
+function workflow(m) {
+ let head=heading(m.headline,m.title);
+ if(m.id==='delta')head+='<div class="notice">左侧为上周工程，右侧为本周中央车站广告取景版。画幅、镜头与版本不同，仅对照画面，正式包同版本复录待补。</div>';
+ let items='<div class="notes">'+m.items.map(i=>'<button data-record="'+i.id+'"><small>'+i.badge+'</small><b>'+i.title+' ↗</b><span>'+i.short+'</span></button>').join('')+'</div>';
+ let media=m.groups.map(g=>'<section class="group"><h2>'+g.title+'</h2><div class="grid layout31 display31 '+g.layout+'">'+g.media.map(card).join('')+'</div>'+(g.layout==='sheets'?'<div class="under">'+data.sheet.map(x=>original(x,x.label)).join('')+'</div>':'')+'</section>').join('');
+ let chart=m.id==='qa'?'<section class="group"><h2>首单前的三个节点</h2><p>12 月 28 日 · UTC−5 注册队列 · 注册后 30 分钟内</p><div class="bars">'+[['注册',267],['见进盘记录',237],['交首单',205],['交第二单',200]].map(([s,v])=>'<div><b>'+s+'</b><em><i style="width:'+v/267*100+'%"></i></em><strong>'+v+' 人</strong></div>').join('')+'</div><p>62 人未见首单。其中 20 人登录后未见小镇主界面，18 人触发首拖后未见完成。缺少记录的原因仍在核查。</p></section>':'';
+ return head+(m.id==='qa'?items+chart:media+items)+'<section id="handoff">'+receipts(m.items,m)+'</section>'
+}
+function delta(){return workflow(modules.delta)}
+
+
+function stopVideos(container=document) {
+  container.querySelectorAll('video,audio').forEach(v=>v.pause());
+}
+function renderPage() {
+  stopVideos();
+  refs.clear();
+  const id=location.hash.slice(1);
+  const tab=id==='cluster'?'production':id==='next'?'overview':id;
+  active=Math.max(0,pages.findIndex(page=>page[0]===tab));
+  const current=pages[active][0];
+  $('main').id=current;
+  $('main').innerHTML=current==='overview'?overview()+(id==='next'?`<section id="plan">${next()}</section>`:''):current==='delta'?delta():workflow(modules[current]);
+  $('nav').innerHTML=pages.map(([id,label],index)=>`<a href="#${id}" ${index===active?'aria-current="page"':''}>${escapeText(label)}</a>`).join('');
+  const link=$('nav [aria-current]');
+  $('nav').scrollLeft=link.offsetLeft-$('nav').offsetLeft-20;
+  $('#counter').textContent=`${active+1} / ${pages.length}`;
+  $('#prev').disabled=active===0;
+  $('#next-page').disabled=active===pages.length-1;
+  $('#source').innerHTML=refLink(data.source)+refLink(data.verification);
+  const section=id==='cluster'?$('#handoff'):id==='next'?$('#plan'):null;
+  if(section){
+    const container=section.closest('details');
+    if(container)container.open=true;
+    section.scrollIntoView({block:'start'});
+  }else window.scrollTo(0,0);
+}
+function navigate(direction) {
+  const page=pages[active+direction];
+  if(page)location.hash=page[0];
+}
+function reveal(id) {
+  const entry=entries.find(e=>e.item.id===id);
+  if (!entry) return;
+  const target=['week-pair','dev-board','dev-six'].includes(id)?'delta':entry.module.id==='cluster'?'production':entry.module.id;
+  function scroll() {
+    const record=$('#item-'+id);
+    record.closest('details').open=true;
+    record.scrollIntoView({block:'center'});
+    record.classList.add('selected');
+    setTimeout(()=>record.classList.remove('selected'),1800);
+  }
+  if($('main').id===target)scroll();
+  else {
+    window.addEventListener('hashchange',scroll,{once:true});
+    location.hash=target;
+  }
+}
+function documentPreview(ref) {
+  const pre=document.createElement('pre');
+  const text=texts[ref.path];
+  const pattern=/\[([^\]\n]+)\]\(([^)\n]+)\)/g;
+  let pos=0;
+  for(const match of text.matchAll(pattern)) {
+    const [,title,path]=match;
+    if(!/^(?:https?:\/\/[^\s]+|[^:#/\\][^:\\]*)$/i.test(path))continue;
+    const url=new URL(path,new URL(ref.url,location.href));
+    if(!['https:','http:','file:'].includes(url.protocol))continue;
+    pre.append(text.slice(pos,match.index));
+    const a=document.createElement('a');
+    a.textContent=title+' ↗';
+    a.target='_blank';
+    a.rel='noopener';
+    a.href=url;
+    pre.append(a);
+    pos=match.index+match[0].length;
+  }
+  pre.append(text.slice(pos));
+  return pre;
+}
+function display(ref) {
+  stopVideos();
+  $('#preview-label').textContent=ref.label;
+  const isFilm=ref.path.endsWith('.mp4');
+  const isText=typeof texts[ref.path]==='string';
+  const body=$('#preview-body');
+  if(isText) {
+    body.replaceChildren(documentPreview(ref));
+  } else {
+    body.innerHTML=isFilm?film(ref):`<img alt="${escapeText(ref.label)}" src="${ref.url}">`;
+  }
+  if(['creative.png','daily.png','formal.png'].includes(ref.path.split('/').pop()))body.querySelector('img').classList.add('sheet31');
+  $('#preview-info').innerHTML=`<span>${escapeText([ref.status,ref.caption].filter(Boolean).join(' · '))}</span>${chapters(ref)}
+    <div class="links">${original(ref)}<a href="${ref.url}" download>下载</a></div>`;
+  preview.showModal();
+  body.scrollTop=0;
+  if(isFilm){const v=body.querySelector('video');if(ref.initial)v.currentTime=ref.initial;v.play().catch(()=>{});}
+}
+function search() {
+  const query=$('input[type=search]').value.trim().toLowerCase();
+  const status=$('select').value;
+  const found=entries.filter(({module:m,item:i})=>(!status||i.status===status)&&
+    [m.title,m.roles,i.title,i.badge,i.summary,i.note,...i.evidence.map(r=>r.label)].join(' ').toLowerCase().includes(query));
+  $('#matches').innerHTML=found.map(({module:m,item:i})=>`<button data-record="${i.id}"><small>${escapeText(m.title)}</small><b>${escapeText(i.title)}</b><span>${escapeText(i.badge)} ↗</span></button>`).join('')||'<p>没有匹配的记录，换个关键词试试。</p>';
+}
+function present(enable) {
+  document.body.classList.toggle('presenting',enable);
+  $('#present').textContent=enable?'退出汇报':'开始汇报 ↗';
+  window.scrollTo(0,0);
+}
+document.addEventListener('input',event=>{
+  if(event.target.type==='range')event.target.closest('.wipe').style.setProperty('--cut',event.target.value+'%');
+  if(finder.contains(event.target))search();
+});
+document.addEventListener('click',event=>{
+  const el=event.target.closest('button,a');
+  if(!el) return;
+  if(el.id==='show-builder'){
+    const demo=$('.demo');
+    demo.closest('details').open=true;
+    demo.scrollIntoView({block:'center'});
+    return;
+  }
+  if(el.dataset.target){location.hash=el.dataset.target;return;}
+  if(el.hasAttribute('data-open')) {
+    event.preventDefault();
+    display(refs.get(el.dataset.open));
+  } else if(el.id==='freeze') {
+    const freeze=el.getAttribute('aria-pressed')!=='true';
+    el.setAttribute('aria-pressed',String(freeze));
+    el.textContent=freeze?'播放对比':'定格看差异';
+    document.querySelectorAll('#week [data-moving]').forEach(b=>{
+      b.dataset.open=freeze?b.dataset.still:b.dataset.moving;
+      b.querySelector('img').src=refs.get(b.dataset.open).url;
+    });
+  } else if(el.hasAttribute('data-cue')) {
+    el.closest('.chapters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    const video=el.closest('figure,dialog,.demo').querySelector('video');
+    video.currentTime=Number(el.dataset.cue);
+    video.play().catch(()=>{});
+  } else if(el.hasAttribute('data-plan')) {
+    document.querySelectorAll('[data-plan]').forEach(button=>button.setAttribute('aria-pressed',String(el===button)));
+    $('.plan-now').innerHTML=planView(modules.art,Number(el.dataset.plan));
+  } else if(el.hasAttribute('data-record')) {
+    if(finder.open)finder.close();
+    reveal(el.dataset.record);
+  } else if(el.hasAttribute('data-close'))el.closest('dialog').close();
+  else if(el.id==='prev')navigate(-1);
+  else if(el.id==='next-page')navigate(1);
+  else if(el.id==='lookup') {
+    stopVideos();
+    search();
+    finder.showModal();
+    $('input[type=search]').focus();
+  } else if(el.id==='reset') {
+    $('input[type=search]').value='';
+    $('select').value='';
+    search();
+  } else if(el.id==='present')present(!document.body.classList.contains('presenting'));
+});
+document.addEventListener('toggle',e=>{if(e.target.matches('details.receipts')&&!e.target.open)stopVideos(e.target);},true);
+document.addEventListener('play',e=>{
+  if(playing && playing!==e.target)playing.pause();
+  playing=e.target;
+},true);
+document.addEventListener('error',e=>{
+  if(e.target.tagName!=='VIDEO'||!e.target.isConnected)return;
+  const holder=e.target.parentElement;
+  if(holder.querySelector('.retry'))return;
+  const retry=document.createElement('button');
+  retry.className='retry';
+  retry.textContent='视频加载失败，点击重试';
+  retry.onclick=()=>{retry.remove();e.target.load();e.target.play().catch(()=>{});};
+  holder.append(retry);
+},true);
+preview.addEventListener('close',()=>{
+  stopVideos(preview);
+  $('#preview-body').replaceChildren();
+});
+document.addEventListener('keydown',event=>{
+  if(preview.open||finder.open||event.target.matches('input,select,textarea,video,audio')||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowRight')navigate(1);
+  if(event.key==='ArrowLeft')navigate(-1);
+  if(event.key==='Escape')present(false);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVideos();});
+window.addEventListener('hashchange',renderPage);
+$('#brand').src=data.icon.url;
+renderPage();</script>
+</body>
+</html>
